@@ -6,10 +6,8 @@
 // Who is asking: the signed-in portal account (the rps cookie), which the
 // game client sends too, since its requests go to this same origin.
 //
-// Note: game scripts' friend calls (Players:GetFriendsAsync,
-// Player:GetFriendsOnline, IsFriendsWith) never reach the server: the engine
-// only lets experience scripts call Roblox's own domains ("Trust check
-// failed"). The client's own UI is not limited that way.
+// The engine only lets Luau code call trusted domains; engine-patch.mjs adds
+// this server's name to them. How it all fits: client/docs/FRIENDS.md.
 import { existsSync, readFileSync, renameSync, writeFileSync, mkdirSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";

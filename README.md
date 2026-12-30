@@ -12,6 +12,8 @@ The whole source, in three folders:
 
 [**Use the client on your own website**](USE-ON-YOUR-WEBSITE.md): an offline page, your own domain, or a game inside a page.
 
+[**How friends were fixed**](client/docs/FRIENDS.md): why the friend buttons did nothing in games, and the fix.
+
 [**Host it yourself**](HOST-IT-YOURSELF.md): on your PC, for friends, or your own full site with accounts.
 
 ## client/
