@@ -1,13 +1,12 @@
 # Use the client on your own website
 
-Four ways to do it, from the easiest to the most complete.
+Three ways to do it, from the easiest to the most complete.
 
 | | What visitors get | What you need |
 | --- | --- | --- |
-| [1. A link](#1-a-link) | A Play button that opens a game | Nothing |
-| [2. The offline file](#2-the-offline-file) | A page that opens `.rbxl` files, one player | Any web host, even a static one |
-| [3. Your own domain](#3-your-own-domain) | The client and multiplayer games at `play.example.com` | A computer or VPS that stays on |
-| [4. Inside a page](#4-inside-a-page) | The game in a box on your page | Way 3 first |
+| [1. The offline file](#1-the-offline-file) | A page that opens `.rbxl` files, one player | Any web host, even a static one |
+| [2. Your own domain](#2-your-own-domain) | The client and multiplayer games at `play.example.com` | A computer or VPS that stays on |
+| [3. Inside a page](#3-inside-a-page) | The game in a box on your page | Way 2 first |
 
 For a site with accounts, a catalog and an admin panel, see [HOST-IT-YOURSELF.md](HOST-IT-YOURSELF.md).
 
@@ -25,18 +24,7 @@ In every example, replace `play.example.com` with your own address.
 
 Use the Experimental client unless a game needs something only the full one does.
 
-## 1. A link
-
-```html
-<a href="https://reggies-client.com/play/1818" target="_blank" rel="noopener">Play Crossroads</a>
-```
-
-The number is the game's place id, the one in its address on the site. Players sign in on reggies-client.com.
-
-You can't put reggies-client.com in an `<iframe>`, and you can't point a copy of the client on your site at its game servers. It
-refuses both. To have the game on your own pages, use one of the next ways.
-
-## 2. The offline file
+## 1. The offline file
 
 One HTML file of about 24 MB, with the Experimental client and a small game server inside. The visitor picks a place file from their
 device and plays it alone, in their browser. Nothing runs on your side.
@@ -77,7 +65,7 @@ Good to know:
   workers, images, fonts and media.
 - Check your host's size limit for one file.
 
-## 3. Your own domain
+## 2. Your own domain
 
 You run the game server, and your web server passes `play.example.com` on to it.
 
@@ -180,9 +168,9 @@ Then open:
 
 Visitors who aren't signed in join as guests. To add games, see [HOST-IT-YOURSELF.md, part 2](HOST-IT-YOURSELF.md#2-add-games).
 
-## 4. Inside a page
+## 3. Inside a page
 
-With way 3 running, put the Experimental client in an `<iframe>`:
+With way 2 running, put the Experimental client in an `<iframe>`:
 
 ```html
 <div class="game">

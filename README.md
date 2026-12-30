@@ -10,7 +10,7 @@ The whole source, in three folders:
 
 [**How it works and how it was made**](HOW-IT-WORKS.md) explains every part, step by step.
 
-[**Use the client on your own website**](USE-ON-YOUR-WEBSITE.md): a link, an embedded game, or your own domain.
+[**Use the client on your own website**](USE-ON-YOUR-WEBSITE.md): an offline page, your own domain, or a game inside a page.
 
 [**Host it yourself**](HOST-IT-YOURSELF.md): on your PC, for friends, or your own full site with accounts.
 

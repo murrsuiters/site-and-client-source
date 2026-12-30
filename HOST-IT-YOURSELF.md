@@ -126,7 +126,7 @@ to visitors.
 
 ## 4. On the internet, the simple way
 
-One computer, one address, HTTPS. Follow [USE-ON-YOUR-WEBSITE.md, "Your own domain"](USE-ON-YOUR-WEBSITE.md#3-your-own-domain):
+One computer, one address, HTTPS. Follow [USE-ON-YOUR-WEBSITE.md, "Your own domain"](USE-ON-YOUR-WEBSITE.md#2-your-own-domain):
 start the server with `OWN_SITE=https://play.example.com` and put Caddy, nginx or a Cloudflare Tunnel in front.
 
 To keep it running on Linux, make `/etc/systemd/system/my-client.service`. Change the user, the folder and the address; `which node`
@@ -164,7 +164,7 @@ journalctl -u my-client -f
 
 ## 5. Your own full website, on Cloudflare
 
-This is how reggies-client.com runs:
+This is how reggies-client.com was built:
 
 ```
 player  -->  your Worker (pages, accounts, catalog, admin)  -->  Cloudflare Tunnel  -->  the games on your computer
