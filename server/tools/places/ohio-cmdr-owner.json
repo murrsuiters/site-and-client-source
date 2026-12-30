@@ -1,0 +1,5 @@
+[
+ { "why": "Crim's own Cmdr ranks players by the original game's staff list (Roblox names). On Reggie's Client the owner is the site account @reggie (user id 1, the same check as tools/server-scripts/cmdr): give it OWNER+ (11) so every command runs",
+   "select": "\\t\\tlocal name = player\\.Name\\r?\\n", "expect": 1,
+   "cuts": [{ "pattern": "\\t\\tlocal name = player\\.Name\\r?\\n", "with": "\t\tlocal name = player.Name\n\t\tif name == \"reggie\" and player.UserId == 1 then return 11 end\n" }] }
+]

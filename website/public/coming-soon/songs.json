@@ -1,0 +1,35 @@
+[
+ {
+  "id": "apalachia",
+  "title": "Apalachia",
+  "audio": "/coming-soon/songs/apalachia.mp3",
+  "words": "/coming-soon/songs/apalachia.json"
+ },
+ {
+  "id": "asheghanistan",
+  "title": "Asheghanistan",
+  "artist": "Release",
+  "audio": "/coming-soon/songs/asheghanistan.mp3",
+  "words": "/coming-soon/songs/asheghanistan.json"
+ },
+ {
+  "id": "everydog-has-its-day",
+  "title": "EVERYDOG HAS ITS DAY",
+  "artist": "glaive",
+  "audio": "/coming-soon/songs/everydog-has-its-day.mp3",
+  "words": "/coming-soon/songs/everydog-has-its-day.json"
+ },
+ {
+  "id": "freudian",
+  "title": "Freudian",
+  "artist": "glaive",
+  "audio": "/coming-soon/songs/freudian.mp3",
+  "words": "/coming-soon/songs/freudian.json"
+ },
+ {
+  "id": "nouveau-riche",
+  "title": "Nouveau Riche",
+  "audio": "/coming-soon/songs/nouveau-riche.mp3",
+  "words": "/coming-soon/songs/nouveau-riche.json"
+ }
+]

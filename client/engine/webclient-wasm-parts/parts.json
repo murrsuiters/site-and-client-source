@@ -1,0 +1,24 @@
+{
+  "file": "WebClient.wasm",
+  "upload": "version-1ef59424f70d4932",
+  "engineVersion": "0.748.0.7481526",
+  "size": 102268042,
+  "sha256": "be370a4446dcfce62635f7e6d271526b15e2099507fb7250b2d3360eacd4a61f",
+  "parts": [
+    {
+      "name": "WebClient.wasm.part00",
+      "size": 34089348,
+      "sha256": "2cb55ed213a6fc258d1e8e7798a3649f7538ebbb4178907f9116b2476e97ba07"
+    },
+    {
+      "name": "WebClient.wasm.part01",
+      "size": 34089348,
+      "sha256": "a3809171e8dc9673b3de3123d65e020684dc8d0529de6546df69a50e1a9500d4"
+    },
+    {
+      "name": "WebClient.wasm.part02",
+      "size": 34089346,
+      "sha256": "f195ab46183ccc85574f913af23f77e0834e58a53f0b420ace9e89a94ffe4b0e"
+    }
+  ]
+}

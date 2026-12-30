@@ -1,0 +1,43 @@
+{
+  "name": "reggies-client",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Reggie's Client: the browser clients, the game servers and the website.",
+  "scripts": {
+    "mirror": "node client/engine/mirror.mjs",
+    "start": "cd server && node --max-old-space-size=8192 --max-semi-space-size=64 --expose-gc server.mjs",
+    "dev": "cd server && node server.mjs --tap",
+    "game": "cd server && node gameserver/index.mjs",
+    "test": "cd server && node tools/regression.mjs",
+    "test:touch": "cd server && node tools/regression.mjs --touch",
+    "test:raknet": "cd server && node gameserver/test-raknet.mjs",
+    "test:place": "cd server && node tools/testplace.mjs",
+    "test:gear": "cd server && node tools/regression.mjs --gear",
+    "test:tycoon": "cd server && node tools/regression.mjs --tycoon",
+    "test:datastore": "cd server && node tools/test-datastore.mjs",
+    "test:multiplayer": "cd server && node tools/test-multiplayer.mjs",
+    "gaps": "cd server && node tools/gap-report.mjs",
+    "build:experimental": "node client/experimental/build.mjs",
+    "build:site": "node website/tools/build.mjs"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "dependencies": {
+    "hash-wasm": "^4.12.0",
+    "rbx-reader": "1.5.0",
+    "three": "0.187.0"
+  },
+  "devDependencies": {
+    "@dimforge/rapier3d": "0.19.3",
+    "@wasm-audio-decoders/ogg-vorbis": "^0.1.20",
+    "acorn": "^8.15.0",
+    "buffer": "^6.0.3",
+    "esbuild": "^0.25.12",
+    "events": "^3.3.0",
+    "fflate": "^0.8.4",
+    "fzstd": "0.1.1",
+    "three-mesh-bvh": "0.9.5"
+  }
+}

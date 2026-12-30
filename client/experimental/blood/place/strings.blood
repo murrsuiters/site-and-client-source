@@ -1,0 +1,52 @@
+/// The place's strings, each different one kept once: a place repeats the
+/// same names, mesh ids and script sources thousands of times.
+namespace reggie.place
+
+/// How a string's bytes hold its JavaScript string.
+@derive(Copy, Eq) pub enum Encoding { Latin1, Utf8 }
+
+@derive(Copy) struct Entry { start: u64, len: u32, utf8: bool, next: u32 }
+
+pub const NONE: u32 = 0xFFFF_FFFF
+
+/// String 0 is "".
+pub struct Strings { bytes: Vec<u8>, entries: Vec<Entry>, first: Map<u64, u32> }
+
+pub fn Strings.new() -> Strings {
+    let s = Strings { bytes: [], entries: [], first: Map.new() }
+    let none: [u8; 0] = []
+    let _ = s.intern(none, .Latin1)
+    s
+}
+
+pub fn Strings.get(s: Strings, id: u32) -> [u8] {
+    let e = s.entries[id.to_u64()]
+    s.bytes[e.start..e.start + e.len.to_u64()]
+}
+
+pub fn Strings.is_utf8(s: Strings, id: u32) -> bool { s.entries[id.to_u64()].utf8 }
+
+pub fn Strings.intern(mut s: Strings, d: [u8], encoding: Encoding) -> u32 {
+    // Bytes under 128 are the same string either way.
+    let utf8 = encoding == .Utf8 && !is_ascii(d)
+    let h = std.hash.xxh64(d, if utf8 { 1 } else { 0 })
+    let head = s.first.get(h) ?? NONE
+    let at = head
+    while at != NONE {
+        let e = s.entries[at.to_u64()]
+        if e.utf8 == utf8 && e.len.to_u64() == d.len() && std.bytes.cmp(s.bytes[e.start..e.start + d.len()], d) is .Equal { return at }
+        at = e.next
+    }
+    let id = s.entries.len().to_u32()
+    s.entries.push(Entry { start: s.bytes.len(), len: d.len().to_u32(), utf8: utf8, next: head })
+    s.bytes.push_bytes(d)
+    s.first.insert(h, id)
+    id
+}
+
+pub fn is_ascii(d: [u8]) -> bool {
+    for b in d { if b >= 128 { return false } }
+    true
+}
+
+pub fn is_valid_utf8(d: [u8]) -> bool { try { std.bytes.validate_utf8(d)?; true } catch { std.Malformed { .. } => false } }

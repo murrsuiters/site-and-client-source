@@ -1,0 +1,381 @@
+   4.4s S [test] server PlayerAdded Player1 1
+   4.4s S [test] server CharacterAdded Player1 Player1 at 10.413
+   4.4s S [test] api humanoid 90 100 16 50 7.199999809265137
+   4.4s S [test] api datastore true 123
+   4.4s S [test] api done
+   4.6s S [test] mover t=11.013 pos=0.172,20.000,-49.999 yaw=11.0128
+   4.7s S [test] dm reparent Made1 -> ReplicatedStorage.Holder at 10.996
+   5.2s C [test] client CharacterAdded Workspace.Player1 at 1.075
+   5.3s C [test] client dm removed Made1 parent now Holder
+   5.3s C [test] autorun start at 1.142
+   5.3s C [test] client character children 23 backpack 1
+   5.6s S [test] mover t=12.013 pos=8.507,20.000,-45.257 yaw=12.0128
+   6.6s S [test] mover t=13.013 pos=9.020,20.000,-35.682 yaw=13.0128
+   6.7s C [test] client dm added Workspace.DataModelTest.Made1 at 2.646
+   6.7s C [test] client dm changed Made1 Parent DataModelTest
+   7.6s S [test] mover t=14.013 pos=1.241,20.000,-30.077 yaw=14.0127
+   7.7s S [test] dm destroy Made1 at 14.029
+   7.7s C [test] client dm destroying Made1 at 3.671
+   7.7s C [test] client dm removed Made1 parent now nil
+   7.7s C [test] client dm changed Made1 Parent nil
+   7.9s C [test] client fired TestEvent 42 hello (1,2,3) {1,2,3,4} nested Baseplate
+   8.0s S [test] server got TestEvent from Player1 42 hello 1, 2, 3 4 nested Workspace.Baseplate
+   8.0s S [test] server TestFunction 20 22
+   8.0s S [test] server got TestUnreliable 1
+   8.0s S [test] server got TestUnreliable 2
+   8.0s S [test] server got TestUnreliable 3
+   8.0s C [test] client got TestEvent 84 | hello! | 2, 4, 6 | table#3 | table#0 | Baseplate
+   8.0s C [test] client got TestEvent all | 1 | true
+   8.0s C [test] client TestFunction returned 42 sum
+   8.6s S [test] mover t=15.013 pos=-7.679,20.000,-33.594 yaw=15.0127
+   9.0s C [test] me t=4.967 pos=4.950,4.000,2.535 vel=0.00,0.00,0.00
+   9.0s C [test] mover seen pos=-9.465,20.000,-36.773
+   9.6s S [test] mover t=16.013 pos=-9.539,20.000,-43.000 yaw=16.0127
+  10.0s C [test] me t=5.983 pos=4.950,4.000,2.535 vel=0.00,0.00,0.00
+  10.0s C [test] mover seen pos=-7.725,20.000,-46.350
+  10.6s S [test] mover t=17.014 pos=-2.620,20.000,-49.651 yaw=17.0136
+  11.1s C [test] me t=6.992 pos=4.950,4.000,2.535 vel=0.00,0.00,0.00
+  11.1s C [test] mover seen pos=1.335,20.000,-49.910
+  11.6s S [test] mover t=18.013 pos=6.697,20.000,-47.426 yaw=18.0126
+  12.0s C [test] client AskClient 5
+  12.0s S [test] server AskClient returned true 50
+  12.0s C [test] me t=7.992 pos=4.950,4.000,2.535 vel=0.00,0.00,0.00
+  12.0s C [test] mover seen pos=9.060,20.000,-44.232
+  12.6s S [test] mover t=19.013 pos=9.867,20.000,-38.377 yaw=19.0125
+  13.0s C [test] me t=9.004 pos=4.950,4.000,2.535 vel=0.00,0.00,0.00
+  13.0s C [test] mover seen pos=8.544,20.000,-34.804
+  13.6s S [test] mover t=20.012 pos=3.967,20.000,-30.820 yaw=20.0125
+  14.1s C [test] me t=10.008 pos=4.950,4.000,2.535 vel=0.00,0.00,0.00
+  14.1s C [test] mover seen pos=-0.088,20.000,-30.000
+  14.6s S [test] mover t=21.013 pos=-5.581,20.000,-31.703 yaw=21.0125
+  15.1s C [test] me t=11.008 pos=4.950,4.000,2.535 vel=0.00,0.00,0.00
+  15.1s C [test] mover seen pos=-8.549,20.000,-34.813
+  15.6s S [test] mover t=22.012 pos=-9.998,20.000,-40.213 yaw=22.0124
+  16.1s C [test] me t=12.025 pos=4.950,4.000,2.535 vel=0.00,0.00,0.00
+  16.1s C [test] mover seen pos=-8.984,20.000,-44.393
+  16.6s S [test] mover t=23.012 pos=-5.223,20.000,-48.528 yaw=23.0124
+  17.1s C [test] me t=13.025 pos=4.950,4.000,2.535 vel=0.00,0.00,0.00
+  17.1s C [test] mover seen pos=-1.325,20.000,-49.912
+  17.6s S [test] mover t=24.012 pos=4.353,20.000,-49.003 yaw=24.0124
+  18.1s C [test] me t=14.033 pos=4.950,4.000,2.535 vel=0.00,0.00,0.00
+  18.1s C [test] mover seen pos=7.836,20.000,-46.213
+  18.6s S [test] mover t=25.012 pos=9.928,20.000,-41.201 yaw=25.0123
+  19.1s C [test] me t=15.033 pos=4.950,4.000,2.535 vel=0.00,0.00,0.00
+  19.1s C [test] mover seen pos=9.515,20.000,-36.922
+  19.6s S [test] mover t=26.012 pos=6.375,20.000,-32.296 yaw=26.0122
+  20.1s C [test] me t=16.038 pos=4.950,4.000,2.535 vel=0.00,0.00,0.00
+  20.1s C [test] mover seen pos=2.551,20.000,-30.331
+  20.6s S [test] mover t=27.012 pos=-3.038,20.000,-30.473 yaw=27.0122
+  20.7s S [test] dm create Workspace.DataModelTest.Made2 at 27.058
+  20.8s C [test] client dm added Workspace.DataModelTest.Made2 at 16.688
+  20.8s C [test] client dm changed Made2 Parent DataModelTest
+  21.1s C [test] me t=17.038 pos=4.950,4.000,2.535 vel=0.00,0.00,0.00
+  21.1s C [test] mover seen pos=-6.757,20.000,-32.628
+  21.6s S [test] mover t=28.012 pos=-9.658,20.000,-37.408 yaw=28.0122
+  22.1s C [test] me t=18.046 pos=4.950,4.000,2.535 vel=0.00,0.00,0.00
+  22.1s C [test] mover seen pos=-9.792,20.000,-42.031
+  22.6s S [test] mover t=29.012 pos=-7.400,20.000,-46.727 yaw=29.0121
+  22.8s S [test] dm props Made2 Transparency 0.5 Size 3,1,4 Neon at 29.075
+  22.8s C [test] client dm changed Made2 Transparency 0.5
+  22.8s C [test] client dm changed Made2 Size 3, 1, 4
+  22.8s C [test] client dm changed Made2 Material Enum.Material.Neon
+  23.1s C [test] me t=19.058 pos=4.950,4.000,2.535 vel=0.00,0.00,0.00
+  23.1s C [test] mover seen pos=-3.737,20.000,-49.275
+  23.6s S [test] mover t=30.012 pos=1.662,20.000,-49.861 yaw=30.0121
+  24.1s C [test] me t=20.088 pos=4.950,4.000,2.535 vel=0.00,0.00,0.00
+  24.1s C [test] mover seen pos=5.920,20.000,-48.059
+  24.6s S [test] mover t=31.012 pos=9.195,20.000,-43.930 yaw=31.0120
+  24.8s S [test] dm attributes Round=2 Label=round 2, tag TestTag at 31.092
+  24.8s C [test] client dm attribute Made2 Round 2
+  24.8s C [test] client dm attribute Made2 Label round 2
+  24.8s C [test] client dm tag added Made2
+  25.1s C [test] me t=21.096 pos=4.950,4.000,2.535 vel=0.00,0.00,0.00
+  25.1s C [test] mover seen pos=9.968,20.000,-39.207
+  25.6s S [test] mover t=32.012 pos=8.276,20.000,-34.386 yaw=32.0120
+  26.2s C [test] me t=22.104 pos=4.950,4.000,2.535 vel=0.00,0.00,0.00
+  26.2s C [test] mover seen pos=4.272,20.000,-30.959
+  26.6s S [test] mover t=33.012 pos=-0.252,20.000,-30.003 yaw=33.0119
+  26.8s S [test] dm reparent Made2 -> ReplicatedStorage.Holder at 33.108
+  26.8s C [test] client dm removed Made2 parent now Holder
+  26.8s C [test] client dm changed Made2 Parent Holder
+  27.2s C [test] me t=23.117 pos=4.950,4.000,2.535 vel=0.00,0.00,0.00
+  27.2s C [test] mover seen pos=-5.158,20.000,-31.433
+  27.6s S [test] mover t=34.012 pos=-8.548,20.000,-34.811 yaw=34.0120
+  28.2s C [test] me t=24.125 pos=4.950,4.000,2.535 vel=0.00,0.00,0.00
+  28.2s C [test] mover seen pos=-9.999,20.000,-39.877
+  28.6s S [test] mover t=35.012 pos=-8.985,20.000,-44.389 yaw=35.0119
+  28.8s C [test] client dm added Workspace.DataModelTest.Made2 at 24.763
+  28.8s C [test] client dm changed Made2 Parent DataModelTest
+  28.8s C [test] client dm changed Made2 Parent DataModelTest
+  29.2s C [test] me t=25.138 pos=4.950,4.000,2.535 vel=0.00,0.00,0.00
+  29.2s C [test] mover seen pos=-5.367,20.000,-48.438
+  29.6s S [test] mover t=36.012 pos=-1.162,20.000,-49.932 yaw=36.0118
+  29.8s S [test] dm destroy Made2 at 36.142
+  29.9s C [test] client dm destroying Made2 at 25.771
+  29.9s C [test] client dm destroying Made2 at 25.771
+  29.9s C [test] client dm removed Made2 parent now nil
+  29.9s C [test] client dm changed Made2 Parent nil
+  29.9s C [test] client dm changed Made2 Parent nil
+  30.2s C [test] me t=26.138 pos=4.950,4.000,2.535 vel=0.00,0.00,0.00
+  30.2s C [test] mover seen pos=4.351,20.000,-49.004
+  30.2s C [test] autorun equip TestTool at 26.179
+  30.2s C [test] tool client Equipped, mouse true
+  30.3s S [test] tool server Equipped by Player1
+  30.6s S [test] mover t=37.012 pos=7.730,20.000,-46.344 yaw=37.0118
+  31.2s C [test] me t=27.146 pos=4.950,4.000,2.535 vel=0.00,0.00,0.00
+  31.2s C [test] mover seen pos=9.929,20.000,-41.193
+  31.2s C [test] autorun activate 1 at 27.188
+  31.2s C [test] tool client Activated at 27.188
+  31.3s S [test] tool server Activated at 37.575
+  31.6s S [test] mover t=38.012 pos=9.515,20.000,-36.924 yaw=38.0118
+  32.0s C [test] autorun activate 2 at 27.904
+  32.0s C [test] tool client Activated at 27.904
+  32.0s S [test] tool server Activated at 38.292
+  32.2s C [test] me t=28.163 pos=4.950,4.000,2.535 vel=0.00,0.00,0.00
+  32.2s C [test] mover seen pos=6.377,20.000,-32.297
+  32.6s S [test] mover t=39.012 pos=2.553,20.000,-30.331 yaw=39.0117
+  32.7s C [test] autorun activate 3 at 28.608
+  32.7s C [test] tool client Activated at 28.608
+  32.7s S [test] tool server Activated at 38.992
+  33.2s C [test] me t=29.171 pos=4.950,4.000,2.535 vel=0.00,0.00,0.00
+  33.2s C [test] mover seen pos=-3.361,20.000,-30.582
+  33.4s C [test] tool client Unequipped
+  33.4s C [test] autorun unequipped at 29.329
+  33.4s S [test] tool server Unequipped
+  33.6s S [test] mover t=40.012 pos=-6.756,20.000,-32.627 yaw=40.0117
+  34.2s C [test] me t=30.175 pos=4.950,4.000,2.535 vel=0.00,0.00,0.00
+  34.2s C [test] mover seen pos=-9.739,20.000,-37.729
+  34.6s S [test] mover t=41.012 pos=-9.854,20.000,-41.701 yaw=41.0116
+  35.2s C [test] me t=31.196 pos=4.950,4.000,2.535 vel=0.00,0.00,0.00
+  35.2s C [test] mover seen pos=-7.048,20.000,-47.095
+  35.4s C [test] autorun walk to VelocityPad at 31.350
+  35.6s S [test] mover t=42.012 pos=-3.893,20.000,-49.211 yaw=42.0117
+  36.3s C [test] me t=32.217 pos=18.630,3.000,1.151 vel=15.92,0.00,-1.61
+  36.3s C [test] mover seen pos=2.323,20.000,-49.726
+  36.6s S [test] mover t=43.012 pos=5.
+  36.7s S [test] velocity pad: setting (0, 120, 0) at 42.975
+  37.3s C [test] me t=33.221 pos=29.256,3.700,0.075 vel=0.00,0.00,-0.00
+  37.3s C [test] mover seen pos=9.436,20.000,-43.310
+  37.6s S [test] mover t=44.011 pos=9.996,20.000,-39.708 yaw=44.0115
+  38.3s C [test] me t=34.238 pos=29.256,3.700,0.075 vel=0.00,0.00,0.00
+  38.3s C [test] mover seen pos=7.781,20.000,-33.719
+  38.6s S [test] mover t=45.011 pos=5.155,20.000,-31.431 yaw=45.0115
+  39.3s C [test] me t=35.242 pos=29.256,3.700,0.075 vel=0.00,0.00,0.00
+  39.3s C [test] mover seen pos=-1.247,20.000,-30.078
+  39.6s S [test] mover t=46.011 pos=-4.425,20.000,-31.032 yaw=46.0115
+  40.3s C [test] me t=36.271 pos=29.256,3.700,0.075 vel=0.00,0.00,0.00
+  40.3s C [test] mover seen pos=-9.093,20.000,-35.839
+  40.6s S [test] mover t=47.011 pos=-9.937,20.000,-38.877 yaw=47.0114
+  41.4s C [test] me t=37.288 pos=29.256,3.700,0.075 vel=0.00,0.00,0.00
+  41.4s C [test] mover seen pos=-8.415,20.000,-45.403
+  41.6s S [test] mover t=48.012 pos=-6.313,20.000,-47.756 yaw=48.0115
+  41.9s C [test] autorun walk to TeleportPad at 37.875
+  42.2s S [test] velocity pad: setting (0, 120, 0) at 48.475
+  42.3s C [test] me t=38.292 pos=22.825,2.977,0.067 vel=-16.00,0.90,-0.02
+  42.3s C [test] mover seen pos=0.343,20.000,-49.994
+  42.6s S [test] mover t=49.011 pos=3.114,20.000,-49.503 yaw=49.0114
+  42.9s S [test] dm create Workspace.DataModelTest.Made3 at 49.175
+  42.9s C [test] client dm added Workspace.DataModelTest.Made3 at 38.813
+  42.9s C [test] client dm changed Made3 Parent DataModelTest
+  43.3s C [test] me t=39.292 pos=6.825,3.000,0.047 vel=-16.00,0.00,-0.02
+  43.3s C [test] mover seen pos=8.590,20.000,-45.120
+  43.6s S [test] mover t=50.011 pos=9.679,20.000,-42.515 yaw=50.0113
+  44.4s C [test] me t=40.321 pos=-9.708,3.000,0.026 vel=-16.00,0.02,-0.02
+  44.4s C [test] mover seen pos=8.791,20.000,-35.233
+  44.6s S [test] mover t=51.011 pos=7.346,20.000,-33.215 yaw=51.0112
+  44.9s S [test] dm props Made3 Transparency 0.5 Size 3,1,4 Neon at 51.192
+  44.9s C [test] client dm changed Made3 Transparency 0.5
+  44.9s C [test] client dm changed Made3 Size 3, 1, 4
+  44.9s C [test] client dm changed Made3 Material Enum.Material.Neon
+  45.4s S [test] teleport pad: moving to (0, 30, 60) at 51.658
+  45.4s C [test] me t=41.325 pos=-0.267,30.052,60.000 vel=-16.00,1.90,-0.02
+  45.4s C [test] mover seen pos=0.749,20.000,-30.028
+  45.6s S [test] mover t=52.011 pos=-1.741,20.000,-30.153 yaw=52.0112
+  46.4s C [test] me t=42.338 pos=-8.391,3.000,47.322 vel=-6.65,0.00,-14.55
+  46.4s C [test] mover seen pos=-7.884,20.000,-33.849
+  46.6s S [test] mover t=53.011 pos=-9.226,20.000,-36.144 yaw=53.0112
+  46.9s S [test] dm attributes Round=3 Label=round 3, tag TestTag at 53.208
+  46.9s C [test] client dm attribute Made3 Round 3
+  46.9s C [test] client dm attribute Made3 Label round 3
+  46.9s C [test] client dm tag added Made3
+  47.4s C [test] me t=43.346 pos=-15.092,3.000,32.646 vel=-6.65,0.00,-14.55
+  47.4s C [test] mover seen pos=-9.490,20.000,-43.153
+  47.6s S [test] mover t=54.011 pos=-8.231,20.000,-45.680 yaw=54.0111
+  48.4s C [test] me t=44.358 pos=-21.794,3.000,17.971 vel=-6.65,0.00,-14.55
+  48.4s C [test] mover seen pos=-1.988,20.000,-49.800
+  48.6s S [test] mover t=55.011 pos=0.332,20.000,-49.994 yaw=55.0111
+  48.9s S [test] dm reparent Made3 -> ReplicatedStorage.Holder at 55.225
+  48.9s C [test] client dm removed Made3 parent now Holder
+  48.9s C [test] client dm changed Made3 Parent Holder
+  49.3s S [test] teleport pad: moving to (0, 30, 60) at 55.642
+  49.4s C [test] me t=45.375 pos=-0.665,29.461,58.545 vel=-6.65,-14.79,-14.55
+  49.4s C [test] mover seen pos=7.408,20.000,-46.718
+  49.6s S [test] mover t=56.011 pos=8.589,20.000,-45.121 yaw=56.0111
+  50.4s C [test] me t=46.396 pos=-4.273,3.000,51.341 vel=0.00,0.00,0.00
+  50.4s C [test] mover seen pos=9.658,20.000,-37.406
+  50.6s S [test] mover t=57.011 pos=8.950,20.000,-35.539 yaw=57.0111
+  50.9s C [test] client dm added Workspace.DataModelTest.Made3 at 46.871
+  50.9s C [test] client dm changed Made3 Parent DataModelTest
+  50.9s C [test] client dm changed Made3 Parent DataModelTest
+  51.5s C [test] me t=47.404 pos=-4.273,3.000,51.341 vel=0.00,0.00,0.00
+  51.5s C [test] mover seen pos=3.036,20.000,-30.472
+  51.6s S [test] mover t=58.011 pos=1.082,20.000,-30.059 yaw=58.0110
+  51.9s S [test] dm destroy Made3 at 58.258
+  51.9s C [test] client dm destroying Made3 at 47.904
+  51.9s C [test] client dm destroying Made3 at 47.904
+  51.9s C [test] client dm removed Made3 parent now nil
+  51.9s C [test] client dm changed Made3 Parent nil
+  51.9s C [test] client dm changed Made3 Parent nil
+  52.5s C [test] me t=48.408 pos=-4.273,3.000,51.341 vel=0.00,0.00,0.00
+  52.5s C [test] mover seen pos=-6.504,20.000,-32.404
+  52.6s S [test] mover t=59.011 pos=-7.780,20.000,-33.718 yaw=59.0110
+  53.5s C [test] me t=49.433 pos=-4.273,3.000,51.341 vel=0.00,0.00,0.00
+  53.5s C [test] mover seen pos=-9.882,20.000,-41.534
+  53.6s S [test] mover t=60.012 pos=-9.487,20.000,-43.161 yaw=60.0119
+  54.5s C [test] me t=50.442 pos=-4.273,3.000,51.341 vel=0.00,0.00,0.00
+  54.5s C [test] mover seen pos=-3.896,20.000,-49.210
+  54.7s S [test] mover t=61.011 pos=-2.476,20.000,-49.689 yaw=61.0109
+  55.0s C [test] autorun walk to KillPad at 50.904
+  55.5s C [test] me t=51.442 pos=-2.620,3.000,43.089 vel=3.14,0.00,-15.69
+  55.5s C [test] mover seen pos=4.938,20.000,-48.696
+  55.7s S [test] mover t=62.011 pos=6.815,20.000,-47.318 yaw=62.0108
+  56.0s S [test] kill pad: killing Player1 at 62.275
+  56.0s S [test] server Died Player1 at 62.275
+  56.0s C [test] client Died at 51.921
+  56.5s C [test] me t=52.446 pos=-0.323,1.400,31.180 vel=0.95,1.15,-10.20
+  56.5s C [test] mover seen pos=9.993,20.000,-40.375
+  56.6s S [test] mover t=63.011 pos=9.840,20.000,-38.219 yaw=63.0109
+  57.5s C [test] me t=53.450 pos=-0.278,1.195,30.110 vel=0.00,0.00,0.00
+  57.5s C [test] mover seen pos=5.013,20.000,-31.347
+  57.6s S [test] mover t=64.011 pos=3.819,20.000,-30.758 yaw=64.0108
+  58.5s C [test] me t=54.463 pos=-0.278,1.195,30.110 vel=0.00,0.00,0.00
+  58.5s C [test] mover seen pos=-4.572,20.000,-31.106
+  58.6s S [test] mover t=65.011 pos=-5.713,20.000,-31.792 yaw=65.0107
+  59.0s S [test] server CharacterRemoving Player1 at 65.308
+  59.0s S [test] server CharacterAdded Player1 Player1 at 65.308
+  59.0s C [test] client CharacterRemoving at 54.946
+  59.0s C [test] client CharacterAdded Workspace.Player1 at 54.946
+  59.1s C [test] client character children 7 backpack 1
+  59.1s C [test] autorun respawned true at 55.050
+  59.5s C [test] me t=55.458 pos=2.821,4.000,4.776 vel=0.00,0.00,0.00
+  59.5s C [test] mover seen pos=-9.968,20.000,-39.207
+  59.6s S [test] mover t=66.011 pos=-9.993,20.000,-40.372 yaw=66.0107
+  60.5s C [test] me t=56.475 pos=2.821,4.000,4.776 vel=0.00,0.00,0.00
+  60.5s C [test] mover seen pos=-5.921,20.000,-48.059
+  60.6s S [test] mover t=67.011 pos=-5.087,20.000,-48.610 yaw=67.0106
+  61.2s C [test] autorun walk to ReloadPad at 57.075
+  61.5s C [test] me t=57.488 pos=2.292,4.000,-1.752 vel=-1.29,0.00,-15.95
+  61.5s C [test] mover seen pos=3.426,20.000,-49.395
+  61.6s S [test] mover t=68.011 pos=4.496,20.000,-48.932 yaw=68.0105
+  62.6s C [test] me t=58.504 pos=0.976,3.000,-17.966 vel=-1.29,0.00,-15.95
+  62.6s C [test] mover seen pos=9.881,20.000,-41.539
+  62.6s S [test] mover t=69.012 pos=9.946,20.000,-41.033 yaw=69.0115
+  63.0s S [test] reload pad: LoadCharacter for Player1 at 69.292
+  63.0s S [test] server CharacterRemoving Player1 at 69.292
+  63.0s S [test] server CharacterAdded Player1 Player1 at 69.292
+  63.1s C [test] client CharacterRemoving at 58.942
+  63.1s C [test] client CharacterAdded Workspace.Player1 at 58.942
+  63.1s C [test] client character children 8 backpack 1
+  63.6s C [test] me t=59.517 pos=1.438,4.000,-1.837 vel=0.00,0.00,0.00
+  63.6s C [test] mover seen pos=6.758,20.000,-32.629
+  63.6s S [test] mover t=70.010 pos=6.252,20.000,-32.195 yaw=70.0105
+  64.6s C [test] me t=60.525 pos=1.438,4.000,-1.837 vel=0.00,0.00,0.00
+  64.6s C [test] mover seen pos=-2.712,20.000,-30.375
+  64.6s S [test] mover t=71.010 pos=-3.190,20.000,-30.522 yaw=71.0105
+  65.0s S [test] dm create Workspace.DataModelTest.Made4 at 71.292
+  65.1s C [test] client dm added Workspace.DataModelTest.Made4 at 60.988
+  65.1s C [test] client dm changed Made4 Parent DataModelTest
+  65.6s C [test] me t=61.538 pos=1.438,4.000,-1.837 vel=0.00,0.00,0.00
+  65.6s C [test] mover seen pos=-9.612,20.000,-37.241
+  65.6s S [test] mover t=72.010 pos=-9.698,20.000,-37.563 yaw=72.0104
+  66.6s C [test] me t=62.542 pos=1.438,4.000,-1.837 vel=0.00,0.00,0.00
+  66.6s C [test] mover seen pos=-7.516,20.000,-46.597
+  66.6s S [test] mover t=73.010 pos=-7.291,20.000,-46.844 yaw=73.0104
+  67.0s S [test] dm props Made4 Transparency 0.5 Size 3,1,4 Neon at 73.308
+  67.0s C [test] client dm changed Made4 Transparency 0.5
+  67.0s C [test] client dm changed Made4 Size 3, 1, 4
+  67.0s C [test] client dm changed Made4 Material Enum.Material.Neon
+  67.6s C [test] me t=63.550 pos=1.438,4.000,-1.837 vel=0.00,0.00,0.00
+  67.6s C [test] mover seen pos=1.655,20.000,-49.862
+  67.6s S [test] mover t=74.010 pos=1.819,20.000,-49.833 yaw=74.0103
+  68.6s S [test] mover t=75.010 pos=9.257,20.000,-43.783 yaw=75.0102
+  68.6s C [test] me t=64.567 pos=1.438,4.000,-1.837 vel=0.00,0.00,0.00
+  68.6s C [test] mover seen pos=9.193,20.000,-43.936
+  69.0s S [test] dm attributes Round=4 Label=round 4, tag TestTag at 75.325
+  69.0s C [test] client dm attribute Made4 Round 4
+  69.0s C [test] client dm attribute Made4 Label round 4
+  69.0s C [test] client dm tag added Made4
+  69.6s S [test] mover t=76.010 pos=8.185,20.000,-34.255 yaw=76.0102
+  69.7s C [test] me t=65.579 pos=1.438,4.000,-1.837 vel=0.00,0.00,0.00
+  69.7s C [test] mover seen pos=8.185,20.000,-34.255
+  70.6s S [test] mover t=77.010 pos=-0.412,20.000,-30.008 yaw=77.0102
+  70.7s C [test] me t=66.588 pos=1.438,4.000,-1.837 vel=0.00,0.00,0.00
+  70.7s C [test] mover seen pos=-0.744,20.000,-30.028
+  71.0s S [test] dm reparent Made4 -> ReplicatedStorage.Holder at 77.342
+  71.0s C [test] client dm removed Made4 parent now Holder
+  71.0s C [test] client dm changed Made4 Parent Holder
+  71.6s S [test] mover t=78.010 pos=-8.630,20.000,-34.948 yaw=78.0101
+  71.7s C [test] me t=67.596 pos=1.438,4.000,-1.837 vel=0.00,0.00,0.00
+  71.7s C [test] mover seen pos=-8.713,20.000,-35.092
+  72.6s S [test] mover t=79.010 pos=-8.914,20.000,-44.532 yaw=79.0101
+  72.7s C [test] me t=68.604 pos=1.438,4.000,-1.837 vel=0.00,0.00,0.00
+  72.7s C [test] mover seen pos=-8.758,20.000,-44.826
+  73.1s C [test] client dm added Workspace.DataModelTest.Made4 at 68.975
+  73.1s C [test] client dm changed Made4 Parent DataModelTest
+  73.1s C [test] client dm changed Made4 Parent DataModelTest
+  73.6s S [test] mover t=80.010 pos=-1.003,20.000,-49.950 yaw=80.0101
+  73.7s C [test] me t=69.608 pos=1.438,4.000,-1.837 vel=0.00,0.00,0.00
+  73.7s C [test] mover seen pos=-0.671,20.000,-49.977
+  74.1s S [test] dm destroy Made4 at 80.375
+  74.1s C [test] client dm destroying Made4 at 69.988
+  74.1s C [test] client dm destroying Made4 at 69.988
+  74.1s C [test] client dm removed Made4 parent now nil
+  74.1s C [test] client dm changed Made4 Parent nil
+  74.1s C [test] client dm changed Made4 Parent nil
+  74.6s S [test] mover t=81.010 pos=7.830,20.000,-46.220 yaw=81.0101
+  74.7s C [test] me t=70.613 pos=1.438,4.000,-1.837 vel=0.00,0.00,0.00
+  74.7s C [test] mover seen pos=8.033,20.000,-45.956
+  75.6s S [test] mover t=82.010 pos=9.465,20.000,-36.773 yaw=82.0100
+  75.7s C [test] me t=71.617 pos=1.438,4.000,-1.837 vel=0.00,0.00,0.00
+  75.7s C [test] mover seen pos=9.352,20.000,-36.459
+  76.2s C [test] autorun watch Mover at 72.142
+  76.6s S [test] mover t=83.010 pos=2.398,20.000,-30.292 yaw=83.0100
+  76.7s C [test] me t=72.625 pos=1.438,4.000,-1.837 vel=0.00,0.00,0.00
+  76.7s C [test] mover seen pos=1.911,20.000,-30.184
+  77.6s S [test] mover t=84.010 pos=-6.873,20.000,-32.736 yaw=84.0100
+  77.7s C [test] me t=73.629 pos=1.438,4.000,-1.837 vel=0.00,0.00,0.00
+  77.7s C [test] mover seen pos=-7.341,20.000,-33.210
+  78.6s S [test] mover t=85.010 pos=-9.826,20.000,-41.857 yaw=85.0098
+  78.7s C [test] me t=74.646 pos=1.438,4.000,-1.837 vel=0.00,0.00,0.00
+  78.7s C [test] mover seen pos=-9.680,20.000,-42.508
+  79.6s S [test] mover t=86.010 pos=-3.746,20.000,-49.272 yaw=86.0098
+  79.7s C [test] me t=75.671 pos=1.438,4.000,-1.837 vel=0.00,0.00,0.00
+  79.7s C [test] mover seen pos=-2.961,20.000,-49.552
+  80.6s S [test] mover t=87.010 pos=5.778,20.000,-48.162 yaw=87.0098
+  80.7s C [test] me t=76.671 pos=1.438,4.000,-1.837 vel=0.00,0.00,0.00
+  80.7s C [test] mover seen pos=6.564,20.000,-47.545
+  81.6s S [test] mover t=88.010 pos=9.990,20.000,-39.549 yaw=88.0097
+  81.8s C [test] me t=77.688 pos=1.438,4.000,-1.837 vel=0.00,0.00,0.00
+  81.8s C [test] mover seen pos=9.869,20.000,-38.388
+  82.6s S [test] mover t=89.010 pos=5.018,20.000,-31.350 yaw=89.0097
+  82.8s C [test] me t=78.688 pos=1.438,4.000,-1.837 vel=0.00,0.00,0.00
+  82.8s C [test] mover seen pos=3.823,20.000,-30.760
+  83.6s S [test] mover t=90.010 pos=-4.567,20.000,-31.104 yaw=90.0097
+  83.8s C [test] me t=79.692 pos=1.438,4.000,-1.837 vel=0.00,0.00,0.00
+  83.8s C [test] mover seen pos=-5.709,20.000,-31.790
+  84.6s S [test] mover t=91.010 pos=-9.953,20.000,-39.036 yaw=91.0097
+  84.8s C [test] me t=80.700 pos=1.438,4.000,-1.837 vel=0.00,0.00,0.00
+  84.8s C [test] mover seen pos=-9.998,20.000,-40.201
+  85.6s S [test] mover t=92.010 pos=-6.189,20.000,-47.855 yaw=92.0096
+  85.8s C [test] me t=81.704 pos=1.438,4.000,-1.837 vel=0.00,0.00,0.00
+  85.8s C [test] mover seen pos=-4.946,20.000,-48.691
+  86.2s C [test] autorun done at 82.158
+  86.6s S [test] mover t=93.010 pos=3.265,20.000,-49.452 yaw=93.0096
+  86.8s C [test] me t=82.713 pos=1.438,4.000,-1.837 vel=0.00,0.00,0.00
+  86.8s C [test] mover seen pos=4.492,20.000,-48.934
+  87.1s S [test] dm create Workspace.DataModelTest.Made5 at 93.408
+  87.1s C [test] client dm added Workspace.DataModelTest.Made5 at 83.021
+  87.1s C [test] client dm changed Made5 Parent DataModelTest
+  87.6s S [test] mover t=94.010 pos=9.717,20.000,-42.360 yaw=94.0095
+  87.8s C [test] me t=83.738 pos=1.438,4.000,-1.837 vel=0.00,0.00,0.00
+  87.8s C [test] mover seen pos=9.985,20.000,-40.549

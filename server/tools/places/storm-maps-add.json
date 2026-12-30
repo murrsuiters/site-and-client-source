@@ -1,0 +1,20 @@
+[
+ {
+  "why": "11 maps from STORM GOAT V.2 (9 Maps UPD-2), copied from its Workspace into the Maps templates; indexes are places among the Workspace's children (names repeat there)",
+  "from": "Workspace",
+  "to": "ServerStorage.Maps",
+  "names": [
+   { "index": 3, "name": "Room", "as": "Basement" },
+   { "index": 121, "name": "Model", "as": "Mansion" },
+   { "index": 7, "name": "Poolrooms" },
+   { "index": 8, "name": "Lobby" },
+   { "index": 12, "name": "Map", "as": "Warhead" },
+   { "index": 15, "name": "RoomCasino", "as": "Casino" },
+   { "index": 406, "name": "Beach Resort" },
+   { "index": 9791, "name": "Club", "as": "Storm Club" },
+   { "index": 9799, "name": "cclub", "as": "Night Club" },
+   { "index": 9800, "name": "NightCity", "as": "Night City" },
+   { "index": 9801, "name": "JpAveMap", "as": "Jp Avenue" }
+  ]
+ }
+]

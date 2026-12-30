@@ -1,0 +1,129 @@
+/// A chunk's bytes, read in order; reading past the end fails instead of trapping.
+namespace reggie.place
+
+/// A file that can't be read, and why.
+@derive(Show) pub struct Bad { pub why: str }
+
+pub struct Cursor { pub data: [u8], pub at: u64 }
+
+pub fn Cursor.new(data: [u8], at: u64) -> Cursor { Cursor { data: data, at: at } }
+
+pub fn Cursor.left(c: Cursor) -> u64 {
+    if c.at >= c.data.len() { 0 } else { c.data.len() - c.at }
+}
+
+/// Moves past n bytes; where they start.
+pub fn Cursor.skip(mut c: Cursor, n: u64) -> u64 fails { Bad } {
+    if n > c.left() { fail Bad { why: "chunk ends early" } }
+    let start = c.at
+    c.at = start + n
+    start
+}
+
+pub fn Cursor.u8(mut c: Cursor) -> u8 fails { Bad } {
+    let i = c.skip(1)?
+    c.data[i]
+}
+
+pub fn Cursor.u16(mut c: Cursor) -> u32 fails { Bad } {
+    let i = c.skip(2)?
+    c.data[i].to_u32() | (c.data[i + 1].to_u32() << 8)
+}
+
+pub fn Cursor.u32(mut c: Cursor) -> u32 fails { Bad } {
+    let i = c.skip(4)?
+    le32(c.data, i)
+}
+
+/// A length in the file, as an index.
+pub fn Cursor.size(mut c: Cursor) -> u64 fails { Bad } { c.u32()?.to_u64() }
+
+/// count big-endian words stored as four byte planes.
+pub fn Cursor.words(mut c: Cursor, count: u64) -> Vec<u32> fails { Bad } {
+    let i = c.skip(count * 4)?
+    let d: [u8] = c.data[i..i + count * 4]
+    let out = Vec.with_capacity<u32>(count)
+    for k in 0..count {
+        out.push((d[k].to_u32() << 24) | (d[k + count].to_u32() << 16) | (d[k + 2 * count].to_u32() << 8) | d[k + 3 * count].to_u32())
+    }
+    out
+}
+
+pub fn le32(d: [u8], i: u64) -> u32 {
+    d[i].to_u32() | (d[i + 1].to_u32() << 8) | (d[i + 2].to_u32() << 16) | (d[i + 3].to_u32() << 24)
+}
+
+pub fn le64(d: [u8], i: u64) -> u64 { le32(d, i).to_u64() | (le32(d, i + 4).to_u64() << 32) }
+
+pub fn put32(mut d: [u8], i: u64, x: u32) {
+    d[i] = x.to_u8()
+    d[i + 1] = (x >> 8).to_u8()
+    d[i + 2] = (x >> 16).to_u8()
+    d[i + 3] = (x >> 24).to_u8()
+}
+
+pub fn f32_at(d: [u8], i: u64) -> f64 { std.f32.from_bits(le32(d, i)).to_f64() }
+
+/// The format's zigzag: 0, -1, 1, -2, ...
+pub fn zigzag(w: u32) -> i64 {
+    let half = (w >> 1).to_i64()
+    if w & 1 == 1 { -half - 1 } else { half }
+}
+
+/// An "RBX float"'s bits as IEEE bits (the file moves the sign to bit 0).
+pub fn unrotate(w: u32) -> u32 { (w >> 1) | (w << 31) }
+
+/// Text bytes read as Latin-1 (class and property names: ASCII in practice).
+pub fn latin1(d: [u8]) -> str {
+    let ascii = true
+    for b in d { if b >= 128 { ascii = false } }
+    if ascii { return std.text.from_utf8_lossy(d) }
+    let wide = Vec.with_capacity<u8>(d.len() * 2)
+    for b in d {
+        if b < 128 { wide.push(b) } else {
+            wide.push(0xC0 | (b >> 6))
+            wide.push(0x80 | (b & 0x3F))
+        }
+    }
+    std.text.from_utf8_lossy(wide.view_of())
+}
+
+/// An LZ4 block into out, whose length is the expected size.
+pub fn lz4(d: [u8], mut out: [u8]) fails { Bad } {
+    let i: u64 = 0
+    let o: u64 = 0
+    while i < d.len() {
+        let token = d[i]
+        i = i + 1
+        let literal = (token >> 4).to_u64()
+        if literal == 15 { literal = literal + lz4_more(d, mut i)? }
+        if literal > d.len() - i || literal > out.len() - o { fail Bad { why: "LZ4: corrupt block" } }
+        for k in 0..literal { out[o + k] = d[i + k] }
+        i = i + literal
+        o = o + literal
+        if i >= d.len() { break }
+        if i + 2 > d.len() { fail Bad { why: "LZ4: corrupt block" } }
+        let back = d[i].to_u64() | (d[i + 1].to_u64() << 8)
+        i = i + 2
+        let matched = (token & 15).to_u64()
+        if matched == 15 { matched = matched + lz4_more(d, mut i)? }
+        matched = matched + 4
+        if back == 0 || back > o || matched > out.len() - o { fail Bad { why: "LZ4: corrupt block" } }
+        let from = o - back
+        for k in 0..matched { out[o + k] = out[from + k] }
+        o = o + matched
+    }
+    if o != out.len() { fail Bad { why: "LZ4: size mismatch" } }
+}
+
+priv fn lz4_more(d: [u8], mut i: u64) -> u64 fails { Bad } {
+    let sum: u64 = 0
+    while true {
+        if i >= d.len() { fail Bad { why: "LZ4: corrupt block" } }
+        let b = d[i]
+        i = i + 1
+        sum = sum + b.to_u64()
+        if b != 255 { break }
+    }
+    sum
+}

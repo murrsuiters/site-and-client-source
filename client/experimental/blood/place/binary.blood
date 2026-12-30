@@ -1,0 +1,451 @@
+/// Binary place and model files (.rbxl, .rbxm), a chunk at a time.
+namespace reggie.place
+
+/// A PRNT record's parent of a root.
+const ROOT: u32 = 0xFFFF_FFFE
+const MAX_CHUNK: u64 = 1_000_000_000
+
+struct Reader {
+    strings: Strings,
+    classes: Vec<Class>,
+    /// INST group id -> class.
+    groups: Map<u32, u64>,
+    /// Referent -> instance.
+    refs: Map<i64, u32>,
+    file_ids: Vec<u32>,
+    class_of: Vec<u32>,
+    link_child: Vec<u32>,
+    link_parent: Vec<u32>,
+    shared: Vec<u32>,
+}
+
+pub fn read_binary(file: [u8], schema: Schema) -> Place fails { Bad } {
+    if file.len() < 32 || !(std.bytes.cmp(file[0..8], b"<roblox!") is .Equal) { fail Bad { why: "not a binary place file" } }
+    let r = Reader { strings: Strings.new(), classes: [], groups: Map.new(), refs: Map.new(), file_ids: [], class_of: [], link_child: [], link_parent: [], shared: [] }
+    let at: u64 = 32
+    let data: Vec<u8> = []
+    while at + 16 <= file.len() {
+        let name = file[at..at + 4]
+        let packed = le32(file, at + 4).to_u64()
+        let size = le32(file, at + 8).to_u64()
+        if name[0] == 'E' && name[1] == 'N' && name[2] == 'D' { break }
+        let length = if packed != 0 { packed } else { size }
+        at = at + 16
+        if length > file.len() - at { fail Bad { why: "file ends inside a chunk" } }
+        if size > MAX_CHUNK { fail Bad { why: "a chunk is too large" } }
+        let raw = file[at..at + length]
+        at = at + length
+        data.clear()
+        if packed == 0 { data.push_bytes(raw) }
+        else if raw.len() >= 4 && le32(raw, 0) == 0xFD2F_B528 {
+            let n = try { std.compress.zstd.decompress_into(raw, size, mut data)? } catch { _ => fail Bad { why: "zstd chunk" } }
+            if n != size { fail Bad { why: "zstd chunk size mismatch" } }
+        } else {
+            data = Vec.filled(size, 0u8)
+            lz4(raw, mut data)?
+        }
+        match name[0] {
+            'I' => r.inst(data.view_of())?,
+            'P' => if name[2] == 'O' { r.prop(data.view_of(), schema)? } else { r.prnt(data.view_of())? },
+            'S' => if name[1] == 'S' { r.sstr(data.view_of())? },
+            _ => (),
+        }
+    }
+    finish(move r)
+}
+
+fn Reader.inst(mut r: Reader, d: [u8]) fails { Bad } {
+    let c = Cursor.new(d, 0)
+    let group = c.u32()?
+    let n = c.size()?
+    let i = c.skip(n)?
+    let name = latin1(d[i..i + n])
+    let _ = c.u8()?
+    let count = c.size()?
+    let words = c.words(count)?
+    let class = r.classes.len()
+    r.groups.insert(group, class)
+    r.classes.push(Class { name, first: r.file_ids.len().to_u32(), count, columns: [] })
+    let referent: i64 = 0
+    for w in words {
+        referent = referent + zigzag(w)
+        if referent < 0 || referent >= ROOT.to_i64() { fail Bad { why: "referent out of range" } }
+        if r.refs.contains(referent) { fail Bad { why: "referent $referent used twice" } }
+        r.refs.insert(referent, r.file_ids.len().to_u32())
+        r.file_ids.push(referent.to_u32())
+        r.class_of.push(class.to_u32())
+    }
+}
+
+fn Reader.prnt(mut r: Reader, d: [u8]) fails { Bad } {
+    let c = Cursor.new(d, 1)
+    let count = c.size()?
+    let children = c.words(count)?
+    let parents = c.words(count)?
+    let child: i64 = 0
+    let parent: i64 = 0
+    for i in 0..count {
+        child = child + zigzag(children[i])
+        parent = parent + zigzag(parents[i])
+        let slot = r.refs.get(child) ?? NONE
+        if slot == NONE { continue }
+        r.link_child.push(slot)
+        r.link_parent.push(if parent == -1 { ROOT } else { r.refs.get(parent) ?? NONE })
+    }
+}
+
+fn Reader.sstr(mut r: Reader, d: [u8]) fails { Bad } {
+    let c = Cursor.new(d, 4)
+    let count = c.size()?
+    // Each SSTR chunk numbers its strings from 0.
+    for k in 0..count {
+        let _ = c.skip(16)?
+        let n = c.size()?
+        let i = c.skip(n)?
+        let id = r.strings.intern(d[i..i + n], .Latin1)
+        if k < r.shared.len() { r.shared[k] = id } else { r.shared.push(id) }
+    }
+}
+
+fn Reader.text(mut r: Reader, d: [u8], text: bool) -> u32 {
+    r.strings.intern(d, if text && is_valid_utf8(d) { .Utf8 } else { .Latin1 })
+}
+
+fn Reader.prop(mut r: Reader, d: [u8], schema: Schema) fails { Bad } {
+    let c = Cursor.new(d, 0)
+    let group = c.u32()?
+    let n = c.size()?
+    let i = c.skip(n)?
+    let name = latin1(d[i..i + n])
+    let class = r.groups.get(group) ?? 0xFFFF_FFFF_FFFF
+    if class >= r.classes.len() { fail Bad { why: "property $name of an unknown class" } }
+    let count = r.classes[class].count
+    if c.left() == 0 || count == 0 { return }
+    // 16 random bytes an instance that nothing reads.
+    if name == "UniqueId" || name == "HistoryId" { return }
+    let text = !schema.is_binary(r.classes[class].name, name)
+    let at = c.at
+    let column = match d[at] {
+        0x22 => match r.content(name, d, at + 1, count, text) { .Some(x) => x, .None => r.plain(name, d, at, count, text)? },
+        0x20 => match r.font(name, d, at + 1, count) { .Some(x) => x, .None => r.plain(name, d, at, count, text)? },
+        0x19 => match physical(name, d, at + 1, count) { .Some(x) => x, .None => r.plain(name, d, at, count, text)? },
+        0x14 => match int16s(name, d, at + 1, count) { .Some(x) => x, .None => r.plain(name, d, at, count, text)? },
+        _ => r.plain(name, d, at, count, text)?,
+    }
+    column.pack(count)
+    match r.classes[class].find(name) {
+        .Some(k) => {
+            if r.classes[class].columns[k].kind != column.kind { fail Bad { why: "Property type mismatch: $name" } }
+            r.classes[class].columns[k] = move column
+        }
+        .None => r.classes[class].columns.push(move column),
+    }
+}
+
+/// Content: what each value is (1: a URI), the URIs, then object references.
+fn Reader.content(mut r: Reader, name: str, d: [u8], at: u64, count: u64, text: bool) -> Option<Column> {
+    let c = Cursor.new(d, at)
+    let kinds = c.words(count) ?? return .None
+    let given = c.size() ?? return .None
+    let wanted: u64 = 0
+    for k in kinds { if zigzag(k) == 1 { wanted = wanted + 1 } }
+    if given != wanted { return .None }
+    let ids: Vec<u32> = []
+    for _ in 0..given {
+        let n = c.size() ?? return .None
+        let i = c.skip(n) ?? return .None
+        ids.push(r.text(d[i..i + n], text))
+    }
+    let column = Column.new(name, .String, .Str, count)
+    let next: u64 = 0
+    for row in 0..count {
+        if zigzag(kinds[row]) == 1 {
+            put32(mut column.rows, 4 * row, ids[next])
+            next = next + 1
+        }
+    }
+    .Some(move column)
+}
+
+fn Reader.font(mut r: Reader, name: str, d: [u8], at: u64, count: u64) -> Option<Column> {
+    let c = Cursor.new(d, at)
+    let column = Column.new(name, .String, .Font, count)
+    for row in 0..count {
+        let n = c.size() ?? return .None
+        let i = c.skip(n) ?? return .None
+        let family = r.strings.intern(d[i..i + n], .Utf8)
+        let weight = c.skip(2) ?? return .None
+        let style = c.u8() ?? return .None
+        let m = c.size() ?? return .None
+        let j = c.skip(m) ?? return .None
+        let face = r.strings.intern(d[j..j + m], .Latin1)
+        let o = 11 * row
+        put32(mut column.rows, o, family)
+        column.rows[o + 4] = d[weight]
+        column.rows[o + 5] = d[weight + 1]
+        column.rows[o + 6] = style
+        put32(mut column.rows, o + 7, face)
+    }
+    if c.at != d.len() { return .None }
+    .Some(move column)
+}
+
+/// PhysicalProperties: 0 / 1 + five floats, or 2 / 3 + six (AcousticAbsorption).
+fn physical(name: str, d: [u8], at: u64, count: u64) -> Option<Column> {
+    let c = Cursor.new(d, at)
+    let column = Column.new(name, .PhysicalProperties, .Phys, count)
+    for row in 0..count {
+        let flag = c.u8() ?? return .None
+        if flag > 3 { return .None }
+        if flag & 1 == 1 {
+            let n: u64 = if flag == 3 { 24 } else { 20 }
+            let i = c.skip(n) ?? return .None
+            column.rows[25 * row] = flag
+            for k in 0..n { column.rows[25 * row + 1 + k] = d[i + k] }
+        }
+    }
+    if c.at != d.len() { return .None }
+    .Some(move column)
+}
+
+fn int16s(name: str, d: [u8], at: u64, count: u64) -> Option<Column> {
+    if d.len() != at + 6 * count { return .None }
+    let column = Column.new(name, .Vector3, .V3i16, count)
+    for k in 0..6 * count { column.rows[k] = d[at + k] }
+    .Some(move column)
+}
+
+/// Every layout the format has had from the start.
+fn Reader.plain(mut r: Reader, name: str, d: [u8], at: u64, count: u64, text: bool) -> Column fails { Bad } {
+    let c = Cursor.new(d, at)
+    let ty = c.u8()?
+    let optional = ty == 0x1E
+    if optional { ty = c.u8()? }
+    let column = r.values(name, mut c, ty, count, text)?
+    if optional {
+        // A bool array follows: which rows have a value.
+        if c.left() == count + 1 && d[c.at] == 0x02 {
+            let all = true
+            for row in 0..count { if d[c.at + 1 + row] == 0 { all = false } }
+            if !all { column.present = [d[c.at + 1 + row] != 0 for row in 0..count] }
+        } else if column.kind != .Other { return Column.new(name, column.kind, .Optional, count) }
+    }
+    column
+}
+
+/// n floats a row from byte planes, n columns one after another.
+fn floats(mut c: Cursor, mut out: Column, count: u64, n: u64, offset: u64) fails { Bad } {
+    let stride = out.layout.stride()
+    for k in 0..n {
+        let words = c.words(count)?
+        for row in 0..count { put32(mut out.rows, row * stride + offset + 4 * k, unrotate(words[row])) }
+    }
+}
+
+fn words(mut c: Cursor, mut out: Column, count: u64, offset: u64) fails { Bad } {
+    let stride = out.layout.stride()
+    let words = c.words(count)?
+    for row in 0..count { put32(mut out.rows, row * stride + offset, words[row]) }
+}
+
+/// The next n bytes a row, as they are.
+fn bytes(mut c: Cursor, mut out: Column, count: u64, n: u64) fails { Bad } {
+    let i = c.skip(count * n)?
+    for k in 0..count * n { out.rows[k] = c.data[i + k] }
+}
+
+fn Reader.values(mut r: Reader, name: str, mut c: Cursor, ty: u8, count: u64, text: bool) -> Column fails { Bad } {
+    match ty {
+        0x01 => {
+            let out = Column.new(name, .String, .Str, count)
+            for row in 0..count {
+                let n = c.size()?
+                let i = c.skip(n)?
+                put32(mut out.rows, 4 * row, r.text(c.data[i..i + n], text))
+            }
+            out
+        }
+        0x02 => {
+            let out = Column.new(name, .Bool, .Bool, count)
+            bytes(mut c, mut out, count, 1)?
+            for row in 0..count { if out.rows[row] != 0 { out.rows[row] = 1 } }
+            out
+        }
+        0x03 => { let out = Column.new(name, .Int, .Int, count); words(mut c, mut out, count, 0)?; out }
+        0x04 => { let out = Column.new(name, .Float, .Floats(1), count); floats(mut c, mut out, count, 1, 0)?; out }
+        0x05 => { let out = Column.new(name, .Double, .Double, count); bytes(mut c, mut out, count, 8)?; out }
+        0x06 => {
+            let out = Column.new(name, .UDim, .UDim, count)
+            floats(mut c, mut out, count, 1, 0)?
+            words(mut c, mut out, count, 4)?
+            out
+        }
+        0x07 => {
+            let out = Column.new(name, .UDim2, .UDim2, count)
+            floats(mut c, mut out, count, 2, 0)?
+            words(mut c, mut out, count, 8)?
+            words(mut c, mut out, count, 12)?
+            out
+        }
+        0x08 => {
+            let out = Column.new(name, .Ray, .Floats(6), count)
+            for k in 0..6 * count { put32(mut out.rows, 4 * k, unrotate(c.u32()?)) }
+            out
+        }
+        0x09 => { let out = Column.new(name, .Faces, .Faces, count); bytes(mut c, mut out, count, 1)?; out }
+        0x0A => { let out = Column.new(name, .Axes, .Axes, count); bytes(mut c, mut out, count, 1)?; out }
+        0x0B => { let out = Column.new(name, .BrickColor, .Uint, count); words(mut c, mut out, count, 0)?; out }
+        0x12 => { let out = Column.new(name, .Enum, .Uint, count); words(mut c, mut out, count, 0)?; out }
+        0x0C => { let out = Column.new(name, .Color3, .Floats(3), count); floats(mut c, mut out, count, 3, 0)?; out }
+        0x0D => { let out = Column.new(name, .Vector2, .Floats(2), count); floats(mut c, mut out, count, 2, 0)?; out }
+        0x0E => { let out = Column.new(name, .Vector3, .Floats(3), count); floats(mut c, mut out, count, 3, 0)?; out }
+        0x18 => { let out = Column.new(name, .Rect2D, .Floats(4), count); floats(mut c, mut out, count, 4, 0)?; out }
+        0x17 => { let out = Column.new(name, .NumberRange, .Floats(2), count); bytes(mut c, mut out, count, 8)?; out }
+        0x10 => {
+            let out = Column.new(name, .CFrame, .Floats(12), count)
+            for row in 0..count {
+                let id = c.u8()?
+                if id == 0 {
+                    let i = c.skip(36)?
+                    for k in 0..36 { out.rows[48 * row + 12 + k] = c.data[i + k] }
+                } else {
+                    let m = rotation(id)?
+                    for k in 0..9 { put32(mut out.rows, 48 * row + 12 + 4 * k, m[k].to_f32().to_bits()) }
+                }
+            }
+            floats(mut c, mut out, count, 3, 0)?
+            out
+        }
+        0x13 => {
+            let out = Column.new(name, .Instance, .Ref, count)
+            let list = c.words(count)?
+            let referent: i64 = 0
+            for row in 0..count {
+                referent = referent + zigzag(list[row])
+                put32(mut out.rows, 4 * row, r.refs.get(referent) ?? NONE)
+            }
+            out
+        }
+        0x15 | 0x16 => {
+            let per: u64 = if ty == 0x15 { 12 } else { 20 }
+            let out = if ty == 0x15 { Column.new(name, .NumberSequence, .NumSeq, count) } else { Column.new(name, .ColorSequence, .ColorSeq, count) }
+            for row in 0..count {
+                let n = c.size()?
+                let i = c.skip(n * per)?
+                put32(mut out.rows, 8 * row, (out.extra.len() / 4).to_u32())
+                put32(mut out.rows, 8 * row + 4, n.to_u32())
+                out.extra.push_bytes(c.data[i..i + n * per])
+            }
+            out
+        }
+        0x19 => {
+            // The older reading, when the newer one doesn't fit.
+            let out = Column.new(name, .PhysicalProperties, .Phys, count)
+            for row in 0..count {
+                if c.u8()? != 0 {
+                    out.rows[25 * row] = 1
+                    for k in 0..5 { put32(mut out.rows, 25 * row + 1 + 4 * k, unrotate(c.u32()?)) }
+                }
+            }
+            out
+        }
+        0x1A => {
+            let out = Column.new(name, .Color3, .Color3u8, count)
+            let i = c.skip(3 * count)?
+            for row in 0..count { for k in 0..3 { out.rows[3 * row + k] = c.data[i + k * count + row] } }
+            out
+        }
+        0x1B => {
+            let out = Column.new(name, .Int64, .Int64, count)
+            let i = c.skip(8 * count)?
+            for row in 0..count {
+                let z: u64 = 0
+                for k in 0..8 { z = (z << 8) | c.data[i + k * count + row].to_u64() }
+                let v = if z & 1 == 1 { (z >> 1) ^ 0xFFFF_FFFF_FFFF_FFFF } else { z >> 1 }
+                put32(mut out.rows, 8 * row, v.to_u32())
+                put32(mut out.rows, 8 * row + 4, (v >> 32).to_u32())
+            }
+            out
+        }
+        0x1C => {
+            let out = Column.new(name, .SharedString, .Shared, count)
+            let list = c.words(count)?
+            for row in 0..count {
+                if list[row].to_u64() >= r.shared.len() { fail Bad { why: "shared string index" } }
+                put32(mut out.rows, 4 * row, r.shared[list[row].to_u64()])
+            }
+            out
+        }
+        0x1D => Column.new(name, .UnknownScriptFormat, .NoFormat, count),
+        0x1F => {
+            let out = Column.new(name, .UniqueId, .UniqueId, count)
+            let i = c.skip(16 * count)?
+            for row in 0..count { for k in 0..16 { out.rows[16 * row + k] = c.data[i + k * count + row] } }
+            out
+        }
+        _ => {
+            if ty == 0x0F && c.left() >= 4 * count {
+                let out = Column.new(name, .Other, .V2i16, count)
+                bytes(mut c, mut out, count, 4)?
+                return out
+            }
+            let out = Column.new(name, .Other, .Raw, count)
+            c.at = c.data.len()
+            out
+        }
+    }
+}
+
+/// The 9 numbers of a CFrame rotation id (1..=36: which way right and up point).
+pub fn rotation(id: u8) -> [f64; 9] fails { Bad } {
+    if id == 0 || id > 36 { fail Bad { why: "CFrame rotation id $id" } }
+    let k = id.to_u64() - 1
+    let r = face(k / 6)
+    let u = face(k % 6)
+    let b = [r[1] * u[2] - u[1] * r[2], r[2] * u[0] - u[2] * r[0], r[0] * u[1] - u[0] * r[1]]
+    [r[0], u[0], b[0], r[1], u[1], b[1], r[2], u[2], b[2]]
+}
+
+fn face(k: u64) -> [f64; 3] {
+    match k { 0 => [1.0, 0.0, 0.0], 1 => [0.0, 1.0, 0.0], 2 => [0.0, 0.0, 1.0], 3 => [-1.0, 0.0, 0.0], 4 => [0.0, -1.0, 0.0], _ => [0.0, 0.0, -1.0] }
+}
+
+fn finish(move r: Reader) -> Place {
+    let Reader { strings, classes, file_ids, class_of, link_child, link_parent, shared, .. } = move r
+    // AttributesSerialize goes last.
+    for class in mut classes {
+        if class.find("AttributesSerialize") is .Some(i) {
+            if class.columns.try_remove(i) is .Some(column) { class.columns.push(column.clone()) }
+        }
+    }
+    // A child's parent is the last record that gives it one, and it is
+    // among that parent's children where that record puts it.
+    let n = file_ids.len()
+    let parents: Vec<u32> = Vec.filled(n, NONE)
+    let last: Vec<u64> = Vec.filled(n, 0xFFFF_FFFF_FFFF)
+    let roots: Vec<u32> = []
+    for i in 0..link_child.len() {
+        let child = link_child[i]
+        if link_parent[i] == ROOT { roots.push(child) } else {
+            parents[child.to_u64()] = link_parent[i]
+            last[child.to_u64()] = i
+        }
+    }
+    let end: Vec<u64> = Vec.filled(n + 1, 0u64)
+    let order: Vec<u32> = []
+    for i in 0..link_child.len() {
+        let child = link_child[i].to_u64()
+        if link_parent[i] == ROOT || last[child] != i || parents[child] == NONE { continue }
+        order.push(link_child[i])
+        let p = parents[child].to_u64()
+        end[p + 1] = end[p + 1] + 1
+    }
+    for i in 0..n { end[i + 1] = end[i + 1] + end[i] }
+    let list: Vec<u32> = Vec.filled(order.len(), 0u32)
+    for child in order {
+        let p = parents[child.to_u64()].to_u64()
+        list[end[p]] = child
+        end[p] = end[p] + 1
+    }
+    Place { strings, classes, class_of, parents, file_ids, child_list: list, child_end: end, roots, shared }
+}

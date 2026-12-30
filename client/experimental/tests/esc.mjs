@@ -1,0 +1,72 @@
+// The Roblox menu, the player list's menu and the thumbstick, on a page without a game: what each button and key does.
+//   node client/experimental/tests/esc.mjs
+import { createServer } from "node:http"; import { readFileSync, existsSync } from "node:fs"; import { fileURLToPath } from "node:url";
+import { build } from "esbuild"; import { createRequire } from "node:module";
+const root = fileURLToPath(new URL("../../../", import.meta.url)), { chromium } = createRequire(import.meta.url)("playwright");
+const page = `import { Core } from "./core.js"; import { Stick } from "./stick.js"; import { Api } from "./api.js"; import { touch } from "./controls.js";
+const api = new Api(await (await fetch("/lite/api.json")).json()), list = ["me", "Bunny", "mika"].map((n, i) => ({ id: i + 9, className: "Player", children: new Set(), p: { Name: n, DisplayName: n, UserId: i + 1 } })), log = (window.log = []);
+const scripts = { api, player: () => list[0], service: (n) => n, impl: () => (...a) => log.push(a.slice(1).join("|")), fire: (s, e) => log.push(e) };
+const stage = { touch, ready: true, scripts, gui: { v: () => 0 }, world: { services: new Map() }, players: () => [...list], readout: () => "60 frames", reset: () => log.push("respawned"), controls: { holdMouse: () => log.push("mouse") },
+  option(k, v) { this.options[k] = v; log.push(k + "=" + v); }, options: { volume: 0.6, sensitivity: 1, view: touch ? 900 : 2500, shadows: true, lampShadows: true, glow: true, shiftLock: true } };
+// The site's friends: mika asked, Bunny is a stranger. (A made-up one that can also refuse.)
+const site = (window.site = { friends: [], incoming: [{ id: 3, name: "mika" }], outgoing: [], no: null }), real = fetch, lists = ["friends", "incoming", "outgoing"];
+window.fetch = async (u, o) => {
+  if (!String(u).startsWith("/api/friends")) return real(u, o);
+  const what = String(u).split("/")[3], id = o?.body && JSON.parse(o.body).userId; if (what) log.push(what + " " + id);
+  if (what && site.no) return new Response(JSON.stringify({ error: site.no }), { status: 400 });
+  if (what) { const asked = site.incoming.some((x) => x.id === id); for (const l of lists) site[l] = site[l].filter((x) => x.id !== id); if (what === "accept" || (what === "request" && asked)) site.friends.push({ id }); else if (what === "request") site.outgoing.push({ id }); }
+  return new Response(JSON.stringify(site));
+};
+document.body.classList.toggle("touch", touch); document.getElementById("cover").classList.add("gone"); const core = (window.core = new Core(document.getElementById("ui"), stage)); core.show(); core.list(); core.esc.leave = () => log.push("left"); window.thumb = new Stick(document.getElementById("stick")); window.up = true;`;
+const js = (await build({ stdin: { contents: page, resolveDir: root + "client/experimental/src" }, bundle: true, write: false, format: "esm", logLevel: "error", loader: { ".wasm": "file" }, outdir: "/x" })).outputFiles[0].text, html = readFileSync(root + "client/web/lite/index.html", "utf8").replace('src="/lite/app.js"', 'src="/t.js"');
+const server = createServer((q, a) => { const u = new URL(q.url, "http://x").pathname, type = { "/": ["text/html", html], "/t.js": ["text/javascript", js] }[u]; if (type) { a.setHeader("content-type", type[0]); a.end(type[1]); return; } const f = root + (u.startsWith("/webclient/") ? "client/engine" : /^\/(portal|branding|coming-soon)\//.test(u) ? "website/public" : "client/web") + u; if (existsSync(f)) a.end(readFileSync(f)); else { a.statusCode = 404; a.end(); } }).listen(0);
+const browser = await chromium.launch(); let bad = 0; const is = (what, got, want) => { const ok = JSON.stringify(got) === JSON.stringify(want); if (!ok) { bad++; console.log(`${what}: got ${JSON.stringify(got)}, wanted ${JSON.stringify(want)}`); } };
+await Promise.all([{ viewport: { width: 1280, height: 720 } }, { viewport: { width: 844, height: 390 }, hasTouch: true, isMobile: true }, { viewport: { width: 390, height: 844 }, hasTouch: true, isMobile: true }].map(async (options) => {
+  const p = await (await browser.newContext(options)).newPage(), phone = Boolean(options.hasTouch); p.setDefaultTimeout(5000); p.on("pageerror", (e) => { bad++; console.log("error", e.message); });
+  await p.goto(`http://127.0.0.1:${server.address().port}/`); await p.waitForFunction(() => window.up);
+  const log = () => p.evaluate(() => log.splice(0)), key = (k) => p.evaluate((n) => core.key(n), k), click = (text) => p.locator(`.menu button:visible`, { hasText: new RegExp(`${text}$`) }).first().click(), row = (name) => p.locator(".menu .row", { hasText: name });
+  const there = () => p.waitForFunction(() => !document.getAnimations().some((a) => a.effect.target.closest?.("#ui"))); // (whatever slides has arrived)
+  await p.click(".logo"); is("opens", await log(), ["MenuOpened"]); is("people", await p.locator(".person b").allTextContents(), ["me", "Bunny", "mika"]);
+  is("everything behind it is hidden", await p.evaluate(() => [...document.querySelectorAll(".players, .chat, #jump, #stick")].filter((e) => getComputedStyle(e).visibility !== "hidden").length), 0);
+  await p.locator(".person button", { hasText: "Mute" }).first().click(); is("muted", await p.evaluate(() => [...core.muted]), [2]); await p.locator(".person button", { hasText: "Unmute" }).click(); is("unmuted", await p.evaluate(() => core.muted.size), 0);
+  // The settings.
+  await click("Settings"); await row("Volume").getByTitle("More").click(); await row("Volume").getByTitle("Less").click(); is("louder, quieter", await log(), ["volume=0.7", "volume=0.6"]);
+  const at = await row("Volume").locator(".bar10").boundingBox(); await p.mouse.move(at.x + at.width * 0.25, at.y + 10); await p.mouse.down(); await p.mouse.move(at.x + at.width * 0.95, at.y + 10); await p.mouse.move(at.x - 20, at.y + 10); await p.mouse.up(); is("along the bar", await log(), ["volume=0.3", "volume=1", "volume=0"]);
+  is("silent", await row("Volume").locator(".lit").count(), 0); await row("View Distance").getByTitle("Less").click(); is("view", await log(), [`view=${phone ? 700 : 2000}`]);
+  await row("Glow").getByTitle("Next").click(); await row("Glow").locator("span").click(); is("glow", await log(), ["glow=false", "glow=true"]); is("shift lock only with a keyboard", await row("Shift Lock").count(), phone ? 0 : 1);
+  await row("Performance").getByTitle("Next").click(); is("stats", await p.locator("pre.stats").textContent(), "60 frames"); await row("Performance").getByTitle("Next").click(); is("no stats", await p.locator("pre.stats").isVisible(), false); await log();
+  // Leaving and respawning ask first.
+  await click("Leave"); is("asks", await p.locator(".ask p").textContent(), "Are you sure you want to leave the experience?"); is("not yet", await log(), []); await click("Don't Leave"); is("back", await p.locator(".menu nav").isVisible(), true);
+  await click("Respawn"); await p.locator(".ask .yes").click(); is("respawns", (await log()).filter((x) => x !== "mouse"), ["MenuClosed", "respawned"]); await there(); is("closed", await p.locator(".menu").isVisible(), false);
+  await key(27); await key(108); await p.locator(".ask .yes").click(); is("L leaves", (await log()).includes("left"), true); await key(27); await key(27); is("Esc comes back to the menu", await p.locator(".menu nav").isVisible(), true); await key(114); is("R asks", await p.locator(".ask .yes").textContent(), "Respawn"); await key(27); await log();
+  // Friends, in the menu: Roblox's words for each. No page and no button for reports.
+  const friends = () => p.locator(".person").evaluateAll((l) => l.map((e) => (e.querySelector(".is, .add")?.textContent ?? "")));
+  await key(27); await click("People"); await there(); is("the pages", await p.locator(".menu nav button").allTextContents(), ["People", "Settings", "Help"]); is("one page there", await p.locator(".menu .page").count(), 1);
+  is("strangers", await friends(), ["", "Add Friend", "Add Friend"]); const add = (name) => p.locator(".person", { hasText: name }).locator(".add").click();
+  await log(); await add("Bunny"); is("asked", await friends(), ["", "Request Sent", "Add Friend"]); await add("mika"); await p.waitForTimeout(50); is("who asked you is a friend at once", await friends(), ["", "Request Sent", "Friend"]); is("the site heard", await log(), ["request 2", "accept 3"]);
+  is("told", await p.locator(".note").allInnerTexts().then((l) => l.map((t) => t.split("\n").filter(Boolean).join("/"))), ["New Friend/mika"]);
+  await click("Help"); await there(); is("help", (await p.locator(".help p").count()) > 4, true); is("nothing sticks out", await p.evaluate(() => { const b = document.querySelector(".menu .box").getBoundingClientRect(); return [...document.querySelectorAll(".menu .help *")].filter((e) => e.getBoundingClientRect().right > b.right).length; }), 0);
+  await click("Resume"); await there(); is("gone after its way up", await p.locator(".menu").isVisible(), false);
+  // The list and what is beside a player: who is a friend, Roblox's request notice, saying yes, no and good-bye.
+  await p.evaluate(() => { core.open.players = false; core.show(); }); await there(); is("closed", await p.locator(".players").isVisible(), false); await p.evaluate(() => { core.toggle("players"); }); is("comes in from the right", await p.locator(".players").evaluate((e) => new DOMMatrix(getComputedStyle(e).transform).m41 / e.offsetWidth > 0.1), true); await there();
+  const signs = () => p.locator(".row1").evaluateAll((l) => l.map((e) => e.querySelector(".icon").innerHTML.length > 10)), who = async (n) => { await p.evaluate(() => core.about(0)); await there(); await p.locator(".row1").nth(n).click(); await there(); }, words = () => p.locator(".who .entry").allTextContents(), old = async () => { await there(); await p.waitForFunction(() => !document.querySelector(".old")); };
+  is("the owner's and a friend's sign", await signs(), [false, true, true]);
+  await who(0); is("beside a player", await words(), ["Cancel Request", "Mute Chat"]); await p.locator(".who .entry").first().click(); await old(); is("taken back", await words(), ["Send Friend Request", "Mute Chat"]);
+  is("its rows have the card's own ground and lines", await p.locator(".who .entry").evaluateAll((l) => l.map((e) => { const c = getComputedStyle(e); return c.backgroundColor !== "rgba(0, 0, 0, 0)" && c.borderTopWidth === "1px"; })), [true, true]);
+  is("panels know the verified badge", await p.evaluate(() => [".players", ".who", ".chat", ".note", ".menu", ".dialog"].filter((s) => { const e = document.querySelector(s); return e && !/r-badge/.test(getComputedStyle(e).fontFamily); })), []);
+  is("inside the screen", await p.locator(".who").evaluate((e) => { const r = e.getBoundingClientRect(); return r.left >= 0 && r.top >= 0 && r.right <= innerWidth && r.bottom <= innerHeight; }), true);
+  await p.evaluate(() => { site.no = "Slow down."; }); await p.locator(".who .entry").first().click(); await p.waitForTimeout(60); await old(); is("the site said no", await words(), ["Send Friend Request", "Mute Chat"]); await p.evaluate(() => { site.no = null; });
+  await p.evaluate(() => { document.querySelectorAll(".note").forEach((n) => n.remove()); core.toShow = []; }); // (on a small screen they lie over the list)
+  await who(2); is("a friend", (await words())[0], "Unfriend"); await p.locator(".who .entry").first().click(); is("asks once more", await p.locator(".who .opt").count(), 2); await p.locator(".who .opt").first().click(); await old(); is("no friend any more", [await words(), await signs()], [["Send Friend Request", "Mute Chat"], [false, true, false]]);
+  await p.evaluate(() => { document.querySelectorAll(".note").forEach((n) => n.remove()); core.toShow = []; site.incoming = [{ id: 2 }]; core.heard("RemoteFriendRequestSignal", [2, 0]); }); await there(); is("asks", (await p.locator(".note").innerText()).split("\n").filter(Boolean), ["Bunny", "Sent you a friend request!", "Accept", "Decline"]); await who(0); is("beside them", [(await words())[0], await p.locator(".who .opt").count()], ["Accept", 2]);
+  is("Roblox's sizes", await p.locator(".note .top").evaluate((e) => [e.offsetWidth, e.offsetHeight]), [200, 64]); await log(); await p.locator(".note button").first().click(); await p.waitForTimeout(500); is("yes", await log(), ["accept 2"]); is("Bunny is one", await signs(), [true, true, false]); is("a new friend", (await p.locator(".note").last().innerText()).split("\n").filter(Boolean), ["New Friend", "Bunny"]);
+  await p.evaluate(() => { for (let n = 0; n < 5; n++) core.note("T" + n, "x", 5); }); is("three at most", await p.locator(".note").count(), 3); 
+  // A friend who comes back: the server says no friend first and friend later. No notice, and their sign stays.
+  await p.evaluate(() => { document.querySelectorAll(".note").forEach((n) => n.remove()); core.toShow = []; core.heard("FriendStatusChanged", [{ p: { UserId: 2 } }, 1]); core.heard("RemoteFriendStatusSignal", [1, 2, 1]); }); is("still a friend", await signs(), [true, true, false]); await p.waitForTimeout(400); await p.evaluate(() => core.heard("FriendStatusChanged", [{ p: { UserId: 2 } }, 2])); is("back again", [await signs(), await p.locator(".note").count()], [[true, true, false], 0]);
+  await p.evaluate(() => { core.heard("FriendStatusChanged", [{ p: { UserId: 3 } }, 2]); }); is("a friend the server knows of", [await signs(), await p.locator(".note").count()], [[true, true, true], 0]); await p.evaluate(() => { core.friends.set(3, 1); });
+  await p.evaluate(() => core.heard("RemoteFriendRequestSignal", [2, 1])); is("the other ended it", await signs(), [false, true, false]);
+  await p.evaluate(() => core.set("PromptSendFriendRequest", { p: { UserId: 2 } })); await p.locator(".dialog .yes").click(); is("a game may ask", await log(), ["request 2"]); await key(27); await there(); await key(27); await there();
+  // The thumbstick: Roblox's numbers.
+  if (phone) is("stick", await p.evaluate(() => { thumb.down(100, 300); const f = (x, y) => { const m = thumb.move(100 + x, 300 + y); return [Math.round(m.x * 100) / 100, Math.round(m.y * 100) / 100]; }; const out = [f(1, 0), f(10, 0), f(0, -60), f(3, 4)]; thumb.up(); return [...out, thumb.inside(100, 380), thumb.inside(100, 100), thumb.inside(380, 600)]; }), [[0, 0], [0.5, 0], [0, -1], [0.15, 0.2], options.viewport.width > 500, false, options.viewport.width < 500]);
+}));
+console.log(bad ? `${bad} wrong` : "all good"); await browser.close(); server.close(); process.exit(bad ? 1 : 0);

@@ -1,0 +1,4 @@
+[
+  { "why": "an UNO table for the sand west of the chess tables (run once for each of UnoTable1..4 with this \"as\" changed; placed with goatedech-uno-board-place.json)", "from": "", "to": "ReplicatedStorage.Maps.Beach",
+    "names": [ { "name": "UnoTable", "as": "UnoTable1" } ] }
+]

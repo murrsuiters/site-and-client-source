@@ -1,0 +1,21 @@
+-- 2.8: character lifecycle as the server sees it (RespawnTime is 3).
+local Players = game:GetService("Players")
+local function watch(player)
+	player.CharacterAdded:Connect(function(character)
+		print(string.format("[test] server CharacterAdded %s %s at %.3f", player.Name, character:GetFullName(), workspace.DistributedGameTime))
+		local humanoid = character:WaitForChild("Humanoid")
+		humanoid.Died:Connect(function()
+			print(string.format("[test] server Died %s at %.3f", player.Name, workspace.DistributedGameTime))
+		end)
+	end)
+	player.CharacterRemoving:Connect(function(character)
+		print(string.format("[test] server CharacterRemoving %s at %.3f", player.Name, workspace.DistributedGameTime))
+	end)
+end
+Players.PlayerAdded:Connect(function(player)
+	print("[test] server PlayerAdded", player.Name, player.UserId)
+	watch(player)
+end)
+Players.PlayerRemoving:Connect(function(player) print("[test] server PlayerRemoving", player.Name) end)
+for _, player in ipairs(Players:GetPlayers()) do watch(player) end
+print("[test] RespawnTime", Players.RespawnTime, "CharacterAutoLoads", Players.CharacterAutoLoads)

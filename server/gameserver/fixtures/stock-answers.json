@@ -1,0 +1,1293 @@
+{
+ "^/modals-api/v1/prompts$": {
+  "pageEntries": [],
+  "hydrationData": {
+   "badge": {},
+   "universe": {},
+   "creator": {},
+   "event": {},
+   "song": {},
+   "gamePass": {},
+   "mediaAsset": {},
+   "socialLink": {},
+   "gameDeveloperProduct": {},
+   "gameSubscription": {},
+   "marketplaceCatalogCategory": {},
+   "marketplaceAsset": {},
+   "marketplaceBundle": {},
+   "marketplaceLook": {},
+   "catalogSort": {},
+   "ageRecommendation": {},
+   "universeUserFollow": {},
+   "universeUserVote": {},
+   "userProfile": {},
+   "universeUserFavorite": {},
+   "playability": {},
+   "universeUserFollowLimit": {},
+   "universeUserVoteFeedbackMetadata": {},
+   "moment": {},
+   "community": {},
+   "communityUserMembership": {},
+   "friendRecommendation": {},
+   "universePrivateServer": {},
+   "notificationBadge": {},
+   "collectibleItem": {},
+   "leaderboardStats": {},
+   "marketplaceAssetUserFavorite": {},
+   "marketplaceBundleUserFavorite": {},
+   "buyRobuxOneTimeProduct": {},
+   "buyRobuxSubscriptionProduct": {},
+   "buyRobuxPendingTransfer": {},
+   "buyRobuxBonusItem": {},
+   "userLibrarySavedState": {}
+  },
+  "templates": {},
+  "customPrompts": {},
+  "localizedLiterals": {}
+ },
+ "^/platform-chat-api/v1/metadata$": {
+  "isChatEnabled": true,
+  "isChatEnabledByPrivacySetting": "enabled",
+  "isGroupChatEnabledByPrivacySetting": "enabled",
+  "isChatEnabledByGlobalRules": "enabled",
+  "languageForPrivacySettingUnavailable": "Chat is currently unavailable",
+  "maxConversationTitleLength": 150,
+  "numberOfMembersForPartyChrome": 6,
+  "partyChromeDisplayTimeStampInterval": 300000,
+  "signalRDisconnectionResponseInMilliseconds": 3000,
+  "typingInChatFromSenderThrottleMs": 5000,
+  "typingInChatForReceiverExpirationMs": 8000,
+  "relativeValueToRecordUiPerformance": 0,
+  "isChatDataFromLocalStorageEnabled": false,
+  "chatDataFromLocalStorageExpirationSeconds": 30,
+  "isUsingCacheToLoadFriendsInfoEnabled": false,
+  "cachedDataFromLocalStorageExpirationMS": 30000,
+  "senderTypesForUnknownMessageTypeError": [
+   "User"
+  ],
+  "isInvalidMessageTypeFallbackEnabled": false,
+  "isRespectingMessageTypeEnabled": true,
+  "validMessageTypesWhiteList": [
+   "PlainText",
+   "Link"
+  ],
+  "shouldRespectConversationHasUnreadMessageToMarkAsRead": true,
+  "isAliasChatForClientSideEnabled": true,
+  "isPlayTogetherForGameCardsEnabled": true,
+  "isRoactChatEnabled": false,
+  "webChatEventSampleRate": 100,
+  "isTrustedCommsWebEnabled": true,
+  "isWebChatSettingsMigrationEnabled": true,
+  "isWebChatRegionalityEnabled": false,
+  "isChatVisible": true,
+  "isChatUserMessagesEnabled": true
+ },
+ "^/platform-chat-api/v1/get-conversation-metadata$": {
+  "global_unread_message_count": 0,
+  "global_unread_count": 0
+ },
+ "^/realtime-replay-api/v1/config$": {
+  "namespaces": {
+   "RealtimeMetrics": {
+    "maxNotifsReplayed": 1
+   }
+  }
+ },
+ "^/realtime-replay-api/v1/replay$": {
+  "notifications": [],
+  "namespacesWithGap": [],
+  "updatedSequenceNumbers": {}
+ },
+ "^/checkout/v1/offers$": {
+  "offers": []
+ },
+ "^/game-passes/v1/universes/\\d+/trial-availabilities$": {
+  "trialAvailabilities": []
+ },
+ "^/universes/v1/universes/\\d+/is-private-playtester$": {
+  "isPlaytester": false
+ },
+ "^/matchmaking-api/v1/client-status$": {
+  "success": true
+ },
+ "^/v1/locales$": {
+  "data": [
+   {
+    "locale": {
+     "id": 15,
+     "locale": "zh_tw",
+     "name": "Chinese (Traditional)",
+     "nativeName": "中文(繁體)",
+     "language": {
+      "id": 189,
+      "name": "Chinese (Traditional)",
+      "nativeName": "繁體中文",
+      "languageCode": "zh-hant",
+      "isRightToLeft": false
+     }
+    },
+    "isEnabledForFullExperience": true,
+    "isEnabledForSignupAndLogin": true,
+    "isEnabledForInGameUgc": true
+   },
+   {
+    "locale": {
+     "id": 45,
+     "locale": "sv_se",
+     "name": "Swedish",
+     "nativeName": "Svenska",
+     "language": {
+      "id": 152,
+      "name": "Swedish",
+      "nativeName": "Svenska",
+      "languageCode": "sv",
+      "isRightToLeft": false
+     }
+    },
+    "isEnabledForFullExperience": false,
+    "isEnabledForSignupAndLogin": false,
+    "isEnabledForInGameUgc": true
+   },
+   {
+    "locale": {
+     "id": 19,
+     "locale": "da_dk",
+     "name": "Danish",
+     "nativeName": "Dansk",
+     "language": {
+      "id": 37,
+      "name": "Danish",
+      "nativeName": "dansk",
+      "languageCode": "da",
+      "isRightToLeft": false
+     }
+    },
+    "isEnabledForFullExperience": false,
+    "isEnabledForSignupAndLogin": false,
+    "isEnabledForInGameUgc": true
+   },
+   {
+    "locale": {
+     "id": 16,
+     "locale": "bg_bg",
+     "name": "Bulgarian",
+     "nativeName": "Български",
+     "language": {
+      "id": 24,
+      "name": "Bulgarian",
+      "nativeName": "български език",
+      "languageCode": "bg",
+      "isRightToLeft": false
+     }
+    },
+    "isEnabledForFullExperience": false,
+    "isEnabledForSignupAndLogin": false,
+    "isEnabledForInGameUgc": true
+   },
+   {
+    "locale": {
+     "id": 18,
+     "locale": "cs_cz",
+     "name": "Czech",
+     "nativeName": "Čeština",
+     "language": {
+      "id": 36,
+      "name": "Czech",
+      "nativeName": "čeština",
+      "languageCode": "cs",
+      "isRightToLeft": false
+     }
+    },
+    "isEnabledForFullExperience": false,
+    "isEnabledForSignupAndLogin": false,
+    "isEnabledForInGameUgc": true
+   },
+   {
+    "locale": {
+     "id": 36,
+     "locale": "pl_pl",
+     "name": "Polish",
+     "nativeName": "Polski",
+     "language": {
+      "id": 126,
+      "name": "Polish",
+      "nativeName": "Język Polski",
+      "languageCode": "pl",
+      "isRightToLeft": false
+     }
+    },
+    "isEnabledForFullExperience": true,
+    "isEnabledForSignupAndLogin": true,
+    "isEnabledForInGameUgc": true
+   },
+   {
+    "locale": {
+     "id": 9,
+     "locale": "th_th",
+     "name": "Thai",
+     "nativeName": "ภาษาไทย",
+     "language": {
+      "id": 156,
+      "name": "Thai",
+      "nativeName": "ไทย",
+      "languageCode": "th",
+      "isRightToLeft": false
+     }
+    },
+    "isEnabledForFullExperience": true,
+    "isEnabledForSignupAndLogin": true,
+    "isEnabledForInGameUgc": true
+   },
+   {
+    "locale": {
+     "id": 8,
+     "locale": "ru_ru",
+     "name": "Russian",
+     "nativeName": "Русский",
+     "language": {
+      "id": 133,
+      "name": "Russian",
+      "nativeName": "Русский",
+      "languageCode": "ru",
+      "isRightToLeft": false
+     }
+    },
+    "isEnabledForFullExperience": false,
+    "isEnabledForSignupAndLogin": false,
+    "isEnabledForInGameUgc": true
+   },
+   {
+    "locale": {
+     "id": 34,
+     "locale": "nl_nl",
+     "name": "Dutch",
+     "nativeName": "Nederlands",
+     "language": {
+      "id": 39,
+      "name": "Dutch",
+      "nativeName": "Nederlands",
+      "languageCode": "nl",
+      "isRightToLeft": false
+     }
+    },
+    "isEnabledForFullExperience": true,
+    "isEnabledForSignupAndLogin": true,
+    "isEnabledForInGameUgc": true
+   },
+   {
+    "locale": {
+     "id": 7,
+     "locale": "ko_kr",
+     "name": "Korean",
+     "nativeName": "한국어",
+     "language": {
+      "id": 86,
+      "name": "Korean",
+      "nativeName": "한국어",
+      "languageCode": "ko",
+      "isRightToLeft": false
+     }
+    },
+    "isEnabledForFullExperience": true,
+    "isEnabledForSignupAndLogin": true,
+    "isEnabledForInGameUgc": true
+   },
+   {
+    "locale": {
+     "id": 48,
+     "locale": "ar_001",
+     "name": "Arabic",
+     "nativeName": "العربية",
+     "language": {
+      "id": 7,
+      "name": "Arabic",
+      "nativeName": "العربية",
+      "languageCode": "ar",
+      "isRightToLeft": true
+     }
+    },
+    "isEnabledForFullExperience": true,
+    "isEnabledForSignupAndLogin": true,
+    "isEnabledForInGameUgc": true
+   },
+   {
+    "locale": {
+     "id": 21,
+     "locale": "et_ee",
+     "name": "Estonian",
+     "nativeName": "Eesti",
+     "language": {
+      "id": 43,
+      "name": "Estonian",
+      "nativeName": "eesti, eesti keel",
+      "languageCode": "et",
+      "isRightToLeft": false
+     }
+    },
+    "isEnabledForFullExperience": false,
+    "isEnabledForSignupAndLogin": false,
+    "isEnabledForInGameUgc": true
+   },
+   {
+    "locale": {
+     "id": 40,
+     "locale": "sk_sk",
+     "name": "Slovak",
+     "nativeName": "Slovenčina",
+     "language": {
+      "id": 144,
+      "name": "Slovak",
+      "nativeName": "Slovenčina",
+      "languageCode": "sk",
+      "isRightToLeft": false
+     }
+    },
+    "isEnabledForFullExperience": false,
+    "isEnabledForSignupAndLogin": false,
+    "isEnabledForInGameUgc": true
+   },
+   {
+    "locale": {
+     "id": 20,
+     "locale": "el_gr",
+     "name": "Greek",
+     "nativeName": "Ελληνικά",
+     "language": {
+      "id": 53,
+      "name": "Greek",
+      "nativeName": "ελληνικά",
+      "languageCode": "el",
+      "isRightToLeft": false
+     }
+    },
+    "isEnabledForFullExperience": false,
+    "isEnabledForSignupAndLogin": false,
+    "isEnabledForInGameUgc": true
+   },
+   {
+    "locale": {
+     "id": 13,
+     "locale": "de_de",
+     "name": "German",
+     "nativeName": "Deutsch",
+     "language": {
+      "id": 52,
+      "name": "German",
+      "nativeName": "Deutsch",
+      "languageCode": "de",
+      "isRightToLeft": false
+     }
+    },
+    "isEnabledForFullExperience": true,
+    "isEnabledForSignupAndLogin": true,
+    "isEnabledForInGameUgc": true
+   },
+   {
+    "locale": {
+     "id": 31,
+     "locale": "ms_my",
+     "name": "Malay",
+     "nativeName": "Bahasa Melayu",
+     "language": {
+      "id": 101,
+      "name": "Malay",
+      "nativeName": "بهاس ملايو‎",
+      "languageCode": "ms",
+      "isRightToLeft": false
+     }
+    },
+    "isEnabledForFullExperience": false,
+    "isEnabledForSignupAndLogin": false,
+    "isEnabledForInGameUgc": true
+   },
+   {
+    "locale": {
+     "id": 4,
+     "locale": "id_id",
+     "name": "Indonesian",
+     "nativeName": "Bahasa Indonesia",
+     "language": {
+      "id": 64,
+      "name": "Indonesian",
+      "nativeName": "Bahasa Indonesia",
+      "languageCode": "id",
+      "isRightToLeft": false
+     }
+    },
+    "isEnabledForFullExperience": true,
+    "isEnabledForSignupAndLogin": true,
+    "isEnabledForInGameUgc": true
+   },
+   {
+    "locale": {
+     "id": 11,
+     "locale": "vi_vn",
+     "name": "Vietnamese",
+     "nativeName": "Tiếng Việt",
+     "language": {
+      "id": 173,
+      "name": "Vietnamese",
+      "nativeName": "Tiếng Việt",
+      "languageCode": "vi",
+      "isRightToLeft": false
+     }
+    },
+    "isEnabledForFullExperience": true,
+    "isEnabledForSignupAndLogin": true,
+    "isEnabledForInGameUgc": true
+   },
+   {
+    "locale": {
+     "id": 14,
+     "locale": "zh_cn",
+     "name": "Chinese (Simplified)",
+     "nativeName": "中文(简体)",
+     "language": {
+      "id": 30,
+      "name": "Chinese (Simplified)",
+      "nativeName": "简体中文",
+      "languageCode": "zh-hans",
+      "isRightToLeft": false
+     }
+    },
+    "isEnabledForFullExperience": true,
+    "isEnabledForSignupAndLogin": true,
+    "isEnabledForInGameUgc": true
+   },
+   {
+    "locale": {
+     "id": 2,
+     "locale": "es_es",
+     "name": "Spanish (Spain)",
+     "nativeName": "Español (España)",
+     "language": {
+      "id": 148,
+      "name": "Spanish",
+      "nativeName": "Español",
+      "languageCode": "es",
+      "isRightToLeft": false
+     }
+    },
+    "isEnabledForFullExperience": true,
+    "isEnabledForSignupAndLogin": true,
+    "isEnabledForInGameUgc": true
+   },
+   {
+    "locale": {
+     "id": 33,
+     "locale": "nb_no",
+     "name": "Bokmal",
+     "nativeName": "Bokmål",
+     "language": {
+      "id": 113,
+      "name": "Bokmal",
+      "nativeName": "Norsk Bokmål",
+      "languageCode": "nb",
+      "isRightToLeft": false
+     }
+    },
+    "isEnabledForFullExperience": false,
+    "isEnabledForSignupAndLogin": false,
+    "isEnabledForInGameUgc": true
+   },
+   {
+    "locale": {
+     "id": 27,
+     "locale": "kk_kz",
+     "name": "Kazakh",
+     "nativeName": "Қазақ Тілі",
+     "language": {
+      "id": 79,
+      "name": "Kazakh",
+      "nativeName": "қазақ тілі",
+      "languageCode": "kk",
+      "isRightToLeft": false
+     }
+    },
+    "isEnabledForFullExperience": false,
+    "isEnabledForSignupAndLogin": false,
+    "isEnabledForInGameUgc": true
+   },
+   {
+    "locale": {
+     "id": 29,
+     "locale": "lt_lt",
+     "name": "Lithuanian",
+     "nativeName": "Lietuvių",
+     "language": {
+      "id": 95,
+      "name": "Lithuanian",
+      "nativeName": "lietuvių kalba",
+      "languageCode": "lt",
+      "isRightToLeft": false
+     }
+    },
+    "isEnabledForFullExperience": false,
+    "isEnabledForSignupAndLogin": false,
+    "isEnabledForInGameUgc": true
+   },
+   {
+    "locale": {
+     "id": 22,
+     "locale": "fi_fi",
+     "name": "Finnish",
+     "nativeName": "Suomi",
+     "language": {
+      "id": 47,
+      "name": "Finnish",
+      "nativeName": "suomi",
+      "languageCode": "fi",
+      "isRightToLeft": false
+     }
+    },
+    "isEnabledForFullExperience": false,
+    "isEnabledForSignupAndLogin": false,
+    "isEnabledForInGameUgc": true
+   },
+   {
+    "locale": {
+     "id": 30,
+     "locale": "lv_lv",
+     "name": "Latvian",
+     "nativeName": "Latviešu",
+     "language": {
+      "id": 97,
+      "name": "Latvian",
+      "nativeName": "Latviešu Valoda",
+      "languageCode": "lv",
+      "isRightToLeft": false
+     }
+    },
+    "isEnabledForFullExperience": false,
+    "isEnabledForSignupAndLogin": false,
+    "isEnabledForInGameUgc": true
+   },
+   {
+    "locale": {
+     "id": 28,
+     "locale": "km_kh",
+     "name": "Khmer",
+     "nativeName": "ភាសាខ្មែរ",
+     "language": {
+      "id": 188,
+      "name": "Khmer",
+      "nativeName": "ភាសាខ្មែរ",
+      "languageCode": "km",
+      "isRightToLeft": false
+     }
+    },
+    "isEnabledForFullExperience": false,
+    "isEnabledForSignupAndLogin": false,
+    "isEnabledForInGameUgc": true
+   },
+   {
+    "locale": {
+     "id": 43,
+     "locale": "bs_ba",
+     "name": "Bosnian",
+     "nativeName": "Босански",
+     "language": {
+      "id": 22,
+      "name": "Bosnian",
+      "nativeName": "bosanski jezik",
+      "languageCode": "bs",
+      "isRightToLeft": false
+     }
+    },
+    "isEnabledForFullExperience": false,
+    "isEnabledForSignupAndLogin": false,
+    "isEnabledForInGameUgc": true
+   },
+   {
+    "locale": {
+     "id": 37,
+     "locale": "ro_ro",
+     "name": "Romanian",
+     "nativeName": "Română",
+     "language": {
+      "id": 132,
+      "name": "Romanian",
+      "nativeName": "Română",
+      "languageCode": "ro",
+      "isRightToLeft": false
+     }
+    },
+    "isEnabledForFullExperience": false,
+    "isEnabledForSignupAndLogin": false,
+    "isEnabledForInGameUgc": true
+   },
+   {
+    "locale": {
+     "id": 51,
+     "locale": "es_mx",
+     "name": "Spanish (Mexico)",
+     "nativeName": "Español (México)",
+     "language": {
+      "id": 148,
+      "name": "Spanish",
+      "nativeName": "Español",
+      "languageCode": "es",
+      "isRightToLeft": false
+     }
+    },
+    "isEnabledForFullExperience": false,
+    "isEnabledForSignupAndLogin": false,
+    "isEnabledForInGameUgc": true
+   },
+   {
+    "locale": {
+     "id": 10,
+     "locale": "tr_tr",
+     "name": "Turkish",
+     "nativeName": "Türkçe",
+     "language": {
+      "id": 163,
+      "name": "Turkish",
+      "nativeName": "Türkçe",
+      "languageCode": "tr",
+      "isRightToLeft": false
+     }
+    },
+    "isEnabledForFullExperience": true,
+    "isEnabledForSignupAndLogin": true,
+    "isEnabledForInGameUgc": true
+   },
+   {
+    "locale": {
+     "id": 35,
+     "locale": "fil_ph",
+     "name": "Filipino",
+     "nativeName": "Filipino",
+     "language": {
+      "id": 190,
+      "name": "Filipino",
+      "nativeName": "Filipino",
+      "languageCode": "fil",
+      "isRightToLeft": false
+     }
+    },
+    "isEnabledForFullExperience": false,
+    "isEnabledForSignupAndLogin": false,
+    "isEnabledForInGameUgc": true
+   },
+   {
+    "locale": {
+     "id": 39,
+     "locale": "si_lk",
+     "name": "Sinhala",
+     "nativeName": "සිංහල",
+     "language": {
+      "id": 143,
+      "name": "Sinhala",
+      "nativeName": "සිංහල",
+      "languageCode": "si",
+      "isRightToLeft": false
+     }
+    },
+    "isEnabledForFullExperience": false,
+    "isEnabledForSignupAndLogin": false,
+    "isEnabledForInGameUgc": true
+   },
+   {
+    "locale": {
+     "id": 12,
+     "locale": "pt_br",
+     "name": "Portuguese (Brazil)",
+     "nativeName": "Português (Brasil)",
+     "language": {
+      "id": 128,
+      "name": "Portuguese",
+      "nativeName": "Português",
+      "languageCode": "pt",
+      "isRightToLeft": false
+     }
+    },
+    "isEnabledForFullExperience": true,
+    "isEnabledForSignupAndLogin": true,
+    "isEnabledForInGameUgc": true
+   },
+   {
+    "locale": {
+     "id": 1,
+     "locale": "en_us",
+     "name": "English (United States)",
+     "nativeName": "English (United States)",
+     "language": {
+      "id": 41,
+      "name": "English",
+      "nativeName": "English",
+      "languageCode": "en",
+      "isRightToLeft": false
+     }
+    },
+    "isEnabledForFullExperience": true,
+    "isEnabledForSignupAndLogin": true,
+    "isEnabledForInGameUgc": true
+   },
+   {
+    "locale": {
+     "id": 50,
+     "locale": "pt_pt",
+     "name": "Portuguese (Portugal)",
+     "nativeName": "Português (Portugal)",
+     "language": {
+      "id": 128,
+      "name": "Portuguese",
+      "nativeName": "Português",
+      "languageCode": "pt",
+      "isRightToLeft": false
+     }
+    },
+    "isEnabledForFullExperience": false,
+    "isEnabledForSignupAndLogin": false,
+    "isEnabledForInGameUgc": true
+   },
+   {
+    "locale": {
+     "id": 41,
+     "locale": "sl_sl",
+     "name": "Slovenian",
+     "nativeName": "Slovenski",
+     "language": {
+      "id": 145,
+      "name": "Slovenian",
+      "nativeName": "Slovenščina",
+      "languageCode": "sl",
+      "isRightToLeft": false
+     }
+    },
+    "isEnabledForFullExperience": false,
+    "isEnabledForSignupAndLogin": false,
+    "isEnabledForInGameUgc": true
+   },
+   {
+    "locale": {
+     "id": 32,
+     "locale": "my_mm",
+     "name": "Burmese",
+     "nativeName": "ဗမာစာ",
+     "language": {
+      "id": 25,
+      "name": "Burmese",
+      "nativeName": "ဗမာစာ",
+      "languageCode": "my",
+      "isRightToLeft": false
+     }
+    },
+    "isEnabledForFullExperience": false,
+    "isEnabledForSignupAndLogin": false,
+    "isEnabledForInGameUgc": true
+   },
+   {
+    "locale": {
+     "id": 6,
+     "locale": "ja_jp",
+     "name": "Japanese",
+     "nativeName": "日本語",
+     "language": {
+      "id": 73,
+      "name": "Japanese",
+      "nativeName": "日本語 (にほんご),",
+      "languageCode": "ja",
+      "isRightToLeft": false
+     }
+    },
+    "isEnabledForFullExperience": true,
+    "isEnabledForSignupAndLogin": true,
+    "isEnabledForInGameUgc": true
+   },
+   {
+    "locale": {
+     "id": 26,
+     "locale": "ka_ge",
+     "name": "Georgian",
+     "nativeName": "ქართული",
+     "language": {
+      "id": 51,
+      "name": "Georgian",
+      "nativeName": "ქართული",
+      "languageCode": "ka",
+      "isRightToLeft": false
+     }
+    },
+    "isEnabledForFullExperience": false,
+    "isEnabledForSignupAndLogin": false,
+    "isEnabledForInGameUgc": true
+   },
+   {
+    "locale": {
+     "id": 42,
+     "locale": "sq_al",
+     "name": "Albanian",
+     "nativeName": "Shqipe",
+     "language": {
+      "id": 5,
+      "name": "Albanian",
+      "nativeName": "Shqip",
+      "languageCode": "sq",
+      "isRightToLeft": false
+     }
+    },
+    "isEnabledForFullExperience": false,
+    "isEnabledForSignupAndLogin": false,
+    "isEnabledForInGameUgc": true
+   },
+   {
+    "locale": {
+     "id": 24,
+     "locale": "hr_hr",
+     "name": "Croatian",
+     "nativeName": "Hrvatski",
+     "language": {
+      "id": 35,
+      "name": "Croatian",
+      "nativeName": "hrvatski jezik",
+      "languageCode": "hr",
+      "isRightToLeft": false
+     }
+    },
+    "isEnabledForFullExperience": false,
+    "isEnabledForSignupAndLogin": false,
+    "isEnabledForInGameUgc": true
+   },
+   {
+    "locale": {
+     "id": 17,
+     "locale": "bn_bd",
+     "name": "Bengali",
+     "nativeName": "বাংলা",
+     "language": {
+      "id": 19,
+      "name": "Bengali",
+      "nativeName": "বাংলা",
+      "languageCode": "bn",
+      "isRightToLeft": false
+     }
+    },
+    "isEnabledForFullExperience": false,
+    "isEnabledForSignupAndLogin": false,
+    "isEnabledForInGameUgc": true
+   },
+   {
+    "locale": {
+     "id": 25,
+     "locale": "hu_hu",
+     "name": "Hungarian",
+     "nativeName": "Magyar",
+     "language": {
+      "id": 62,
+      "name": "Hungarian",
+      "nativeName": "magyar",
+      "languageCode": "hu",
+      "isRightToLeft": false
+     }
+    },
+    "isEnabledForFullExperience": false,
+    "isEnabledForSignupAndLogin": false,
+    "isEnabledForInGameUgc": true
+   },
+   {
+    "locale": {
+     "id": 5,
+     "locale": "it_it",
+     "name": "Italian",
+     "nativeName": "Italiano",
+     "language": {
+      "id": 71,
+      "name": "Italian",
+      "nativeName": "Italiano",
+      "languageCode": "it",
+      "isRightToLeft": false
+     }
+    },
+    "isEnabledForFullExperience": true,
+    "isEnabledForSignupAndLogin": true,
+    "isEnabledForInGameUgc": true
+   },
+   {
+    "locale": {
+     "id": 38,
+     "locale": "uk_ua",
+     "name": "Ukrainian",
+     "nativeName": "Yкраїньска",
+     "language": {
+      "id": 169,
+      "name": "Ukrainian",
+      "nativeName": "Українська",
+      "languageCode": "uk",
+      "isRightToLeft": false
+     }
+    },
+    "isEnabledForFullExperience": false,
+    "isEnabledForSignupAndLogin": false,
+    "isEnabledForInGameUgc": true
+   },
+   {
+    "locale": {
+     "id": 23,
+     "locale": "hi_in",
+     "name": "Hindi",
+     "nativeName": "हिन्दी",
+     "language": {
+      "id": 60,
+      "name": "Hindi",
+      "nativeName": "हिन्दी, हिंदी",
+      "languageCode": "hi",
+      "isRightToLeft": false
+     }
+    },
+    "isEnabledForFullExperience": true,
+    "isEnabledForSignupAndLogin": true,
+    "isEnabledForInGameUgc": true
+   },
+   {
+    "locale": {
+     "id": 44,
+     "locale": "sr_rs",
+     "name": "Serbian",
+     "nativeName": "Cрпски",
+     "language": {
+      "id": 140,
+      "name": "Serbian",
+      "nativeName": "српски језик",
+      "languageCode": "sr",
+      "isRightToLeft": false
+     }
+    },
+    "isEnabledForFullExperience": false,
+    "isEnabledForSignupAndLogin": false,
+    "isEnabledForInGameUgc": true
+   },
+   {
+    "locale": {
+     "id": 49,
+     "locale": "en_gb",
+     "name": "English (United Kingdom)",
+     "nativeName": "English (United Kingdom)",
+     "language": {
+      "id": 41,
+      "name": "English",
+      "nativeName": "English",
+      "languageCode": "en",
+      "isRightToLeft": false
+     }
+    },
+    "isEnabledForFullExperience": false,
+    "isEnabledForSignupAndLogin": false,
+    "isEnabledForInGameUgc": true
+   },
+   {
+    "locale": {
+     "id": 3,
+     "locale": "fr_fr",
+     "name": "French (France)",
+     "nativeName": "Français (France)",
+     "language": {
+      "id": 48,
+      "name": "French",
+      "nativeName": "Français",
+      "languageCode": "fr",
+      "isRightToLeft": false
+     }
+    },
+    "isEnabledForFullExperience": true,
+    "isEnabledForSignupAndLogin": true,
+    "isEnabledForInGameUgc": true
+   },
+   {
+    "locale": {
+     "id": 52,
+     "locale": "fr_ca",
+     "name": "French (Canada)",
+     "nativeName": "Français (Canada)",
+     "language": {
+      "id": 48,
+      "name": "French",
+      "nativeName": "Français",
+      "languageCode": "fr",
+      "isRightToLeft": false
+     }
+    },
+    "isEnabledForFullExperience": false,
+    "isEnabledForSignupAndLogin": false,
+    "isEnabledForInGameUgc": true
+   }
+  ]
+ },
+ "^/preset-chat/v2/expression-tray-options$": {
+  "status": "Enabled",
+  "categoryGroups": [
+   {
+    "categoryGroupId": "6d52b82e-1440-5803-9b22-d49590faf87f",
+    "name": "Quick Words",
+    "categories": [
+     {
+      "categoryId": "e4fee7ca-0f6e-5337-a53d-66f27489e4c6",
+      "name": "General",
+      "contents": [
+       {
+        "value": "{\"kind\":\"Preset\",\"presetId\":\"14f3ba98-04f1-5f39-939a-93f8612b7f8a\",\"presetVersion\":\"default-draft-v4\",\"text\":\"Confirm\"}"
+       },
+       {
+        "value": "{\"kind\":\"Preset\",\"presetId\":\"2f641f8a-9bde-5242-a695-880059871184\",\"presetVersion\":\"default-draft-v4\",\"text\":\"Good game\"}"
+       },
+       {
+        "value": "{\"kind\":\"Preset\",\"presetId\":\"04919e74-e8b9-5df5-8353-3afc56d062f2\",\"presetVersion\":\"default-draft-v4\",\"text\":\"Good luck\"}"
+       },
+       {
+        "value": "{\"kind\":\"Preset\",\"presetId\":\"2b3f191b-e69b-5423-94d1-5e66d2198087\",\"presetVersion\":\"default-draft-v4\",\"text\":\"So close\"}"
+       },
+       {
+        "value": "{\"kind\":\"Preset\",\"presetId\":\"749e799d-bc70-52e1-9cb2-23bd4ed667a5\",\"presetVersion\":\"default-draft-v4\",\"text\":\"Play again\"}"
+       },
+       {
+        "value": "{\"kind\":\"Preset\",\"presetId\":\"283c952f-0e0f-5419-b3ee-6d9cd17b02dd\",\"presetVersion\":\"default-draft-v4\",\"text\":\"Done\"}"
+       },
+       {
+        "value": "{\"kind\":\"Preset\",\"presetId\":\"0727de23-08c4-5eaf-872b-b876b70f690b\",\"presetVersion\":\"default-draft-v4\",\"text\":\"Oof\"}"
+       },
+       {
+        "value": "{\"kind\":\"Preset\",\"presetId\":\"189cdedb-4189-57a5-b566-a9c8820cf734\",\"presetVersion\":\"default-draft-v4\",\"text\":\"Okay\"}"
+       },
+       {
+        "value": "{\"kind\":\"Preset\",\"presetId\":\"f9cd428c-e4be-5224-b7e9-4fa8a2c79844\",\"presetVersion\":\"default-draft-v4\",\"text\":\"Nice one\"}"
+       },
+       {
+        "value": "{\"kind\":\"Preset\",\"presetId\":\"1cebf811-b597-5be3-9100-172a049ae298\",\"presetVersion\":\"default-draft-v4\",\"text\":\"Well played\"}"
+       }
+      ]
+     },
+     {
+      "categoryId": "c3740241-8828-558b-8cf4-69757ae8bb39",
+      "name": "Coordination",
+      "contents": [
+       {
+        "value": "{\"kind\":\"Preset\",\"presetId\":\"6b8ed1a7-9629-5114-9fcd-959ac4d6ff79\",\"presetVersion\":\"default-draft-v4\",\"text\":\"Help\"}"
+       },
+       {
+        "value": "{\"kind\":\"Preset\",\"presetId\":\"357bdd33-4732-5d9c-998a-550dbc349f17\",\"presetVersion\":\"default-draft-v4\",\"text\":\"Follow me\"}"
+       },
+       {
+        "value": "{\"kind\":\"Preset\",\"presetId\":\"4278d66e-a0de-58b6-8926-999370d5c79b\",\"presetVersion\":\"default-draft-v4\",\"text\":\"On my way\"}"
+       },
+       {
+        "value": "{\"kind\":\"Preset\",\"presetId\":\"da259be1-87dd-5751-a749-4dce0831c928\",\"presetVersion\":\"default-draft-v4\",\"text\":\"Ready\"}"
+       },
+       {
+        "value": "{\"kind\":\"Preset\",\"presetId\":\"3e69202a-2f83-52b7-8ad3-f09e45cca0bc\",\"presetVersion\":\"default-draft-v4\",\"text\":\"Try again\"}"
+       },
+       {
+        "value": "{\"kind\":\"Preset\",\"presetId\":\"4bea3543-89dc-5973-ad3f-b742ead4216c\",\"presetVersion\":\"default-draft-v4\",\"text\":\"Group up\"}"
+       },
+       {
+        "value": "{\"kind\":\"Preset\",\"presetId\":\"a09bfaba-3c2d-51b9-862d-3235488e427f\",\"presetVersion\":\"default-draft-v4\",\"text\":\"Let's go\"}"
+       },
+       {
+        "value": "{\"kind\":\"Preset\",\"presetId\":\"d1ef32a7-8b24-50d8-b920-eaf6491d39e6\",\"presetVersion\":\"default-draft-v4\",\"text\":\"Over here\"}"
+       },
+       {
+        "value": "{\"kind\":\"Preset\",\"presetId\":\"aa8edfec-eedb-5474-a22a-5098bf3af03e\",\"presetVersion\":\"default-draft-v4\",\"text\":\"I got this\"}"
+       },
+       {
+        "value": "{\"kind\":\"Preset\",\"presetId\":\"89e49a93-3ced-51b4-b9b8-871667bf7398\",\"presetVersion\":\"default-draft-v4\",\"text\":\"Spread out\"}"
+       }
+      ]
+     },
+     {
+      "categoryId": "faf53dc1-7b5c-5f06-950a-54979f39231e",
+      "name": "Play",
+      "contents": [
+       {
+        "value": "{\"kind\":\"Preset\",\"presetId\":\"36fb9c19-0da3-5d77-854d-13a75903bcd3\",\"presetVersion\":\"default-draft-v4\",\"text\":\"Incoming\"}"
+       },
+       {
+        "value": "{\"kind\":\"Preset\",\"presetId\":\"74e42ec8-6716-5126-9636-9dfa7c9dd889\",\"presetVersion\":\"default-draft-v4\",\"text\":\"Watch out\"}"
+       },
+       {
+        "value": "{\"kind\":\"Preset\",\"presetId\":\"1edcb769-22bd-5913-9a02-d7605a3285d9\",\"presetVersion\":\"default-draft-v4\",\"text\":\"Hold this area\"}"
+       },
+       {
+        "value": "{\"kind\":\"Preset\",\"presetId\":\"e8c4b532-1b09-55bb-8d06-73aa303c160f\",\"presetVersion\":\"default-draft-v4\",\"text\":\"Trade\"}"
+       },
+       {
+        "value": "{\"kind\":\"Preset\",\"presetId\":\"6f9023ac-c934-57c1-9ddf-3796ff9909b2\",\"presetVersion\":\"default-draft-v4\",\"text\":\"Use ability\"}"
+       },
+       {
+        "value": "{\"kind\":\"Preset\",\"presetId\":\"434fc7b2-3747-57f2-9c07-3fe139a2c6e6\",\"presetVersion\":\"default-draft-v4\",\"text\":\"Almost done\"}"
+       },
+       {
+        "value": "{\"kind\":\"Preset\",\"presetId\":\"6a051d33-6224-58cd-8fd7-1f30433e0c5e\",\"presetVersion\":\"default-draft-v4\",\"text\":\"Attack\"}"
+       },
+       {
+        "value": "{\"kind\":\"Preset\",\"presetId\":\"aa01b582-c2fe-5fd1-a4f6-4b635b510990\",\"presetVersion\":\"default-draft-v4\",\"text\":\"Fallback\"}"
+       },
+       {
+        "value": "{\"kind\":\"Preset\",\"presetId\":\"10c63b61-b4c6-5fd7-a2ff-134a0eba654d\",\"presetVersion\":\"default-draft-v4\",\"text\":\"Move\"}"
+       },
+       {
+        "value": "{\"kind\":\"Preset\",\"presetId\":\"b647dc11-b2de-5fe6-af5b-47b40e0dc73f\",\"presetVersion\":\"default-draft-v4\",\"text\":\"My bad\"}"
+       }
+      ]
+     }
+    ]
+   }
+  ]
+ },
+ "^/+v1/settings/verify/show-age-verification-overlay/\\d+$": {
+  "showAgeVerificationOverlay": false,
+  "inExperienceFaeUpsell": "Disabled",
+  "elegibleToSeeVoiceUpsell": false,
+  "showVoiceOptInOverlay": false,
+  "showVoiceInExperienceUpsell": false,
+  "showVoiceInExperienceUpsellVariant": "",
+  "showAvatarVideoOptInOverlay": false,
+  "showDataConsentToast": false,
+  "showJoinVoiceUpsellTooltip": false,
+  "showM3LikelySpeakingBubbles": false,
+  "universePlaceVoiceEnabledSettings": {
+   "isUniverseEnabledForVoice": true,
+   "isPlaceEnabledForVoice": true,
+   "isUniverseEnabledForAvatarVideo": true,
+   "isPlaceEnabledForAvatarVideo": true,
+   "isChatGroupsApiEnabled": false
+  },
+  "voiceSettings": {
+   "isVoiceEnabled": true,
+   "isUserOptIn": true,
+   "isUserEligible": true,
+   "isBanned": false,
+   "banReason": 0,
+   "bannedUntil": null,
+   "canVerifyAgeForVoice": false,
+   "isVerifiedForVoice": true,
+   "denialReason": 0,
+   "isOptInDisabled": false,
+   "hasEverOpted": false,
+   "isAvatarVideoEnabled": false,
+   "isAvatarVideoOptIn": false,
+   "isAvatarVideoOptInDisabled": false,
+   "isAvatarVideoEligible": true,
+   "hasEverOptedAvatarVideo": false,
+   "userHasAvatarCameraAlwaysAvailable": false,
+   "canVerifyPhoneForVoice": false,
+   "seamlessVoiceStatus": 3,
+   "allowVoiceDataUsage": false,
+   "seamlessVoiceVariant": "[\"InitialJoinVoice\",\"DeferConnection\"]"
+  }
+ },
+ "^/v1/supported-languages/games/\\d+/in-experience-language-selection$": {
+  "data": [
+   {
+    "name": "English",
+    "languageCodeType": "Language",
+    "languageCode": "en"
+   },
+   {
+    "name": "Arabic",
+    "languageCodeType": "Language",
+    "languageCode": "ar"
+   },
+   {
+    "name": "German",
+    "languageCodeType": "Language",
+    "languageCode": "de"
+   },
+   {
+    "name": "Spanish",
+    "languageCodeType": "Language",
+    "languageCode": "es"
+   },
+   {
+    "name": "French",
+    "languageCodeType": "Language",
+    "languageCode": "fr"
+   },
+   {
+    "name": "Hindi",
+    "languageCodeType": "Language",
+    "languageCode": "hi"
+   },
+   {
+    "name": "Indonesian",
+    "languageCodeType": "Language",
+    "languageCode": "id"
+   },
+   {
+    "name": "Italian",
+    "languageCodeType": "Language",
+    "languageCode": "it"
+   },
+   {
+    "name": "Japanese",
+    "languageCodeType": "Language",
+    "languageCode": "ja"
+   },
+   {
+    "name": "Korean",
+    "languageCodeType": "Language",
+    "languageCode": "ko"
+   },
+   {
+    "name": "Dutch",
+    "languageCodeType": "Language",
+    "languageCode": "nl"
+   },
+   {
+    "name": "Polish",
+    "languageCodeType": "Language",
+    "languageCode": "pl"
+   },
+   {
+    "name": "Portuguese",
+    "languageCodeType": "Language",
+    "languageCode": "pt"
+   },
+   {
+    "name": "Russian",
+    "languageCodeType": "Language",
+    "languageCode": "ru"
+   },
+   {
+    "name": "Thai",
+    "languageCodeType": "Language",
+    "languageCode": "th"
+   },
+   {
+    "name": "Turkish",
+    "languageCodeType": "Language",
+    "languageCode": "tr"
+   },
+   {
+    "name": "Vietnamese",
+    "languageCodeType": "Language",
+    "languageCode": "vi"
+   },
+   {
+    "name": "Chinese (Simplified)",
+    "languageCodeType": "Language",
+    "languageCode": "zh-hans"
+   },
+   {
+    "name": "Chinese (Traditional)",
+    "languageCodeType": "Language",
+    "languageCode": "zh-hant"
+   }
+  ]
+ },
+ "^/v1/source-language/games/\\d+$": {
+  "name": "English",
+  "nativeName": "English",
+  "languageCode": "en"
+ },
+ "^/v1/user-localization-settings/universe/\\d+$": {
+  "userUniverseLocalizationSettingValue": null
+ },
+ "^/v1/user-localization-settings/player-choice/\\d+$": {
+  "IsPlayerChoiceEnabled": false
+ },
+ "^/v2/groups/\\d+/users$": {
+  "previousPageCursor": null,
+  "nextPageCursor": null,
+  "data": []
+ }
+}

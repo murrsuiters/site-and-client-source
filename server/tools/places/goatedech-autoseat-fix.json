@@ -1,0 +1,39 @@
+[
+  {
+    "why": "SyncPlayer: a sync request can be accepted for 30 minutes (was 60 s; the game's request notification never expires, so a later Accept did nothing and the pair was never synced or seated)",
+    "select": "SyncPlayer\\.OnServerEvent:Connect\\(function\\(sender,\\ target\\)",
+    "expect": 1,
+    "cuts": [
+      {
+        "pattern": "if os\\.clock\\(\\) - asked > 60 then return end",
+        "with": "if os.clock() - asked > 1800 then return end"
+      }
+    ]
+  },
+  {
+    "why": "AM PlayAnimation: a left-over BotSeat_/SyncSeat_ of the same name no longer stops the autoseat",
+    "select": "function\\ Animator\\.StopAnimationOnHumanoid\\(player,humanoid\\)",
+    "expect": 1,
+    "cuts": [
+      {
+        "pattern": "\\n\t\t\t\tif isAutoSeatOn and not isAlreadySitting and not workspace:FindFirstChild\\(seatName\\) and SeatTemplate then",
+        "with": "\n\t\t\t\t-- reggie: a seat of the same name left over from an earlier animation (the player jumped out of it or walked away; the game\n\t\t\t\t-- removes it only on Stop) blocked the new one, so nobody was seated. Nobody of this pair sits now (isAlreadySitting), so an\n\t\t\t\t-- old seat that nobody else sits in is removed and a new one made where the player stands.\n\t\t\t\tif isAutoSeatOn and not isAlreadySitting and SeatTemplate then\n\t\t\t\t\tlocal stale = workspace:FindFirstChild(seatName)\n\t\t\t\t\tif stale then\n\t\t\t\t\t\tlocal taken = false\n\t\t\t\t\t\tfor _, d in ipairs(stale:GetDescendants()) do\n\t\t\t\t\t\t\tif d:IsA(\"Seat\") then\n\t\t\t\t\t\t\t\tlocal weld = d:FindFirstChild(\"SeatWeld\")\n\t\t\t\t\t\t\t\tlocal who = (d.Occupant and d.Occupant.Parent) or (weld and weld:IsA(\"Weld\") and weld.Part1 and weld.Part1.Parent)\n\t\t\t\t\t\t\t\tif who and who.Name ~= player.Name .. \"Bot\" and who.Name ~= player.Name .. \"Bot2\" then taken = true break end\n\t\t\t\t\t\t\tend\n\t\t\t\t\t\tend\n\t\t\t\t\t\tif not taken then stale:Destroy() task.wait() end\n\t\t\t\t\tend\n\t\t\t\tend\n\t\t\t\tif isAutoSeatOn and not isAlreadySitting and not workspace:FindFirstChild(seatName) and SeatTemplate then"
+      },
+      {
+        "pattern": "\\n\t\t\t\t\tif isAutoSeatOn and not isAlreadySitting and not workspace:FindFirstChild\\(seatName\\) and SeatTemplate then",
+        "with": "\n\t\t\t\t\t-- reggie: a seat of the same name left over from an earlier animation (the player jumped out of it or walked away; the game\n\t\t\t\t\t-- removes it only on Stop) blocked the new one, so nobody was seated. Nobody of this pair sits now (isAlreadySitting), so an\n\t\t\t\t\t-- old seat that nobody else sits in is removed and a new one made where the player stands.\n\t\t\t\t\tif isAutoSeatOn and not isAlreadySitting and SeatTemplate then\n\t\t\t\t\t\tlocal stale = workspace:FindFirstChild(seatName)\n\t\t\t\t\t\tif stale then\n\t\t\t\t\t\t\tlocal taken = false\n\t\t\t\t\t\t\tfor _, d in ipairs(stale:GetDescendants()) do\n\t\t\t\t\t\t\t\tif d:IsA(\"Seat\") then\n\t\t\t\t\t\t\t\t\tlocal weld = d:FindFirstChild(\"SeatWeld\")\n\t\t\t\t\t\t\t\t\tlocal who = (d.Occupant and d.Occupant.Parent) or (weld and weld:IsA(\"Weld\") and weld.Part1 and weld.Part1.Parent)\n\t\t\t\t\t\t\t\t\tif who and who ~= requester.Character and who ~= accepter.Character then taken = true break end\n\t\t\t\t\t\t\t\tend\n\t\t\t\t\t\t\tend\n\t\t\t\t\t\t\tif not taken then stale:Destroy() task.wait() end\n\t\t\t\t\t\tend\n\t\t\t\t\tend\n\t\t\t\t\tif isAutoSeatOn and not isAlreadySitting and not workspace:FindFirstChild(seatName) and SeatTemplate then"
+      }
+    ]
+  },
+  {
+    "why": "A player who leaves is unsynced from everyone they were synced with (their partners kept a PlayerGui.Syncs entry for a player no longer there: the partner's next animation still looked for them, and a free-use player stayed busy). Same as the game's RemoveSync: both Syncs entries and both SyncSeat_ seats go.",
+    "select": "for _, seatName in ipairs\\(\\{ \"BotSeat_\" \\.\\. Player\\.Name, \"SyncSeat_\" \\.\\. Player\\.Name \\}\\) do",
+    "expect": 1,
+    "cuts": [
+      {
+        "pattern": "Players\\.PlayerRemoving:Connect\\(function\\(Player\\)\n",
+        "with": "Players.PlayerRemoving:Connect(function(Player)\n\t-- reggie: whoever was synced with the leaving player is unsynced (as the game's RemoveSync does)\n\tfor _, other in ipairs(Players:GetPlayers()) do\n\t\tif other ~= Player then\n\t\t\tlocal syncs = other:FindFirstChild(\"PlayerGui\") and other.PlayerGui:FindFirstChild(\"Syncs\")\n\t\t\tlocal token = syncs and syncs:FindFirstChild(Player.Name)\n\t\t\tif token then\n\t\t\t\ttoken:Destroy()\n\t\t\t\tlocal seat = workspace:FindFirstChild(\"SyncSeat_\" .. other.Name)\n\t\t\t\tif seat then seat:Destroy() end\n\t\t\tend\n\t\tend\n\tend\n"
+      }
+    ]
+  }
+]

@@ -1,0 +1,83 @@
+[
+ {
+  "why": "OHIO's client anti-cheat punishment (Framework.XIIX _FUNCZ.CX1) reports the player and then spawns parts without end until the browser tab dies. On our engine it fires falsely: the server's CTP tag on a new Humanoid makes replication resend the Humanoid with the server's WalkSpeed/JumpPower over the client's own values. The server's movement anti-cheat (ServerScriptService.M.AC) still runs.",
+  "select": "_FUNCZ\\[\"CX1\"\\] = function\\(n,l\\)",
+  "expect": 1,
+  "cuts": [
+   {
+    "pattern": "_FUNCZ\\[\"CX1\"\\] = function\\(n,l\\)",
+    "with": "_FUNCZ[\"CX1\"] = function(n,l) do return end"
+   }
+  ]
+ },
+ {
+  "why": "ShopAtmHandler's restock: a store's MinStockAdd can push the minimum over the maximum, and Random:NextInteger then errors, which stops that store's restock pass (133 errors in 4 minutes). The bounds are put in order.",
+  "select": "RANDOM:NextInteger\\(math\\.floor\\(minStock \\* multi\\), math\\.round\\(maxStock \\* multi\\)\\)",
+  "expect": 1,
+  "cuts": [
+   {
+    "pattern": "RANDOM:NextInteger\\(math\\.floor\\(minStock \\* multi\\), math\\.round\\(maxStock \\* multi\\)\\)",
+    "with": "RANDOM:NextInteger(math.min(math.floor(minStock * multi), math.round(maxStock * multi)), math.max(math.floor(minStock * multi), math.round(maxStock * multi)))"
+   }
+  ]
+ },
+ {
+  "why": "PlantsServer starts InGameExplorer (an admin tool) inline, and it loops for ever fetching Roblox's API dump from GitHub (HttpService; our servers make no outside requests), so nothing after it ran: the whitelist, the players' Plants data (SocietyReputation: every shop's prices), the dealers, NPCs and kitchens. It now runs on its own thread.",
+  "select": "require\\(script\\.Resources:WaitForChild\\('InGameExplorer'\\)\\)\\(\\)",
+  "expect": 1,
+  "cuts": [
+   {
+    "pattern": "require\\(script\\.Resources:WaitForChild\\('InGameExplorer'\\)\\)\\(\\)",
+    "with": "task.spawn(require(script.Resources:WaitForChild('InGameExplorer')))"
+   }
+  ]
+ },
+ {
+  "why": "WhitelistSystem downloads the developers' Trello whitelist before it looks at whether the whitelist is on, retrying for ever (no outside requests from our servers), so the rest of PlantsServer never started. It downloads it only when ReplicatedStorage.Values.WhitelistEnabled is on (tools/server-scripts/ohio switches it off).",
+  "select": "if \\(not framework\\.services\\.RunService:IsStudio\\(\\) or script:GetAttribute\\(\"ObtainWhitelistInStudio\"\\)\\) then",
+  "expect": 1,
+  "cuts": [
+   {
+    "pattern": "if \\(not framework\\.services\\.RunService:IsStudio\\(\\) or script:GetAttribute\\(\"ObtainWhitelistInStudio\"\\)\\) then",
+    "with": "if game:GetService(\"ReplicatedStorage\").Values.WhitelistEnabled.Value and (not framework.services.RunService:IsStudio() or script:GetAttribute(\"ObtainWhitelistInStudio\")) then"
+   }
+  ]
+ },
+ {
+  "why": "PlantsClientRunner (and its copy) starts the Plants client once the game's client has loaded or the player has a character. On Roblox an OHIO player has no character before Play (CharacterAutoLoads off), so it waits for the load; our engine gives every joining player a character, so it started before the framework had set _G.SafeCheck and failed ('Dependencies.Handler: attempt to call a nil value'): no PlantsClientLoaded, so no Plants player data on the server, no SocietyReputation, and every shop's prices failed (the shop window never set up). It waits for the load only.",
+  "select": "repeat task\\.wait\\(\\) until \\(_G\\.ClientLoaded == true or game\\.Players\\.LocalPlayer\\.Character ~= nil\\) and \\(game:IsLoaded\\(\\)\\)",
+  "expect": 2,
+  "cuts": [
+   {
+    "pattern": "repeat task\\.wait\\(\\) until \\(_G\\.ClientLoaded == true or game\\.Players\\.LocalPlayer\\.Character ~= nil\\) and \\(game:IsLoaded\\(\\)\\)",
+    "with": "repeat task.wait() until (_G.ClientLoaded == true) and (game:IsLoaded())"
+   }
+  ]
+ },
+ {
+  "why": "The door prompt (E) flickered beside a door's edge: GetDoor picked whichever knob was nearer every 0.05 s, and with both nearly equally far a tiny position change flipped it to the knob behind the door, which the line-of-sight check hides. Now the visible knob wins and the other takes over only when clearly (0.5 studs) closer.",
+  "select": "^return function\\(root,list,doings\\)\\s*local FIND_DISTANCE = 12\\.5\\s*local function GetClosestKnob\\(k1,k2\\)",
+  "expect": 1,
+  "cuts": [
+   {
+    "pattern": "return function\\(root,list,doings\\)",
+    "with": "local lastKnob\nreturn function(root,list,doings)"
+   },
+   {
+    "pattern": "local function GetClosestKnob\\(k1,k2\\)[\\s\\S]*?return k2\\s*end\\s*end",
+    "with": "local function GetClosestKnob(k1,k2)\n\t\tif k1 == k2 then return k1 end\n\t\t-- Reggie's Client: the knob the player can see wins, and the other only takes over when clearly closer (no flicker at a door's edge).\n\t\tlocal function sees(k)\n\t\t\tlocal d = k.Position - root.Position\n\t\t\tlocal hit = workspace:FindPartOnRayWithWhitelist(Ray.new(root.Position, d.Unit * (d.Magnitude + 1)), {workspace.Map}, true)\n\t\t\treturn hit == k\n\t\tend\n\t\tlocal m1 = (k1.P.WorldPosition - root.Position).Magnitude\n\t\tlocal m2 = (k2.P.WorldPosition - root.Position).Magnitude\n\t\tlocal s1, s2 = sees(k1), sees(k2)\n\t\tlocal pick\n\t\tif s1 ~= s2 then\n\t\t\tpick = s1 and k1 or k2\n\t\telseif lastKnob == k1 and m1 <= m2 + 0.5 then\n\t\t\tpick = k1\n\t\telseif lastKnob == k2 and m2 <= m1 + 0.5 then\n\t\t\tpick = k2\n\t\telse\n\t\t\tpick = (m1 < m2) and k1 or k2\n\t\tend\n\t\tlastKnob = pick\n\t\treturn pick\n\tend"
+   }
+  ]
+ },
+ {
+  "why": "OHIO's loading screen preloaded everything in ReplicatedStorage (433 sounds, 616 meshes, 448 textures, 570 images, ...: every weapon, skin and effect) with ContentProvider:PreloadAsync before the player could play, which held all of it in the browser's memory (about 5 GB in a two-player session, until the picture froze). SKIP_LOAD2 (the game's own switch, on only in Studio) skips that part; the scene, the GUI and Lighting are still preloaded, and the rest loads when it is used.",
+  "select": "local SKIP_LOAD2 = config\\.Test_Skip_Load2",
+  "expect": 1,
+  "cuts": [
+   {
+    "pattern": "SKIP_LOAD2 = false",
+    "with": "SKIP_LOAD2 = true -- Reggie's Client: ReplicatedStorage is not preloaded (browser memory)"
+   }
+  ]
+ }
+]

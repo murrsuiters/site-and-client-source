@@ -1,0 +1,14 @@
+{
+ "isSubjectToChinaPolicies": false,
+ "arePaidRandomItemsRestricted": false,
+ "isPaidItemTradingAllowed": true,
+ "areAdsAllowed": true,
+ "allowedExternalLinkReferences": [],
+ "isEligibleToPurchaseSubscription": true,
+ "isEligibleToPurchaseCommerceProduct": true,
+ "isContentSharingAllowed": true,
+ "isPhotoToAvatarAllowed": false,
+ "isEndlessContentLoadAllowed": true,
+ "isEndlessContentAutoplayAllowed": true,
+ "isThirdPartyAccountLinkingAllowed": true
+}

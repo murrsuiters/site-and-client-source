@@ -1,0 +1,5 @@
+{
+  "worker": "reggies-client",
+  "url": "https://reggies-client.com",
+  "kvNamespace": "reggies-client-host"
+}

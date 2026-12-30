@@ -1,0 +1,7 @@
+[
+  { "path": "ReplicatedStorage.Maps.Beach.UnoTable1", "move": [-749.5, 1649.6, 1617.2] },
+  { "path": "ReplicatedStorage.Maps.Beach.UnoTable2", "move": [-763.5, 1649.6, 1617.2] },
+  { "path": "ReplicatedStorage.Maps.Beach.UnoTable3", "move": [-749.5, 1649.6, 1631.2] },
+  { "path": "ReplicatedStorage.Maps.Beach.UnoTable4", "move": [-763.5, 1649.6, 1631.2] },
+  { "path": "ReplicatedStorage.Maps.Beach.MinutesBoard", "at": [-735, 1658.5, 1590], "turnY": 180, "size": [8, 12, 0.4], "color": [20, 20, 28], "material": 272, "shape": 1 }
+]

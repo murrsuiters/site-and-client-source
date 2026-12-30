@@ -1,0 +1,21 @@
+[
+ {
+  "why": "a sync partner's animation is found by the M / F pairing of animations that came from other games (the same name is not in both folders: both players played the same animation)",
+  "select": "local function getAnimationByRole",
+  "expect": 1,
+  "cuts": [
+   {
+    "pattern": "local function getAnimationByRole\\(animName, targetRole\\)",
+    "with": "-- (Reggie's Client) Animations that came from other games pair male and female by a trailing M / F (\"DeepPound M\" and \"DeepPound F\"),\n-- so the partner's name is not the same in the other folder: it is found by what is left of the name (and a swapped letter first).\nlocal function reggieBase(name)\n\tlocal b = string.lower(name)\n\tb = string.gsub(b, \"%s*[mf]%d*$\", \"\")\n\tb = string.gsub(b, \"^[mf]top%s+\", \"\")\n\tb = string.gsub(b, \"^[mf]bot%s+\", \"\")\n\tb = string.gsub(b, \"^[mf]%s+\", \"\")\n\treturn b\nend\nlocal function reggiePartner(animName, folder)\n\tif not animName then return nil end\n\tlocal toFemale = folder == FemaleFolder\n\tlocal swapped = toFemale and string.gsub(animName, \"M(%d*)$\", \"F%1\") or string.gsub(animName, \"F(%d*)$\", \"M%1\")\n\tif swapped ~= animName then\n\t\tlocal direct = folder:FindFirstChild(swapped, true)\n\t\tif direct and direct:IsA(\"KeyframeSequence\") then return direct end\n\tend\n\tlocal base = reggieBase(animName)\n\tfor _, child in ipairs(folder:GetChildren()) do\n\t\tif child:IsA(\"KeyframeSequence\") and child.Name ~= animName and reggieBase(child.Name) == base then return child end\n\tend\n\treturn nil\nend\n\nlocal function getAnimationByRole(animName, targetRole)"
+   },
+   {
+    "pattern": "return MaleFolder:FindFirstChild\\(animName, true\\)",
+    "with": "return MaleFolder:FindFirstChild(animName, true) or reggiePartner(animName, MaleFolder)"
+   },
+   {
+    "pattern": "return FemaleFolder:FindFirstChild\\(animName, true\\)",
+    "with": "return FemaleFolder:FindFirstChild(animName, true) or reggiePartner(animName, FemaleFolder)"
+   }
+  ]
+ }
+]

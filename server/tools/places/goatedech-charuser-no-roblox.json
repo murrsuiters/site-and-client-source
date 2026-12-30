@@ -1,0 +1,13 @@
+[
+  {
+    "why": "CharUser (load avatar by username, fired whenever that text box loses focus, empty or not): no longer first dresses the character as the Roblox account (Roblox user 1). Looking up \"Roblox\" made the server treat id 1 as Roblox's user for 10 s, so site user 1 (@reggie) spawned as the Roblox account; ApplyDescription of the target replaces the whole look anyway.",
+    "select": "CharUserEvent\\.OnServerEvent:Connect\\(function\\(Player, UserName, isBot\\)",
+    "expect": 1,
+    "cuts": [
+      {
+        "pattern": "\t\tlocal defaultId = Players:GetUserIdFromNameAsync\\(\"Roblox\"\\)\n\t\tif defaultId then\n\t\t\tchr\\.Humanoid:ApplyDescription\\(Players:GetHumanoidDescriptionFromUserId\\(defaultId\\)\\)\n\t\tend\n\t\ttask\\.wait\\(\\)\n",
+        "with": "\t\t-- reggie: no \"Roblox\" (user 1) look first: the target's description below replaces the whole look anyway\n"
+      }
+    ]
+  }
+]

@@ -1,0 +1,12 @@
+[
+ {
+  "why": "the Themes menu's Day theme was very bright (Brightness 5, grey ambient 120, full sun rays): a little darker",
+  "select": "\\[\"Day\"\\] = \\{",
+  "expect": 1,
+  "cuts": [
+   { "pattern": "ClockTime = 12, Brightness = 5, Ambient = Color3\\.fromRGB\\(120,120,120\\)", "with": "ClockTime = 12, Brightness = 3, Ambient = Color3.fromRGB(95,95,95)" },
+   { "pattern": "SunRays = \\{Intensity=1, Spread=0\\.1\\}", "with": "SunRays = {Intensity=0.4, Spread=0.1}" },
+   { "pattern": "ColorCorrection = \\{Brightness=0, Contrast=0, Saturation=0\\}", "with": "ColorCorrection = {Brightness=-0.04, Contrast=0.05, Saturation=0}" }
+  ]
+ }
+]

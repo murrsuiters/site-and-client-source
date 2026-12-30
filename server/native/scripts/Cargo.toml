@@ -1,0 +1,16 @@
+[package]
+name = "rbx-scripts"
+description = "Server Scripts in the game process: Luau running tools/luau-host/prelude.luau, and the host side of its calls (server-runtime.mjs LuauRuntime) over rbx-model."
+edition.workspace = true
+version.workspace = true
+publish.workspace = true
+
+[dependencies]
+rbx-place = { path = "../place" }
+rbx-model = { path = "../model" }
+rbx-replication = { path = "../replication" }
+rbx-net = { path = "../net" }
+mlua = { version = "0.12.3", default-features = false, features = ["luau"] }
+serde_json.workspace = true
+# V8's Math.sin/cos/asin/atan2/pow are fdlibm's; libm is the same code in Rust.
+libm = "0.2"

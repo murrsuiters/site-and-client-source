@@ -1,0 +1,14 @@
+[
+ {
+  "why": "the size changer's server handler: the biggest size is 1.5 (it was 1.2)",
+  "select": "newSize = math\\.clamp\\(math\\.abs\\(newSize\\), 0\\.8, 1\\.2\\)",
+  "expect": 1,
+  "cuts": [ { "pattern": "newSize = math\\.clamp\\(math\\.abs\\(newSize\\), 0\\.8, 1\\.2\\)", "with": "newSize = math.clamp(math.abs(newSize), 0.8, 1.5)" } ]
+ },
+ {
+  "why": "the size box's own client handler: the same limit",
+  "select": "local clampedSize = math\\.clamp\\(math\\.abs\\(input\\), 0\\.8, 1\\.2\\)",
+  "expect": 1,
+  "cuts": [ { "pattern": "local clampedSize = math\\.clamp\\(math\\.abs\\(input\\), 0\\.8, 1\\.2\\)", "with": "local clampedSize = math.clamp(math.abs(input), 0.8, 1.5)" } ]
+ }
+]

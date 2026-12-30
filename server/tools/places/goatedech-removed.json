@@ -1,0 +1,10 @@
+[
+  { "why": "bot template (the partner dummy for animations): a StringValue 'Identity' set to \"Minor\"; no script reads it",
+    "class": "StringValue", "name": "^Identity$" },
+  { "why": "bot template: a NumberValue 'PlayerAge'; no script reads it",
+    "class": "NumberValue", "name": "^PlayerAge$" },
+  { "why": "morphs named after Tenko (Danganronpa V3: a high-school student)",
+    "class": "Folder", "name": "^Tenko( Sticky)?$" },
+  { "why": "morphs named after Tenko and Tsumugi (Danganronpa V3: high-school students)",
+    "class": "Model", "name": "^(TenkoC|TenkoC Sticky|Tsumugi|Tsumugi Swimsuit)$" }
+]

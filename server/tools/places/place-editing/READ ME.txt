@@ -1,0 +1,31 @@
+Editing Goat and putting it on the site
+=======================================
+
+Put this whole "Goat Editing" folder inside your install folder (the one with
+Host Online.bat), then:
+
+  1. Open Goat.rbxl in Roblox Studio (double-click it, or File > Open).
+  2. Make your changes, then File > Save (it has to stay a .rbxl file).
+  3. Double-click "Upload Goat.bat", check the sizes it shows, type y, Enter.
+  4. Restart Host Online. It downloads the new file by itself.
+
+What the upload keeps: the game's name, genre, players per server, number of
+servers, whether it is listed or hidden, and name tags. 18+ is not touched.
+Before it uploads, it saves the file the site had to the "backups" folder here.
+
+To undo a bad edit: drag the backup file from "backups" onto "Upload Goat.bat".
+
+Next time you edit: run "Download Latest Goat.bat" first, so you start from what
+the site has now (it may have been changed since). A Goat.rbxl of yours that
+differs is kept in "backups" before it is replaced.
+
+"Fix Gears.bat" (2026-12-26) turns gears off in the accessory menu, in the file the
+site has now, and uploads it. Your own Goat.rbxl is not changed: run "Download Latest
+Goat.bat" before you edit again, or an upload of the older one brings gears back.
+
+Notes
+- Goat.rbxl here is the site's copy as of when this folder was made. It already
+  has the fixes made so far to the game's scripts (seats, bots, animation menu).
+- The host key (cloudflare-host-key.txt) is what lets this PC change the site:
+  keep it private, and don't share this folder with it inside.
+- The game's age rules on the site (18+) are not changed by uploading.

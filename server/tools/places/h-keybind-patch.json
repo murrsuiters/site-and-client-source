@@ -1,0 +1,2 @@
+[{"why":"no H keybind for the cum feature (the buttons stay)","select":"Enum\\.KeyCode\\.H then","expect":1,
+  "cuts":[{"pattern":"input\\.KeyCode == Enum\\.KeyCode\\.H then","with":"false and input.KeyCode == Enum.KeyCode.H then"}]}]

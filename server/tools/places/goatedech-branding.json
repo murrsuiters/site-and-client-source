@@ -1,0 +1,9 @@
+[
+  { "why": "Intro title: Reggie's Client, in the site's pink (#e85d9c), wide enough for the longer name",
+    "class": "TextLabel", "where": { "Text": "GOAT∑D" }, "expect": 1,
+    "set": { "Text": "Reggie's Client", "TextColor3": [0.9098039269447327, 0.364705890417099, 0.6117647290229797], "Size": [[0.5, 0], [0.12164606153964996, 0]] } },
+  { "why": "Intro: the remaster credit removed",
+    "class": "TextLabel", "where": { "Text": "REMASTERED BY ∑CH" }, "expect": 1, "set": { "Text": "" } },
+  { "why": "Intro: Reggie's Client's Discord",
+    "class": "TextLabel", "where": { "Text": "DISCORD: https://discord.gg/goat3d" }, "expect": 1, "set": { "Text": "DISCORD: discord.gg/reggie" } }
+]

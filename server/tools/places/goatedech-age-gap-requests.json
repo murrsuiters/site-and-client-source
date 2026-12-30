@@ -1,0 +1,6 @@
+[
+ { "why": "A sync request across the age gap (one under 18, more than 2 years apart: tools/server-scripts/age-gap) never reaches the other player; the asker is told by Rooms' handler and the flag is made by the age-gap script",
+   "select": "SendRequest\\.OnServerEvent:Connect\\(function\\(sender, targetPlayer\\)\\r?\\n\\t\\tActivateLocalUI:FireClient\\(targetPlayer, sender\\.Name\\)", "expect": 1,
+   "cuts": [{ "pattern": "SendRequest\\.OnServerEvent:Connect\\(function\\(sender, targetPlayer\\)\\r?\\n\\t\\tActivateLocalUI:FireClient\\(targetPlayer, sender\\.Name\\)",
+     "with": "SendRequest.OnServerEvent:Connect(function(sender, targetPlayer)\n\t\tif typeof(targetPlayer) ~= \"Instance\" or not targetPlayer:IsA(\"Player\") then return end\n\t\tlocal ageA, ageB = sender:GetAttribute(\"ReggieAge\"), targetPlayer:GetAttribute(\"ReggieAge\")\n\t\tif type(ageA) == \"number\" and type(ageB) == \"number\" and math.min(ageA, ageB) < 18 and math.abs(ageA - ageB) > 2 then return end\n\t\tActivateLocalUI:FireClient(targetPlayer, sender.Name)" }] }
+]

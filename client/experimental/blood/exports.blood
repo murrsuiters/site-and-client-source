@@ -1,0 +1,22 @@
+/// The functions JavaScript calls. A place stays in the module; JavaScript
+/// holds its handle (0: it could not be read, and host_fail said why).
+namespace reggie
+
+@export("place_open") pub fn place_open(file: [u8], schema: [u8]) -> u64 needs { reggie.host.Host } {
+    match (try { reggie.place.read_binary(file, reggie.place.Schema.read(schema)?)? }) {
+        .Ok(p) => std.hot.box_new<reggie.place.Place>(p),
+        .Err(e) => { reggie.host.Host.fail_with(e.why); 0 }
+    }
+}
+
+@export("place_count") pub fn place_count(handle: u64) -> u32 {
+    std.hot.with_box<reggie.place.Place, u32>(handle) { p => p.len().to_u32() }
+}
+
+@export("place_dump") pub fn place_dump(handle: u64) needs { reggie.host.Host } {
+    let p = std.hot.box_take<reggie.place.Place>(handle)
+    reggie.place.dump(p)
+    std.hot.box_put<reggie.place.Place>(handle, move p)
+}
+
+@export("place_close") pub fn place_close(handle: u64) { std.hot.box_drop<reggie.place.Place>(handle) }

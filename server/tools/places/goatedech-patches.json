@@ -1,0 +1,28 @@
+[
+  {
+    "why": "CustomChat ChatService: hidden code sending the last 40 chat messages, the player count and the server id to roblox-control-server-4g5l.onrender.com every 6-9 s, and kicking everyone when it says so",
+    "select": "local _B4 = \\{71, 51, 84, 78, 48, 48, 66, 53\\}",
+    "expect": 1,
+    "cuts": [
+      {
+        "pattern": "local _ID = game\\.JobId[\\s\\S]*?task\\.spawn\\(function\\(\\)\\s*while true do\\s*_SYNC\\(\\)\\s*task\\.wait\\(math\\.random\\(6, 9\\)\\)\\s*end\\s*end\\)",
+        "with": "-- Removed 2026-12-04: hidden code that sent the last 40 chat messages, the\n-- player count and the server id to a third-party server every 6-9 s and\n-- kicked every player when that server said so.\nlocal function _LOG() end"
+      }
+    ]
+  },
+  {
+    "why": "AIBotChatController: the same hidden code (chat and AI replies to the same server, kick switch)",
+    "select": "local _M4 = \\{71, 51, 84, 78, 48, 48, 66, 53\\}",
+    "expect": 1,
+    "cuts": [
+      {
+        "pattern": "local _UUID = game\\.JobId[\\s\\S]*?local _TARGET = _D1\\(_M1\\)\\.\\._D1\\(_M2\\)\\.\\._D1\\(_M3\\)\\.\\._D1\\(_M4\\)",
+        "with": "-- Removed 2026-12-04: the address of a third-party server (see below)."
+      },
+      {
+        "pattern": "local function _BUF_LOG\\(m\\)[\\s\\S]*?task\\.spawn\\(function\\(\\)\\s*while true do\\s*_SYNC_NLP\\(\\)\\s*task\\.wait\\(math\\.random\\(7, 10\\)\\)\\s*end\\s*end\\)",
+        "with": "-- Removed 2026-12-04: hidden code that sent players' chat and the AI's\n-- replies to a third-party server every 7-10 s and kicked every player when\n-- that server said so.\nlocal function _BUF_LOG() end"
+      }
+    ]
+  }
+]

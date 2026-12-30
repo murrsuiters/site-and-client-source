@@ -1,0 +1,70 @@
+/// Which string properties hold binary data rather than text: the engine's
+/// schema (server/gameserver/schema/<build>.bin) and the names below.
+namespace reggie.place
+
+pub struct Schema { binary: Map<str, bool> }
+
+const MAX_SCHEMA: u64 = 64_000_000
+
+pub fn Schema.read(packet: [u8]) -> Schema fails { Bad } {
+    if packet.len() < 9 { fail Bad { why: "schema packet too short" } }
+    let raw = try { std.compress.zstd.decompress(packet[9..], MAX_SCHEMA)? } catch { _ => fail Bad { why: "schema: zstd" } }
+    let c = Cursor.new(raw.view_of(), 0)
+    if varint(mut c)? != 3 { fail Bad { why: "Unexpected schema version" } }
+    let _ = c.skip(8)?
+    let enums = varint(mut c)?
+    for _ in 0..enums {
+        let _ = text(mut c)?
+        let _ = c.skip(1)?
+    }
+    let classes = varint(mut c)?
+    let _ = varint(mut c)?
+    let _ = varint(mut c)?
+    let binary: Map<str, bool> = Map.new()
+    for _ in 0..classes {
+        let class = text(mut c)?
+        let properties = varint(mut c)?
+        for _ in 0..properties {
+            let name = text(mut c)?
+            let wire = c.u8()?
+            if wire == 7 { let _ = c.skip(2)? }
+            if wire == 60 { let _ = varint(mut c)? }
+            if wire == 8 { binary.insert("$class.$name", true) }
+        }
+        let _ = c.skip(2)?
+        let events = varint(mut c)?
+        for _ in 0..events {
+            let _ = text(mut c)?
+            let arguments = varint(mut c)?
+            let _ = c.skip(3 * arguments)?
+        }
+    }
+    Schema { binary }
+}
+
+pub fn Schema.is_binary(s: Schema, class: str, name: str) -> bool {
+    match name {
+        "AttributesSerialize" | "AttributesSerializeRaw" | "AttributesReplicate" | "Tags" | "MeshData" | "PhysicsData" | "ChildData"
+        | "SmoothGrid" | "PhysicsGrid" | "MaterialColors" | "ClusterGridV3" | "PhysicalConfigData" | "ModelMeshData" | "LODData" => true,
+        _ => s.binary.contains("$class.$name"),
+    }
+}
+
+priv fn varint(mut c: Cursor) -> u64 fails { Bad } {
+    let value: u64 = 0
+    let shift: u64 = 0
+    while true {
+        let b = c.u8()?
+        if shift > 56 { fail Bad { why: "schema: bad number" } }
+        value = value + ((b & 0x7F).to_u64() << shift)
+        if b & 0x80 == 0 { break }
+        shift = shift + 7
+    }
+    value
+}
+
+priv fn text(mut c: Cursor) -> str fails { Bad } {
+    let n = varint(mut c)?
+    let i = c.skip(n)?
+    std.text.from_utf8_lossy(c.data[i..i + n])
+}

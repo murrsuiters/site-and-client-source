@@ -1,0 +1,10 @@
+[
+  {
+    "why": "Intro title list (StarterGui.Intro.Welcome.Frame.TextLabel.LocalScript): one line accused a named person of being a pedophile; removed, the other lines unchanged",
+    "select": "\"Fuck Mania061 \\(pedophile\\)\",",
+    "expect": 1,
+    "cuts": [
+      { "pattern": "[ \\t]*\"Fuck Mania061 \\(pedophile\\)\",\\r?\\n", "with": "" }
+    ]
+  }
+]

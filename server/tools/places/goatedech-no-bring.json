@@ -1,0 +1,13 @@
+[
+  { "why": "/bring and /nobring (chat commands) removed on the owner's request (2026-12-08): the help lines and both commands in the chat's Commands module (the chat installs from this Install copy)",
+    "select": "Commands\\.register\\(\"bring\"", "expect": 1,
+    "cuts": [
+      { "pattern": "\\tadd\\(\"System\", \"/bring DisplayName[^\\n]*\\n\\tadd\\(\"System\", \"/nobring[^\\n]*\\n", "with": "" },
+      { "pattern": "-- /bring DisplayName\\nCommands\\.register\\(\"bring\"[\\s\\S]*?\\nend\\)\\n\\n-- /nobring toggle\\nCommands\\.register\\(\"nobring\"[\\s\\S]*?\\nend\\)\\n\\n", "with": "" }
+    ] },
+  { "why": "The server half: the BringPlayerEvent and BringProtectionToggle handlers (anchoring another player, setting their WalkSpeed to 0 and moving them) are gone, so a forged remote call can't bring anyone either",
+    "select": "bringtevt\\.OnServerEvent", "expect": 1,
+    "cuts": [
+      { "pattern": "bringtevt\\.OnServerEvent:Connect[\\s\\S]*?\\nend\\)\\n\\n(?=nameevt\\.OnServerEvent)", "with": "" }
+    ] }
+]

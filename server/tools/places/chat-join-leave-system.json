@@ -1,0 +1,17 @@
+[
+ {
+  "why": "join and leave messages go in the System tab, not All (owner, 2026-12-18)",
+  "select": "has joined the game",
+  "expect": 1,
+  "cuts": [
+   {
+    "pattern": "chatevt:FireClient\\(plr, \"\", \"\", fullmsg, \"All\"",
+    "with": "chatevt:FireClient(plr, \"\", \"\", fullmsg, \"System\""
+   },
+   {
+    "pattern": "chatevt:FireClient\\(targetp, \"\", \"\", fullmsg, \"All\"",
+    "with": "chatevt:FireClient(targetp, \"\", \"\", fullmsg, \"System\""
+   }
+  ]
+ }
+]

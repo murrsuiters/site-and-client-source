@@ -1,0 +1,10 @@
+[
+ {
+  "why": "the map templates move to ServerStorage: only the server clones them, and in ReplicatedStorage every player's browser received 46,000 instances it never used (about 400 MB on an iPhone)",
+  "from": "ReplicatedStorage",
+  "to": "ServerStorage",
+  "names": [
+   "Maps"
+  ]
+ }
+]

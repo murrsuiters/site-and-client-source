@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>__NAME__</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<style>
+  :root { --bg: #0b0b0d; --ink: #e8e8ea; --dim: #9a9aa6; --pink: #e0559c; }
+  html, body { margin: 0; height: 100%; background: var(--bg); color: var(--ink); font: 15px/1.5 system-ui, "Segoe UI", sans-serif; }
+  main { height: 100%; display: grid; place-content: center; justify-items: center; gap: 14px; text-align: center; padding: 0 24px; }
+  h1 { margin: 0; font-size: 34px; letter-spacing: .01em; }
+  h1 span { color: var(--pink); }
+  p { margin: 0; color: var(--dim); max-width: 420px; }
+  .spin { width: 34px; height: 34px; border-radius: 50%; border: 3px solid #2a2a33; border-top-color: var(--pink); animation: spin 0.9s linear infinite; }
+  @keyframes spin { to { transform: rotate(360deg); } }
+  button { font: inherit; font-weight: 600; color: #fff; background: var(--pink); border: 0; border-radius: 8px; padding: 9px 20px; cursor: pointer; }
+  button.quiet { background: #23232b; color: var(--ink); }
+  .row { display: flex; gap: 10px; }
+  [hidden] { display: none !important; }
+  @media (prefers-reduced-motion: reduce) { .spin { animation-duration: 3s; } }
+</style>
+</head>
+<body>
+<main>
+  <h1>Reggie's <span>Client</span></h1>
+  <div id="busy"><div class="spin" role="status" aria-label="Connecting"></div></div>
+  <p id="msg">Connecting…</p>
+  <div class="row" id="actions" hidden>
+    <button id="retry">Try again</button>
+    <button id="browser" class="quiet">Open in browser</button>
+  </div>
+</main>
+<script>
+  const SITE = "__SITE__", TARGET = "__TARGET__";
+  const msg = document.getElementById("msg"), busy = document.getElementById("busy"), actions = document.getElementById("actions");
+  let tries = 0;
+  // The launcher (Go) asks the site; a page that is opened in a plain browser has no launcher and asks itself.
+  async function reachable() {
+    const app = window.go && window.go.main && window.go.main.App;
+    if (app && app.Reachable) { try { return await app.Reachable(); } catch { return false; } }
+    const ctl = new AbortController();
+    const timer = setTimeout(() => ctl.abort(), 6000);
+    try { await fetch(SITE + "/manifest.json", { mode: "no-cors", cache: "no-store", signal: ctl.signal }); return true; } catch { return false; } finally { clearTimeout(timer); }
+  }
+  async function connect() {
+    actions.hidden = true; busy.hidden = false;
+    msg.textContent = tries ? "Connecting… (try " + (tries + 1) + ")" : "Connecting…";
+    if (await reachable()) { msg.textContent = "Starting…"; location.replace(TARGET); return; }
+    tries++;
+    if (tries < 3) { setTimeout(connect, 1500); return; }
+    busy.hidden = true; actions.hidden = false;
+    msg.textContent = "Can't reach " + SITE.replace(/^https?:\/\//, "") + ". Check your internet connection, then try again.";
+    tries = 0;
+  }
+  document.getElementById("retry").onclick = connect;
+  document.getElementById("browser").onclick = () => { window.open(TARGET, "_blank"); };
+  connect();
+</script>
+</body>
+</html>

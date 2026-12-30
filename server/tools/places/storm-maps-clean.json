@@ -1,0 +1,28 @@
+[
+ {
+  "why": "backdoor: require(<asset id>):Stys() style loaders in map props (Fix, AdminLoader, Welding, MeshHandler, Debounce ...)",
+  "class": "*Script",
+  "source": "require\\s*\\(\\s*\\d{5,}",
+  "under": "^ServerStorage\\.Maps\\.(Basement|Mansion|Poolrooms|Lobby|Warhead|Casino|Beach Resort|Storm Club|Night Club|Night City|Jp Avenue)(\\.|$)"
+ },
+ {
+  "why": "the 'clever hacks' library the free-model virus uses to reach MarketplaceService and require an asset (same family as goatedech-viruses.json rule 1)",
+  "class": "*Script",
+  "source": "clever hacks|GetByCFrame|ketpl",
+  "under": "^ServerStorage\\.Maps\\.(Basement|Mansion|Poolrooms|Lobby|Warhead|Casino|Beach Resort|Storm Club|Night Club|Night City|Jp Avenue)(\\.|$)"
+ },
+ {
+  "why": "obfuscated loaders: getfenv()[...] and loadstring",
+  "class": "*Script",
+  "source": "getfenv\\s*\\(\\s*\\)\\s*\\[|loadstring",
+  "under": "^ServerStorage\\.Maps\\.(Basement|Mansion|Poolrooms|Lobby|Warhead|Casino|Beach Resort|Storm Club|Night Club|Night City|Jp Avenue)(\\.|$)"
+ },
+ {
+  "why": "Beach Resort carries a whole second chat system (Custom Chat Module): GOATED has its own chat, and the module also holds a profile store and a marketplace service",
+  "class": "*",
+  "names": [
+   "Custom Chat Module"
+  ],
+  "under": "^ServerStorage\\.Maps\\.Beach Resort(\\.|$)"
+ }
+]

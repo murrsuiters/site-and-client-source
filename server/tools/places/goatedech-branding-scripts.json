@@ -1,0 +1,8 @@
+[
+  { "why": "Intro title colour (StarterGui.Intro.Welcome.TextLabelColor.LocalScript): stays Reggie's Client pink instead of random pastels",
+    "select": "getRandomPastelColor", "expect": 1,
+    "cuts": [{ "pattern": "local color = Color3\\.fromHSV\\(hue, saturation, value\\)", "with": "local color = Color3.fromRGB(232, 93, 156) -- Reggie's Client pink" }] },
+  { "why": "Intro random lines (StarterGui.Intro.Welcome.Frame.TextLabel.LocalScript): the remaster credit line removed",
+    "select": "\"by Yumi&Lunar, remastered by ∑CH!\",", "expect": 1,
+    "cuts": [{ "pattern": "[ \\t]*\"by Yumi&Lunar, remastered by ∑CH!\",\\r?\\n", "with": "" }] }
+]

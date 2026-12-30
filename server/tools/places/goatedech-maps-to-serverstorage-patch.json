@@ -1,0 +1,13 @@
+[
+ {
+  "why": "MapManager reads the templates from ServerStorage",
+  "select": "ReplicatedStorage:WaitForChild\\(\"Maps\"\\)",
+  "expect": 1,
+  "cuts": [
+   {
+    "pattern": "ReplicatedStorage:WaitForChild\\(\"Maps\"\\)",
+    "with": "game:GetService(\"ServerStorage\"):WaitForChild(\"Maps\")"
+   }
+  ]
+ }
+]

@@ -1,0 +1,7 @@
+[
+  { "path": "ReplicatedStorage.Maps.Beach.UnoTable1", "move": [0, 0.45, 0] },
+  { "path": "ReplicatedStorage.Maps.Beach.UnoTable2", "move": [0, 0.45, 0] },
+  { "path": "ReplicatedStorage.Maps.Beach.UnoTable3", "move": [0, 0.45, 0] },
+  { "path": "ReplicatedStorage.Maps.Beach.UnoTable4", "move": [0, 0.45, 0] },
+  { "path": "ReplicatedStorage.Maps.Beach.MinutesBoard", "at": [-717, 1656.05, 1598.5], "turnY": 180 }
+]

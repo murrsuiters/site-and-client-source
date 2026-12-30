@@ -1,0 +1,8 @@
+[
+  { "why": "backdoor: finds MarketplaceService by the name 'ketpl', reads an asset id from GetProductInfo and requires it (Beach campfire 'Animation')",
+    "class": "*Script", "source": "GetByCFrame\\('ketpl'" },
+  { "why": "RoSync Loader: getfenv()[string.reverse(\"eriuqer\")](5723263360), i.e. require(5723263360)",
+    "class": "*Script", "source": "getfenv\\(\\)\\[string\\.reverse\\(\"\\\\101\\\\114\\\\105\\\\117\\\\113\\\\101\\\\114\"\\)\\]" },
+  { "why": "moves itself to ServerScriptService and prompts every player to buy asset 1207143492 (Bar Club couch)",
+    "class": "*Script", "source": "script\\.Parent\\s*=\\s*game\\.ServerScriptService[\\s\\S]*PromptPurchase" }
+]

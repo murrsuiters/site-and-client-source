@@ -1,0 +1,16 @@
+[package]
+name = "rbx-replication"
+description = "Replication of the DataModel to players: the engine's schema, record encoding, the join's packets and live changes."
+edition.workspace = true
+version.workspace = true
+publish.workspace = true
+
+[dependencies]
+rbx-place = { path = "../place" }
+rbx-model = { path = "../model" }
+rbx-net = { path = "../net" }
+serde_json.workspace = true
+# libzstd itself (C), at the version Node.js 22 bundles (1.5.7): the join's
+# zstd blocks are then the same bytes as the Node.js server's (a pure-Rust
+# compressor makes different, equally valid, frames).
+zstd-sys = { version = "=2.0.15", default-features = false }

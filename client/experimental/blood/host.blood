@@ -1,0 +1,9 @@
+/// What JavaScript gives the module.
+namespace reggie.host
+
+pub extern service Host {
+    /// The next piece of a call's answer.
+    fn write(bytes: [u8]) -> () = "host_write";
+    /// Why a call failed.
+    fn fail_with(why: [u8]) -> () = "host_fail";
+}

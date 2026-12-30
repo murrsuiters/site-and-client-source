@@ -1,0 +1,6 @@
+[
+  { "why": "A player who leaves takes their bot's seat and the sync seat they made with them (ServerScriptService.PlayerCollisionAndSounds removed only the bot; BotSeat_<name> and SyncSeat_<name> stayed in Workspace, empty)",
+    "select": "local stringgg = Player\\.Name\\.\\.\"Bot\"", "expect": 1,
+    "cuts": [{ "pattern": "Players\\.PlayerRemoving:Connect\\(function\\(Player\\)\\r?\\n\\tlocal stringgg = Player\\.Name\\.\\.\"Bot\"",
+      "with": "Players.PlayerRemoving:Connect(function(Player)\n\tfor _, seatName in ipairs({ \"BotSeat_\" .. Player.Name, \"SyncSeat_\" .. Player.Name }) do\n\t\tlocal seat = workspace:FindFirstChild(seatName)\n\t\tif seat then seat:Destroy() end\n\tend\n\tlocal stringgg = Player.Name..\"Bot\"" }] }
+]

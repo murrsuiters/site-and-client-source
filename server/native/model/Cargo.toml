@@ -1,0 +1,9 @@
+[package]
+name = "rbx-model"
+description = "The server's DataModel over a place read by rbx-place: instances, properties, tree, clones, attributes, tags, changes."
+edition.workspace = true
+version.workspace = true
+publish.workspace = true
+
+[dependencies]
+rbx-place = { path = "../place" }

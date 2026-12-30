@@ -1,0 +1,395 @@
+<!-- The signed-in site: loaded by portal.js only for a signed-in account (data-into: where each part goes). -->
+  <header data-into="top" class="top" id="top" hidden>
+    <a class="brand" href="#home"><img src="/branding/logo-64.png" alt="" width="32" height="32" /><span>Reggie's Client</span></a>
+    <nav class="tabs" id="tabs">
+      <a href="#home" data-tab="home">Home</a>
+      <a href="#avatar" data-tab="avatar">Avatar</a>
+      <a href="#games" data-tab="games">Games</a>
+      <a href="#friends" data-tab="friends">Friends<span class="count" id="friends-badge" hidden></span></a>
+      <a href="#chat" data-tab="chat">Chat<span class="count" id="chat-badge" hidden></span></a>
+      <a class="discord-tab" href="https://discord.gg/reggie" target="_blank" rel="noopener">Discord</a>
+    </nav>
+    <form class="top-search" id="top-search" role="search">
+      <input id="top-search-input" type="search" placeholder="Search" aria-label="Search people and games" autocomplete="off" maxlength="40" />
+    </form>
+    <a class="top-icon" href="#search" id="top-search-link" aria-label="Search"><svg viewBox="0 0 24 24"><circle cx="10.500" cy="10.500" r="6.500" fill="none" stroke="currentColor" stroke-width="2.200"/><path d="M15.500 15.500L21 21" stroke="currentColor" stroke-width="2.200" stroke-linecap="round"/></svg></a>
+    <a class="me" href="#home" id="minutes-chip" title="Your Reggie Coins" style="display:flex;align-items:center;gap:6px;margin-right:12px;font-weight:700;white-space:nowrap" hidden>⏱ <span id="minutes-count">0</span> Reggie Coins</a>
+    <a class="me" href="#settings" id="me">
+      <img class="headshot" id="me-icon" alt="" width="32" height="32" />
+      <span class="name" id="me-name"></span>
+    </a>
+  </header>
+    <!-- Home -->
+    <section data-into="main" id="home" class="page" hidden>
+      <div class="hello">
+        <img class="headshot xl" id="home-icon" alt="" width="96" height="96" />
+        <div>
+          <h1>Hello, <span id="home-name"></span></h1>
+          <div class="row"><a class="button" href="#games">Play</a><a class="button ghost" href="#avatar">Avatar</a></div>
+        </div>
+      </div>
+      <div class="home-cols">
+        <div class="home-main">
+          <div class="section-head"><h2>Friends</h2><a href="#friends" class="more">See all</a></div>
+          <div class="friend-row" id="home-friends"></div>
+          <div class="section-head"><h2>Games</h2><a href="#games" class="more">See all</a></div>
+          <div class="grid games" id="home-games"></div>
+        </div>
+        <aside class="home-side">
+          <div class="section-head"><h2>Minutes leaderboard</h2></div>
+          <ol class="card" id="minutes-board" style="margin:0 0 20px;padding:12px 12px 12px 36px;display:grid;gap:6px"></ol>
+        </aside>
+      </div>
+    </section>
+
+
+    <!-- Avatar -->
+    <section data-into="main" id="avatar" class="page" hidden>
+      <div class="editor">
+        <div class="card preview">
+          <div class="viewer" id="viewer">
+            <canvas id="avatar-canvas" width="420" height="420" aria-label="Your avatar"></canvas>
+            <div class="spinner-cover" id="avatar-loading"><span class="spinner"></span></div>
+            <button class="turn left" id="turn-left" type="button" aria-label="Turn left">‹</button>
+            <button class="turn right" id="turn-right" type="button" aria-label="Turn right">›</button>
+            <span class="saved" id="avatar-saved" role="status"></span>
+          </div>
+          <div class="colors" id="colors"></div>
+          <details class="adjust" id="adjust">
+            <summary>Adjust accessories</summary>
+            <select id="adjust-item" aria-label="Accessory"></select>
+            <div class="sliders" id="adjust-sliders"></div>
+            <button class="ghost small-button" id="adjust-reset" type="button">Reset</button>
+          </details>
+          <details class="outfits" id="outfits" open>
+            <summary>Outfits <span class="muted" id="outfits-count"></span></summary>
+            <form class="inline-form" id="outfit-form">
+              <input id="outfit-name" maxlength="30" autocomplete="off" placeholder="Name this outfit" aria-label="Name for the outfit you are wearing now" required />
+              <button type="submit" id="outfit-save">Save</button>
+            </form>
+            <p class="muted small empty" id="outfits-empty">Save what you are wearing now under a name, then wear it again any time.</p>
+            <ul class="outfit-list" id="outfit-list"></ul>
+          </details>
+          <form class="inline-form" id="copy-form">
+            <input id="copy-id" autocapitalize="off" autocomplete="off" spellcheck="false" placeholder="Roblox username or user ID" aria-label="Copy the avatar of a Roblox user: type their username or user ID" required />
+            <button type="submit" class="ghost" id="copy-button">Copy</button>
+          </form>
+          <p class="small status" id="avatar-status" role="status"></p>
+        </div>
+        <div class="wardrobe">
+          <div class="wardrobe-tools">
+            <form class="inline-form" id="hat-form" role="search">
+              <input id="hat-search" type="search" placeholder="Search hats" aria-label="Search Roblox for hats and accessories" autocomplete="off" maxlength="50" />
+              <button type="submit" id="hat-button">Search</button>
+            </form>
+            <form class="inline-form" id="import-form">
+              <input id="import-id" placeholder="Item ID or link" aria-label="Item ID, item link or bundle link to import from Roblox" autocomplete="off" required />
+              <button type="submit" class="ghost" id="import-button">Import</button>
+            </form>
+          </div>
+          <p class="small status" id="import-status" role="status"></p>
+          <div id="hat-results" hidden>
+            <div class="section-head"><h2>Search results</h2><button class="ghost small-button" id="hat-close" type="button">Back to my items</button></div>
+            <p class="small status" id="hat-status" role="status"></p>
+            <div class="grid items" id="hat-items"></div>
+            <div class="hat-more"><button class="ghost" id="hat-more" type="button" hidden>Show more</button></div>
+          </div>
+          <div id="my-items">
+            <div class="filters" id="wardrobe-filters"></div>
+            <p class="muted empty" id="wardrobe-empty" hidden>No items yet. Search for a hat or import an item above.</p>
+            <div class="grid items" id="wardrobe"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Games -->
+    <section data-into="main" id="games" class="page" hidden>
+      <h1>Games</h1>
+      <div class="grid games" id="games-list"></div>
+    </section>
+
+    <!-- One game's page -->
+    <section data-into="main" id="game" class="page" hidden>
+      <a class="back" href="#games">‹ Games</a>
+      <div class="game-hero">
+        <div class="gallery">
+          <div class="gallery-main">
+            <img id="game-main" alt="" />
+            <button class="turn left" id="game-prev" type="button" aria-label="Previous picture">‹</button>
+            <button class="turn right" id="game-next" type="button" aria-label="Next picture">›</button>
+          </div>
+          <div class="gallery-strip" id="game-strip"></div>
+        </div>
+        <div class="game-side">
+          <h1 id="game-title"></h1>
+          <div class="game-chips" id="game-chips"></div>
+          <div class="game-playing small" id="game-playing"></div>
+          <div class="game-play" id="game-play"></div>
+        </div>
+      </div>
+      <div class="subtabs" role="tablist">
+        <button type="button" role="tab" id="game-tab-about" class="active" aria-selected="true">About</button>
+        <button type="button" role="tab" id="game-tab-servers" aria-selected="false">Servers</button>
+      </div>
+      <div id="game-about">
+        <h2>Description</h2>
+        <p class="game-description" id="game-description"></p>
+        <div class="game-stats" id="game-stats"></div>
+      </div>
+      <div id="game-servers" hidden>
+        <div id="private-servers" hidden>
+          <div class="srv-head"><h2>Private Servers</h2></div>
+          <div class="card ps-card">
+            <div id="ps-mine"></div>
+            <div class="ps-buy" id="ps-buy"></div>
+            <p class="small status" id="ps-status"></p>
+          </div>
+          <div class="srv-list ps-invited" id="ps-invited"></div>
+        </div>
+        <div class="srv-head"><h2>Servers My Friends Are In</h2><button type="button" class="ghost refresh" id="srv-refresh-friends">Refresh ⟳</button></div>
+        <div class="srv-list" id="srv-friends"></div>
+        <p class="muted center" id="srv-friends-empty" hidden>No Servers Found.</p>
+        <div class="srv-head"><h2>Other Servers</h2><button type="button" class="ghost refresh" id="srv-refresh">Refresh ⟳</button></div>
+        <div class="srv-tools">
+          <label class="small">Sort By <select id="srv-sort"><option value="most">Most players</option><option value="fewest">Fewest players</option></select></label>
+        </div>
+        <div class="srv-list" id="srv-others"></div>
+        <p class="muted center" id="srv-empty" hidden>No servers are running right now. Press Play to start one.</p>
+      </div>
+    </section>
+
+    <!-- Friends -->
+    <section data-into="main" id="friends" class="page" hidden>
+      <div class="page-head">
+        <h1>Friends <span class="muted" id="friend-count"></span></h1>
+        <a class="button ghost" href="#search">Find people</a>
+      </div>
+      <p class="small status" id="friend-status" role="status"></p>
+      <div id="friend-incoming-wrap" hidden><h2>Requests</h2><div class="people" id="friend-incoming"></div></div>
+      <div class="people" id="friend-list"></div>
+      <p class="muted empty" id="friend-empty" hidden>No friends yet</p>
+      <div id="friend-outgoing-wrap" hidden><h2>Sent</h2><div class="people" id="friend-outgoing"></div></div>
+    </section>
+
+    <!-- Search: people and games -->
+    <section data-into="main" id="search" class="page" hidden>
+      <form class="search-box" id="search-form" role="search">
+        <input id="search-input" type="search" placeholder="Search people and games" aria-label="Search people and games" autocomplete="off" maxlength="40" />
+      </form>
+      <p class="muted empty" id="search-empty" hidden></p>
+      <div id="search-people-wrap" hidden><div class="section-head"><h2>People</h2></div><div class="people" id="search-people"></div></div>
+      <div id="search-games-wrap" hidden><div class="section-head"><h2>Games</h2></div><div class="grid games" id="search-games"></div></div>
+    </section>
+
+    <!-- A player's profile -->
+    <section data-into="main" id="profile" class="page profile-page" hidden>
+      <div class="card pf-header">
+        <div class="pf-top">
+          <div class="pf-pic"><img class="pf-headshot" id="profile-headshot" alt="" width="128" height="128" /><span class="pf-presence" id="profile-presence" hidden></span></div>
+          <div class="pf-names">
+            <h1 id="profile-name"></h1>
+            <div class="muted" id="profile-username"></div>
+            <div class="facts" id="profile-facts"></div>
+          </div>
+          <div class="pf-actions" id="profile-actions"></div>
+        </div>
+        <div class="pf-stats" id="profile-stats"></div>
+        <p class="small status" id="profile-status" role="status"></p>
+      </div>
+      <div class="pf-columns">
+        <div class="card pf-about">
+          <h2>About</h2>
+          <p class="bio" id="profile-bio"></p>
+          <p class="muted small" id="profile-bio-empty" hidden>Nothing here yet.</p>
+        </div>
+        <div class="card pf-avatar">
+          <h2>Avatar</h2>
+          <div class="viewer" id="profile-viewer">
+            <canvas id="profile-canvas" width="420" height="420" aria-label="Avatar"></canvas>
+            <button class="turn left" id="profile-turn-left" type="button" aria-label="Turn left">‹</button>
+            <button class="turn right" id="profile-turn-right" type="button" aria-label="Turn right">›</button>
+          </div>
+        </div>
+      </div>
+      <div class="card pf-section" id="profile-items-wrap">
+        <h2>Currently Wearing</h2>
+        <div class="pf-row" id="profile-items"></div>
+      </div>
+      <div class="card pf-section">
+        <h2>Friends <span class="muted" id="profile-friend-count"></span></h2>
+        <div class="pf-friends" id="profile-friends"></div>
+        <p class="muted empty" id="profile-friends-note" hidden></p>
+      </div>
+    </section>
+
+    <!-- Chat: conversations and friends on the left, the open conversation on the right (one at a time on phones) -->
+    <section data-into="main" id="chat" class="page" hidden>
+      <div class="card chat-shell" id="chat-shell">
+        <aside class="chat-side">
+          <div class="chat-side-head"><h2>Chat</h2><button type="button" class="ghost small-button" id="chat-new-group">New group</button></div>
+          <input id="chat-search" type="search" placeholder="Search friends and chats" aria-label="Search friends and chats" autocomplete="off" maxlength="40" />
+          <div class="chat-scroll">
+            <div class="chat-label">Messages</div>
+            <div id="chat-list"></div>
+            <p class="muted small chat-none" id="chat-list-empty" hidden>No messages yet. Pick a friend below to start.</p>
+            <div class="chat-label">Friends</div>
+            <div id="chat-friends"></div>
+            <p class="muted small chat-none" id="chat-friends-empty" hidden>Add friends to chat with them.</p>
+          </div>
+        </aside>
+        <div class="chat-main">
+          <div class="chat-empty" id="chat-empty"><div class="chat-empty-icon" aria-hidden="true">💬</div><p>Pick a friend or a chat to start talking.</p><p class="muted small">Groups can have up to 10 people.</p></div>
+          <div class="chat-convo" id="chat-convo" hidden>
+            <header class="chat-head">
+              <button type="button" class="ghost chat-back" id="chat-back" aria-label="Back to the chat list">‹</button>
+              <div class="chat-head-pic" id="chat-head-pic"></div>
+              <div class="chat-head-names"><strong id="chat-title"></strong><span class="muted small" id="chat-sub"></span></div>
+              <button type="button" class="ghost small-button" id="chat-info-button" aria-expanded="false">Members</button>
+            </header>
+            <div class="chat-body">
+              <div class="chat-messages" id="chat-messages" aria-live="polite"></div>
+              <aside class="chat-info" id="chat-info" hidden>
+                <h3 id="chat-info-title">Members</h3>
+                <div class="chat-rename" id="chat-rename-row" hidden><input id="chat-rename" maxlength="40" placeholder="Group name" aria-label="Group name" /><button type="button" class="ghost small-button" id="chat-rename-save">Rename</button></div>
+                <div id="chat-members"></div>
+                <div class="chat-add" id="chat-add-row" hidden><select id="chat-add" aria-label="Add a friend"></select><button type="button" class="small-button" id="chat-add-button">Add</button></div>
+                <button type="button" class="ghost chat-leave" id="chat-leave">Leave group</button>
+              </aside>
+            </div>
+            <form class="chat-compose" id="chat-compose">
+              <textarea id="chat-input" rows="1" maxlength="1000" placeholder="Message" aria-label="Message"></textarea>
+              <button type="submit" id="chat-send">Send</button>
+            </form>
+            <p class="small status chat-status" id="chat-status" role="status"></p>
+          </div>
+        </div>
+      </div>
+      <dialog class="chat-dialog" id="chat-group-dialog">
+        <form method="dialog" id="chat-group-form">
+          <h2>New group</h2>
+          <input id="chat-group-name" maxlength="40" placeholder="Group name (optional)" aria-label="Group name" />
+          <p class="muted small" id="chat-group-count"></p>
+          <div class="chat-pick" id="chat-group-pick"></div>
+          <p class="small status" id="chat-group-status" role="status"></p>
+          <div class="row"><button type="button" id="chat-group-create">Create</button><button type="button" class="ghost" id="chat-group-cancel">Cancel</button></div>
+        </form>
+      </dialog>
+    </section>
+
+    <!-- Settings -->
+    <section data-into="main" id="settings" class="page" hidden>
+      <h1>Settings</h1>
+      <div class="card profile">
+        <img class="headshot xl" id="settings-icon" alt="" width="96" height="96" />
+        <div><div class="big-name" id="settings-name"></div><div class="muted" id="settings-username"></div></div>
+      </div>
+      <form class="card settings" id="settings-form">
+        <h2>Display name</h2>
+        <div class="inline-form">
+          <input id="settings-display" maxlength="20" required minlength="3" autocomplete="nickname" aria-label="Display name" />
+          <button type="submit" id="settings-save">Save</button>
+        </div>
+        <p class="small status" id="settings-status" role="status"></p>
+      </form>
+      <form class="card settings" id="username-form">
+        <h2>Username</h2>
+        <div class="inline-form">
+          <input id="settings-new-username" maxlength="20" required minlength="3" pattern="[A-Za-z0-9_]{3,20}" autocomplete="username" spellcheck="false" aria-label="New username" />
+          <button type="submit" id="username-save">Change</button>
+        </div>
+        <p class="small muted" id="username-note">3-20 letters, numbers or _. You can change it once a day. Your old username is free for anyone else to take, and games show the new one from your next join.</p>
+        <p class="small status" id="username-status" role="status"></p>
+      </form>
+      <form class="card settings" id="profile-form">
+        <h2>Profile</h2>
+        <label>Bio <textarea id="profile-bio-input" maxlength="300" rows="4"></textarea></label>
+        <label class="short">Age <input id="profile-age-input" type="number" min="16" max="99" step="1" inputmode="numeric" placeholder="16+" required /></label>
+        <label class="short">Gender <select id="profile-gender-input">
+          <option value="">Not shown</option><option>Male</option><option>Female</option><option>Non-binary</option><option>Femboy</option><option>Futa</option><option>Other</option>
+        </select></label>
+        <label class="short" id="preference-row" hidden>Preference <select id="profile-preference-input">
+          <option value="">Not shown</option><option>Top</option><option>Switch</option><option>Bottom</option>
+        </select></label>
+        <p class="small muted">Games with name tags show your display name, age, gender and preference (18 and over) above your avatar. Everyone can see an age, an under-18 one in red. Your age is required.</p>
+        <label class="check"><input id="profile-friends-public" type="checkbox" /> Show my friends list on my profile</label>
+        <div id="free-use-row" hidden>
+          <label class="check"><input id="profile-free-use" type="checkbox" /> Free use</label>
+          <p class="small muted">Any player's sync request is accepted at once, and a notification in the game lets you kick them out of it. Shown on your profile (to people 18 and over) and on your name tag in the game. It can be turned off at any time.</p>
+        </div>
+        <div class="row"><button type="submit" id="profile-save">Save</button><a class="button ghost" id="profile-view" href="#profile">View profile</a></div>
+        <p class="small status" id="profile-form-status" role="status"></p>
+      </form>
+      <div class="card settings" id="lite-card" hidden>
+        <h2>Experimental client</h2>
+        <label class="check"><input id="lite-on" type="checkbox" /> Experimental Client</label>
+        <p class="small muted">Play opens the new client, now the default. Turn it off to go back to the normal one. The Windows app always uses the normal client.</p>
+        <label class="check"><input id="lite-low" type="checkbox" /> Low Graphics</label>
+        <p class="small muted">For laptops and phones with a weak graphics chip: no shadows, reflections or glow, and a picture that gets softer when it has to, to stay at 60 FPS. Kept on this device, from your next join; also in the game's own Settings.</p>
+      </div>
+      <div class="card settings" id="performance-card">
+        <h2>Performance mode</h2>
+        <label class="check"><input id="performance-on" type="checkbox" /> Performance Mode</label>
+        <p class="small muted">On a phone, and on a computer with Performance mode on (from your next join):</p>
+        <label class="check"><input id="perf-lowdetail" type="checkbox" /> Low detail: hide small decorations</label>
+        <label class="check"><input id="perf-plain" type="checkbox" /> Plain materials: no sand, wood or other textures on the maps</label>
+        <label class="check"><input id="perf-nolights" type="checkbox" /> No map lights</label>
+      </div>
+      <div class="card settings" id="discord-card" hidden>
+        <h2>Discord</h2>
+        <p id="discord-card-state"></p>
+        <div class="row"><a class="button" id="discord-connect" href="/api/discord/link">Connect Discord</a></div>
+        <p class="small muted">Discord shows you what it shares: only your Discord name and id. The site keeps them with your account, encrypted, and never sees your Discord password or messages.</p>
+      </div>
+      <div class="card settings" id="age-card" hidden>
+        <h2>Age check <span class="chip adult">18+</span></h2>
+        <p id="age-state"></p>
+        <p class="small muted">Some games are for adults only. To play them, verify your age once with a photo ID (driving licence, ID card or passport) and a selfie. Stripe does the check; this site keeps only whether you passed, never your ID, your photos or your birth date.</p>
+        <div class="row" id="age-actions"><button type="button" id="age-start">Verify my age</button><button type="button" class="ghost" id="age-refresh" hidden>Check again</button></div>
+        <p class="small status" id="age-status" role="status"></p>
+      </div>
+      <form class="card settings" id="password-form" autocomplete="on">
+        <h2>Password</h2>
+        <p class="notice" id="password-notice" hidden>Choose a new password to continue.</p>
+        <label>Current <input name="current" type="password" required autocomplete="current-password" /></label>
+        <label>New <input name="password" type="password" required minlength="6" autocomplete="new-password" /></label>
+        <button type="submit" id="password-save">Change password</button>
+        <p class="small status" id="password-status" role="status"></p>
+      </form>
+      <div class="card settings">
+        <a class="button ghost" href="https://discord.gg/reggie" target="_blank" rel="noopener">Join the Discord</a>
+        <a class="button ghost" href="/delete-my-data" target="_blank" rel="noopener">Delete my data</a>
+        <button class="ghost" id="logout" type="button">Log out</button>
+        <p class="muted small credits">Reggie art by Whygena</p>
+      </div>
+    </section>
+
+  <!-- Every account says its age before it can use the site (shown by app.client.js while there is none). -->
+  <section data-into="end" id="age-gate" class="age-gate" hidden role="dialog" aria-modal="true" aria-labelledby="age-gate-title">
+    <form class="card" id="age-gate-form">
+      <h1 id="age-gate-title">How old are you?</h1>
+      <p class="muted">Tell us your age to carry on. It shows on your name tag in games that have them, so other players can see it (an age under 18 in red), and it is kept on your profile. This site is for people 16 and over.</p>
+      <label class="short">Age <input id="age-gate-age" type="number" min="16" max="99" step="1" inputmode="numeric" placeholder="16+" required autocomplete="off" /></label>
+      <label class="short">Gender (optional) <select id="age-gate-gender">
+        <option value="">Not shown</option><option>Male</option><option>Female</option><option>Non-binary</option><option>Femboy</option><option>Futa</option><option>Other</option>
+      </select></label>
+      <p class="small status" id="age-gate-status" role="alert"></p>
+      <div class="row"><button type="submit" id="age-gate-save">Continue</button><button type="button" class="ghost" id="age-gate-logout">Sign out</button></div>
+    </form>
+  </section>
+  <section data-into="end" id="discord-gate" class="age-gate" hidden role="dialog" aria-modal="true" aria-labelledby="discord-gate-title">
+    <div class="card">
+      <h1 id="discord-gate-title">Connect your Discord</h1>
+      <p class="muted">Every player links their Discord account to play on Reggie's Client. Discord asks you to allow it, then sends you back here.</p>
+      <p class="small muted">The site gets only your Discord name and id, kept with your account and encrypted. It never sees your Discord password or messages.</p>
+      <p class="small status" id="discord-gate-status" role="alert"></p>
+      <div class="row"><a class="button" id="discord-gate-connect" href="/api/discord/link">Connect Discord</a><button type="button" class="ghost" id="discord-gate-logout">Sign out</button></div>
+    </div>
+  </section>
+  <nav data-into="end" class="bottom" id="bottom" hidden>
+    <a href="#home" data-tab="home"><svg viewBox="0 0 24 24"><path d="M3 11l9-8 9 8v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg>Home</a>
+    <a href="#avatar" data-tab="avatar"><svg viewBox="0 0 24 24"><circle cx="12" cy="7" r="4"/><path d="M4 21c0-4 4-7 8-7s8 3 8 7z"/></svg>Avatar</a>
+    <a href="#friends" data-tab="friends"><svg viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.500"/><circle cx="17" cy="9" r="2.800"/><path d="M2 20c0-3.500 3.200-6 7-6s7 2.500 7 6zM16.500 14c3 0 5.500 2 5.500 5h-4.500"/></svg>Friends<span class="count" id="friends-badge-2" hidden></span></a>
+    <a href="#chat" data-tab="chat"><svg viewBox="0 0 24 24"><path d="M4 4h16a1 1 0 0 1 1 1v11a1 1 0 0 1-1 1H9l-5 4v-4H4a1 1 0 0 1-1-1V5a1 1 0 0 1 1-1z"/></svg>Chat<span class="count" id="chat-badge-2" hidden></span></a>
+    <a href="#settings" data-tab="settings"><svg viewBox="0 0 24 24"><circle cx="5" cy="12" r="2"/><circle cx="12" cy="12" r="2"/><circle cx="19" cy="12" r="2"/></svg>More</a>
+  </nav>

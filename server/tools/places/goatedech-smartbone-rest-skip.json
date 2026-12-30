@@ -1,0 +1,17 @@
+[
+  {
+    "why": "SmartBone: write only bones that moved against their part (each write reskins the mesh)",
+    "select": "function module:TransformBones\\(particleTree: particleTree\\)",
+    "expect": 1,
+    "cuts": [
+      {
+        "pattern": "function module:TransformBones\\(particleTree: particleTree\\)[\\s\\S]*?\\nend\\n",
+        "with": "function module:TransformBones(particleTree: particleTree)\n\tlocal parentPoint, boneParent\n\n\tif self.InRange then\n\t\t-- reggie: a bone is only written when it moved against the jiggly part (0.002 studs, about 0.4 degrees), or when\n\t\t-- the bone it hangs from was written this pass. Every write makes the engine skin the whole mesh again; a jiggle at\n\t\t-- rest, or one only carried along by its part, needs none.\n\t\tlocal particles = particleTree.Particles\n\t\tlocal rootCF = particleTree.RootPart.CFrame\n\t\tlocal pass = (self.ReggiePass or 0) + 1\n\t\tself.ReggiePass = pass\n\t\tfor _, point in particles do\n\t\t\tif point.ParentIndex >= 1 and point.Anchored == false then\n\t\t\t\tparentPoint = particles[point.ParentIndex]\n\t\t\t\tboneParent = parentPoint.Bone\n\n\t\t\t\tif parentPoint and boneParent and boneParent:IsA(\"Bone\") and boneParent ~= particleTree.Root then\n\t\t\t\t\tlocal target\n\t\t\t\t\tif parentPoint.Anchored and self.Settings.AnchorsRotate == false then\n\t\t\t\t\t\ttarget = parentPoint.TransformOffset\n\t\t\t\t\telse\n\t\t\t\t\t\ttarget = parentPoint.CalculatedWorldCFrame\n\t\t\t\t\tend\n\t\t\t\t\tif target and parentPoint.ReggieWroteAt ~= pass then\n\t\t\t\t\t\tlocal rel = rootCF:ToObjectSpace(target)\n\t\t\t\t\t\tlocal last = parentPoint.ReggieWritten\n\t\t\t\t\t\tlocal above = parentPoint.ParentIndex >= 1 and particles[parentPoint.ParentIndex]\n\t\t\t\t\t\tif not last or (above and above.ReggieWroteAt == pass)\n\t\t\t\t\t\t\tor (rel.Position - last.Position).Magnitude > 0.002\n\t\t\t\t\t\t\tor rel.LookVector:Dot(last.LookVector) < 0.99998 or rel.UpVector:Dot(last.UpVector) < 0.99998 then\n\t\t\t\t\t\t\tparentPoint.ReggieWritten = rel\n\t\t\t\t\t\t\tparentPoint.ReggieWroteAt = pass\n\t\t\t\t\t\t\tboneParent.WorldCFrame = target\n\t\t\t\t\t\tend\n\t\t\t\t\tend\n\t\t\t\tend\n\t\t\tend\n\t\tend\n\tend\nend\n"
+      },
+      {
+        "pattern": "\\t\\tpoint\\.Bone\\.WorldCFrame = transformOffset\\n",
+        "with": "\t\tpoint.Bone.WorldCFrame = transformOffset\n\t\tpoint.ReggieWritten = nil -- reggie: written here, so TransformBones writes it again next time\n"
+      }
+    ]
+  }
+]

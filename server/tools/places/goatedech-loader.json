@@ -1,0 +1,13 @@
+[
+  {
+    "why": "AnimationHandlerV4 Loader: the third animation module (114988851034497) is private on Roblox and can't be loaded; the loader then waited for it forever, so the next step (giving the scrambled animation names back) never ran. Each module is now loaded only if it can be.",
+    "select": "require\\(114988851034497\\)\\.load\\(anims\\)",
+    "expect": 1,
+    "cuts": [
+      {
+        "pattern": "require\\(106518507032656\\)\\.load\\(anims\\)\\s*if not anims:GetAttribute\\(\"Load1\"\\) then\\s*anims:GetAttributeChangedSignal\\(\"Load1\"\\):Wait\\(\\)\\s*end\\s*require\\(90812646921964\\)\\.load\\(anims\\)\\s*if not anims:GetAttribute\\(\"Load2\"\\) then\\s*anims:GetAttributeChangedSignal\\(\"Load2\"\\):Wait\\(\\)\\s*end\\s*require\\(114988851034497\\)\\.load\\(anims\\)\\s*if not anims:GetAttribute\\(\"Load3\"\\) then\\s*anims:GetAttributeChangedSignal\\(\"Load3\"\\):Wait\\(\\)\\s*end",
+        "with": "-- Changed 2026-12-04: a module that can't be loaded (114988851034497 is\n-- private on Roblox) no longer stops the loader; it waits only for the\n-- modules that did load.\nfor index, id in ipairs({106518507032656, 90812646921964, 114988851034497}) do\n\tlocal flag = \"Load\" .. index\n\tlocal ok, problem = pcall(function() require(id).load(anims) end)\n\tif ok then\n\t\tif not anims:GetAttribute(flag) then\n\t\t\tanims:GetAttributeChangedSignal(flag):Wait()\n\t\tend\n\telse\n\t\twarn(\"Animation module \" .. id .. \" could not be loaded: \" .. tostring(problem))\n\tend\nend"
+      }
+    ]
+  }
+]

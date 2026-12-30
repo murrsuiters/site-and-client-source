@@ -1,0 +1,13 @@
+[
+  {
+    "why": "SmartBone runtime: start only without tools/client-scripts/jiggle (the rewrite)",
+    "select": "^local SmartBone = require\\(game:GetService\\(\"ReplicatedStorage\"\\):WaitForChild\\(\"SmartBone\"\\)\\)\\s*SmartBone\\.Start\\(\\)\\s*$",
+    "expect": 1,
+    "cuts": [
+      {
+        "pattern": "SmartBone\\.Start\\(\\)\\s*$",
+        "with": "-- reggie: the jiggle is tools/client-scripts/jiggle now (one loop for every jiggly part, not an Actor each). SmartBone\n-- only starts when that script hasn't said it is there (the Player attribute ReggieJiggleRewrite) 20 s after loading.\nlocal player = game:GetService(\"Players\").LocalPlayer\nif not game:IsLoaded() then game.Loaded:Wait() end\nlocal waited = 0\nwhile not player:GetAttribute(\"ReggieJiggleRewrite\") and waited < 20 do\n\twaited += task.wait(0.25)\nend\nif not player:GetAttribute(\"ReggieJiggleRewrite\") then\n\tSmartBone.Start()\nend\n"
+      }
+    ]
+  }
+]

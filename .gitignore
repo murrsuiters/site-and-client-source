@@ -1,0 +1,37 @@
+node_modules/
+__pycache__/
+
+# Over GitHub's 100 MB limit: "npm run mirror" joins it from client/engine/webclient-wasm-parts/.
+client/engine/webclient/WebClient.wasm
+client/engine/.cache/
+client/engine/studio-*/
+
+# Made by client/experimental/build.mjs.
+client/web/lite/app.js
+client/web/lite/vorbis.js
+client/web/lite/physics.js
+client/web/lite/physics.wasm
+client/web/lite/api.json
+client/experimental/blood/.blood/
+client/windows/build/
+client/launcher/build/bin/
+
+# Keys and cookies: never commit these.
+cloudflare-host-key.txt
+roblox-cookie.txt
+
+# What a running server keeps: saves, accounts, downloaded assets, places and logs.
+server/data/
+server/assets/
+server/avatars/
+server/places/
+server/logs/
+server/logs-server.txt
+server/tools/bin/
+server/tools/winbuild/
+server/tools/places/place-editing/backups/
+server/native/target/
+
+# Made by website/tools/build.mjs.
+website/dist/
+website/tools/lyrics/.raw/

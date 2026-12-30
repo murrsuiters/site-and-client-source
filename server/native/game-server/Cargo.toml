@@ -1,0 +1,23 @@
+[package]
+name = "reggie-game"
+description = "A game server's own process (GAME_ENGINE=rust), in place of gameserver/game-worker.mjs."
+edition.workspace = true
+version.workspace = true
+publish.workspace = true
+
+[[bin]]
+name = "reggie-game"
+path = "src/main.rs"
+
+[dependencies]
+rbx-place = { path = "../place" }
+rbx-net = { path = "../net" }
+rbx-model = { path = "../model" }
+rbx-replication = { path = "../replication" }
+rbx-scripts = { path = "../scripts" }
+serde.workspace = true
+serde_json.workspace = true
+tokio.workspace = true
+tokio-tungstenite = { version = "0.28", default-features = false, features = ["handshake"] }
+futures-util = { version = "0.3", default-features = false, features = ["sink", "std"] }
+memory-stats = "1"

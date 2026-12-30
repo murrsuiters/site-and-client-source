@@ -1,0 +1,43 @@
+[
+ {
+  "why": "a < or & or > in a chat message or display name broke the chat line and the bubble (RichText): escape them where the server takes the message",
+  "select": "chatevt\\.OnServerEvent:Connect",
+  "expect": 1,
+  "cuts": [
+   {
+    "pattern": "local msg = data\\.Text",
+    "with": "local msg = tostring(data.Text):gsub(\"&\", \"&amp;\"):gsub(\"<\", \"&lt;\"):gsub(\">\", \"&gt;\")"
+   },
+   {
+    "pattern": "local dname = getdname\\(p\\)",
+    "with": "local dname = tostring(getdname(p)):gsub(\"&\", \"&amp;\"):gsub(\"<\", \"&lt;\"):gsub(\">\", \"&gt;\")"
+   }
+  ]
+ },
+ {
+  "why": "no AFK tag over anyone's head",
+  "select": "NAMETAG_TEMPLATE:Clone\\(\\)",
+  "expect": 1,
+  "cuts": [
+   {
+    "pattern": "NAMETAG_TEMPLATE:Clone\\(\\)\\.Parent = head",
+    "with": "do end -- (no AFK tag in this game)"
+   }
+  ]
+ },
+ {
+  "why": "freecam says so (tools/client-scripts/freecam-bubbles hides the chat bubbles while it is on)",
+  "select": "function enableFreecam\\(\\)",
+  "expect": 1,
+  "cuts": [
+   {
+    "pattern": "function enableFreecam\\(\\)",
+    "with": "function enableFreecam()\n\tgame:GetService(\"ReplicatedStorage\"):SetAttribute(\"ReggieFreecamOn\", true)"
+   },
+   {
+    "pattern": "function disableFreecam\\(\\)",
+    "with": "function disableFreecam()\n\tgame:GetService(\"ReplicatedStorage\"):SetAttribute(\"ReggieFreecamOn\", false)"
+   }
+  ]
+ }
+]

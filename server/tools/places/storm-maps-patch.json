@@ -1,0 +1,8 @@
+[
+ { "why": "disguised loaders (Package / MagnetModel) that require a module held in a child value (free-model virus pattern); the line is dropped, the rest of the padding script does nothing",
+   "select": "local TextureConfiguration = require\\(script:WaitForChild\\(\"(TextureConfiguration|Pose)\", 4\\)[^\\n]*", "expect": 2,
+   "cuts": [{ "pattern": "local TextureConfiguration = require\\(script:WaitForChild\\(\"(TextureConfiguration|Pose)\", 4\\)[^\\n]*", "with": "local TextureConfiguration = nil" }] },
+ { "why": "Warhead's nuke sequence kicks every player (Player Removed From Datamodel); keep the effect, not the kick",
+   "select": "plr:Kick\\(\"Player Removed From Datamodel\"\\)", "expect": 1,
+   "cuts": [{ "pattern": "plr:Kick\\(\"Player Removed From Datamodel\"\\)", "with": "" }] }
+]

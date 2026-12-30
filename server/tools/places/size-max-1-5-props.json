@@ -1,0 +1,9 @@
+[
+ {
+  "why": "the size box says the new limit",
+  "class": "TextBox",
+  "where": { "PlaceholderText": ">>>Size Changer<<< (Min 0.8 - Max 1.2)" },
+  "expect": 1,
+  "set": { "PlaceholderText": ">>>Size Changer<<< (Min 0.8 - Max 1.5)" }
+ }
+]

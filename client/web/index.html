@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <script src="/integrity.js"></script>
+  <script>
+    // /play/<placeId>: the engine reads ?placeId= when it starts, so put it
+    // there for the start and show the clean address again afterwards.
+    (() => {
+      const m = /^\/play\/(\d+)\/?$/.exec(location.pathname);
+      if (!m) return;
+      const params = new URLSearchParams(location.search);
+      if (params.get("placeId") === m[1]) return;
+      params.set("placeId", m[1]);
+      history.replaceState(history.state, "", `/play/${m[1]}?${params}`);
+      window.addEventListener("load", () => setTimeout(() => {
+        const clean = new URLSearchParams(location.search);
+        clean.delete("placeId");
+        const rest = clean.toString();
+        history.replaceState(history.state, "", `/play/${m[1]}${rest ? `?${rest}` : ""}`);
+      }, 3000));
+    })();
+  </script>
+<meta charset="utf-8" />
+<title>Reggie's Client</title>
+<link rel="icon" type="image/png" href="/branding/favicon.png" />
+<link rel="apple-touch-icon" href="/branding/logo-192.png" />
+<link rel="manifest" href="/manifest.json" />
+<meta name="theme-color" content="#e85d9c" />
+<script>
+  // The request-log panel on the right shows only with ?tap=1.
+  if (!new URLSearchParams(location.search).has("tap")) document.documentElement.classList.add("no-tap");
+</script>
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover" />
+<!-- Added to the Home Screen, an iPhone opens the site without Safari's bars (iPhone Safari has no fullscreen API). -->
+<meta name="apple-mobile-web-app-capable" content="yes" />
+<meta name="mobile-web-app-capable" content="yes" />
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+<style>
+  :root { color-scheme: dark; }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; height: 100%; background: #0b0b0d; color: #e8e8ea; font: 13px/1.45 system-ui, sans-serif; }
+  #app { display: grid; grid-template-columns: 1fr 360px; grid-template-rows: minmax(0, 1fr); height: 100vh; }
+  /* overflow: the engine's text entry follows a TextBox, and a wide one (Cmdr's) reached past the screen and gave the page scrollbars */
+  #stage { position: relative; min-width: 0; background: #000; overflow: hidden; }
+  html, body { overflow: hidden; }
+  @media (max-width: 720px) {
+    .local-look #app { grid-template-columns: minmax(0, 1fr); }
+    .local-look #side { display: none; }
+  }
+  #local-controls { display: none; }
+  @media (any-pointer: coarse) {
+    .local-look #local-controls { position: absolute; inset: auto 12px 12px; display: flex; justify-content: space-between; pointer-events: none; }
+    #local-controls button { min-width: 46px; min-height: 46px; touch-action: none; color: white; background: #151820dd; border: 1px solid #aab3c0; border-radius: 8px; pointer-events: auto; }
+  }
+  #canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; outline: none; touch-action: none; -webkit-touch-callout: none; -webkit-user-select: none; user-select: none; -webkit-tap-highlight-color: transparent; }
+  /* On a touch screen the page itself never scrolls, zooms or pulls to refresh: Safari would otherwise take the drags (the thumbstick and the camera) for those. */
+  @media (any-pointer: coarse) { html, body { overscroll-behavior: none; touch-action: none; -webkit-user-select: none; user-select: none; position: fixed; inset: 0; width: 100%; } }
+  /* The engine's text entry (WasmPlayer.js / WebClient.js "WebKeyboard"):
+     while a TextBox is focused the engine moves this box over it, sets its
+     font, colour and size, and shows it on top (z-index 100) in place of the
+     TextBox's own text, so it must be visible. Roblox's own rules (the play
+     page's stylesheet); hiding it left TextBoxes blank until Enter. */
+  #input-container { position: absolute; z-index: -100; top: 0; left: -1000px; display: flex; border: none; outline: none; justify-content: flex-start; }
+  #input-input, #input-textarea { display: none; margin: 0; padding: 0; border: none; outline: none; resize: none; }
+  #input-textarea { max-height: 100%; overflow: hidden; field-sizing: content; }
+  /* On a touch screen the page is user-select: none (above); Safari then refuses to type into a field that inherits it. */
+  #input-container, #input-input, #input-textarea { -webkit-user-select: text; user-select: text; touch-action: manipulation; }
+
+  .no-tap #app { grid-template-columns: minmax(0, 1fr); }
+  .no-tap #side { display: none; }
+
+  /* Reggie's Client loading screen: a still logo (website/public/branding/logo-192.png),
+     no GIFs. The engine (WasmPlayer.js) fills the title, creator and icon,
+     writes the status line, sets aria-busy="false" when it stops and adds
+     loading-exiting / loading-failed. */
+  #loading-overlay { position: absolute; inset: 0; z-index: 5; display: flex; align-items: center; justify-content: center;
+    overflow: auto; padding: 24px 16px; color: #fff; transition: opacity 0.6s ease;
+    background: radial-gradient(130% 90% at 50% 0%, #ff9fcc 0%, #ea64a2 48%, #b0407a 100%); }
+  #loading-overlay[hidden] { display: none; }
+  #loading-overlay.loading-exiting { opacity: 0; pointer-events: none; }
+  .loading-content { width: min(400px, 100%); display: flex; flex-direction: column; align-items: center; gap: 10px; text-align: center; }
+  .loading-info-card { display: flex; flex-direction: column; align-items: center; gap: 4px; }
+  .loading-logo { position: relative; width: 128px; height: 128px; margin-bottom: 14px; }
+  .loading-ring { position: absolute; inset: 0; border-radius: 50%; border: 4px solid #ffffff3d; border-top-color: #fff;
+    animation: spin 1.1s linear infinite; }
+  #loading-icon-shell { position: absolute; inset: 11px; border-radius: 50%; overflow: hidden; background: #f7b4d3;
+    box-shadow: 0 10px 28px #6b1a4250; }
+  #loading-experience-icon { display: block; width: 100%; height: 100%; object-fit: cover; }
+  #loading-experience-title { margin: 0; font: 800 28px/1.15 system-ui, sans-serif; letter-spacing: 0.01em; text-shadow: 0 2px 0 #a8356f80; }
+  .loading-creator-line { display: flex; gap: 6px; align-items: center; justify-content: center; min-height: 20px; color: #ffe6f2; font-size: 14px; font-weight: 600; }
+  .loading-creator-line #loading-experience-creator::before { content: "by "; }
+  #loading-verified-badge { color: #cfe0ff; font-size: 12px; }
+  #loading-game-line { margin: 6px 0 2px; padding: 6px 16px; border-radius: 999px; background: #ffffff2e; font-size: 14px; font-weight: 700; }
+  #status { min-height: 20px; font-size: 13px; font-weight: 600; color: #fff; opacity: 0.92; white-space: pre-wrap; overflow-wrap: anywhere; }
+  @keyframes spin { to { transform: rotate(360deg); } }
+  #loading-cancel { margin-top: 4px; background: transparent; color: #fff; border: 2px solid #ffffffa6; border-radius: 999px;
+    padding: 6px 20px; font: 600 13px system-ui, sans-serif; cursor: pointer; }
+  #loading-cancel:hover { background: #ffffff26; }
+  #loading-overlay[aria-busy="false"] .loading-ring { animation: none; border-top-color: #ffffff3d; }
+  #loading-overlay.loading-failed { background: radial-gradient(130% 90% at 50% 0%, #4a2236 0%, #24121b 55%, #140a0f 100%); }
+  #loading-overlay.loading-failed #loading-cancel, #loading-overlay.loading-failed #loading-game-line { display: none; }
+  /* The error panel repeats the message the status line shows. */
+  #loading-overlay.loading-failed:has(.loading-error-panel:not([hidden])) #status { display: none; }
+  .loading-error-panel { width: 100%; margin-top: 6px; padding: 14px 16px; border: 1px solid #ffffff2a; border-radius: 14px; background: #00000059; text-align: left; }
+  .loading-error-header h1 { margin: 0; font-size: 16px; color: #ffb3c9; }
+  .loading-error-divider { height: 1px; background: #ffffff1f; margin: 10px 0; }
+  .loading-error-copy p { margin: 4px 0; color: #f3dbe4; font-size: 13px; }
+  .loading-error-copy p:empty { display: none; }
+  #loading-error-leave { margin-top: 10px; background: #fff; color: #8a2a58; border: 0; border-radius: 999px; padding: 7px 20px; font: 700 13px system-ui, sans-serif; cursor: pointer; }
+
+  #side { border-left: 1px solid #1c2130; background: #0d1017; display: flex; flex-direction: column; min-width: 0; }
+  #side header { padding: 12px 14px; border-bottom: 1px solid #1c2130; }
+  #side h1 { margin: 0; font-size: 13px; letter-spacing: 0.04em; text-transform: uppercase; color: #9fb0cc; }
+  #side a { color: #c9d6ee; }
+  #meta { margin-top: 6px; font-size: 11px; color: #6f7f99; word-break: break-all; }
+  #log { flex: 1; overflow: auto; padding: 8px 10px; font: 11px/1.4 ui-monospace, monospace; }
+  .row { display: flex; gap: 8px; padding: 3px 0; border-bottom: 1px solid #141a26; }
+  .row .m { color: #6f7f99; width: 42px; flex: 0 0 42px; }
+  .row .p { color: #c9d6ee; word-break: break-all; }
+  .row.join .p { color: #8ee6a8; }
+  .row .reply { display: block; color: #9fb0cc; }
+  .empty { color: #55627a; padding: 10px; }
+</style>
+</head>
+<body>
+<div id="app">
+  <div id="stage">
+    <canvas id="canvas" tabindex="-1"></canvas>
+
+    <div id="local-controls" aria-label="Player controls">
+      <div>
+        <button type="button" data-key="KeyA" aria-label="Walk left">←</button>
+        <button type="button" data-key="KeyW" aria-label="Walk forward">↑</button>
+        <button type="button" data-key="KeyS" aria-label="Walk backward">↓</button>
+        <button type="button" data-key="KeyD" aria-label="Walk right">→</button>
+      </div>
+      <button type="button" data-key="Space">Jump</button>
+    </div>
+
+    <div id="input-container">
+      <textarea id="input-textarea" autocapitalize="off"></textarea>
+      <input id="input-input" autocapitalize="off" />
+    </div>
+
+    <div id="loading-overlay" class="loading-auth-pending" role="dialog" aria-label="Loading Reggie's Client" aria-busy="true">
+      <div class="loading-content">
+        <section class="loading-info-card" aria-labelledby="loading-experience-title">
+          <div class="loading-logo">
+            <div class="loading-ring" aria-hidden="true"></div>
+            <div id="loading-icon-shell" aria-hidden="true">
+              <img id="loading-experience-icon" src="/branding/logo-192.png" alt="" />
+            </div>
+          </div>
+          <h1 id="loading-experience-title">Reggie's Client</h1>
+          <div class="loading-creator-line">
+            <span id="loading-experience-creator" hidden></span>
+            <span id="loading-verified-badge" role="img" aria-label="Verified creator" hidden>verified</span>
+          </div>
+          <p id="loading-game-line" hidden></p>
+        </section>
+
+        <div id="status" role="status" aria-live="polite">Loading…</div>
+        <button id="loading-cancel" type="button" aria-label="Cancel loading">Cancel</button>
+
+        <section class="loading-error-panel" role="alertdialog" aria-modal="true" aria-labelledby="loading-error-title" hidden>
+          <header class="loading-error-header"><h1 id="loading-error-title">Join Error</h1></header>
+          <div class="loading-error-divider" aria-hidden="true"></div>
+          <div class="loading-error-body">
+            <div class="loading-error-copy">
+              <p id="loading-error-message"></p>
+              <p id="loading-error-code"></p>
+            </div>
+            <button id="loading-error-leave" type="button">Leave</button>
+          </div>
+        </section>
+      </div>
+    </div>
+
+    <div class="emscripten" hidden>
+      <span id="server"></span>
+      <span id="proxyenabled"></span>
+    </div>
+  </div>
+
+  <aside id="side">
+    <header>
+      <h1>Engine tap</h1>
+      <a href="/preview">Open place viewer</a>
+      <div id="meta">booting…</div>
+    </header>
+    <div id="log"><div class="empty">waiting for requests…</div></div>
+  </aside>
+</div>
+<script>
+  // Which game is loading (game info's description: "Playing <game> on ...").
+  (() => {
+    const placeId = new URLSearchParams(location.search).get("placeId") || "1818";
+    fetch(`/v2/assets/${encodeURIComponent(placeId)}/details`).then((r) => r.json()).then((info) => {
+      const game = /^Playing (.*) on /.exec(info.Description || "")?.[1];
+      const line = document.getElementById("loading-game-line");
+      if (game && line) { line.textContent = `Loading ${game}`; line.hidden = false; }
+    }).catch(() => {});
+  })();
+</script>
+<script src="/diag.js"></script>
+<script src="/wt-polyfill.js"></script>
+<script src="/local-urls.js"></script>
+<script src="/local-look.js"></script>
+<script src="/topbar.js"></script>
+<script src="/boot.js"></script>
+</body>
+</html>

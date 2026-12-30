@@ -1,0 +1,13 @@
+[
+  {
+    "why": "SmartBone ActorScript: cheap per-frame checks first (frame rate with many jiggle parts)",
+    "select": "SBone\\.SimulationConnection = RunService\\.Heartbeat:ConnectParallel",
+    "expect": 1,
+    "cuts": [
+      {
+        "pattern": "SBone\\.SimulationConnection = RunService\\.Heartbeat:ConnectParallel\\([\\s\\S]*?\\n\\tend\\)\\n",
+        "with": "SBone.SimulationConnection = RunService.Heartbeat:ConnectParallel(function(Delta: number)\n\t\t-- reggie: the cheap checks first. Out of range or not due yet, a part stops here, without the\n\t\t-- per-frame frame-rate average (a 60-entry table per part) and the 8-corner viewport test.\n\t\tframeTime += Delta\n\n\t\tlocal settings = SBone.Settings\n\t\tlocal activationDistance = settings.ActivationDistance\n\t\tlocal distance = (workspace.CurrentCamera.CFrame.Position - SBone.RootPart.Position).Magnitude\n\n\t\tlocal inRange = distance < activationDistance\n\t\tlocal UpdateRate = settings.UpdateRate\n\t\tif inRange then\n\t\t\tlocal updateDistance = math.clamp(distance - settings.ThrottleDistance, 0, activationDistance)\n\t\t\tlocal updateThrottle = 1 - math.clamp(updateDistance / activationDistance, 0, 1)\n\t\t\tUpdateRate = math.floor(math.clamp(updateThrottle * UpdateRate, 1, UpdateRate))\n\t\t\tif frameTime < (1/UpdateRate) then return end\n\t\t\tinRange = CameraUtil.WithinViewport(SBone.RootPart)\n\t\tend\n\n\t\tif inRange then\n\t\t\tDelta = math.min(frameTime, 0.1)\n\t\t\tframeTime = 0\n\n\t\t\tdebug.profilebegin(\"SmartBone\")\n\n\t\t\tif SBone.InRange == false then\n\t\t\t\tSBone.InRange = true\n\t\t\tend\n\n\t\t\tSBone:UpdateBones(Delta, UpdateRate)\n\n\t\t\tdebug.profileend()\n\n\t\t\ttask.synchronize()\n\n\t\t\tdebug.profilebegin(\"SmartBoneTransform\")\n\n\t\t\tfor _, _ParticleTree in SBone.ParticleTrees do\n\t\t\t\tSBone:TransformBones(_ParticleTree, Delta)\n\t\t\t\tif DEBUG then\n\t\t\t\t\tSBone:DEBUG(_ParticleTree, Delta)\n\t\t\t\tend\n\t\t\tend\n\n\t\t\tdebug.profileend()\n\n\t\t\ttask.desynchronize()\n\t\telse\n\t\t\tframeTime = 0\n\t\t\tif SBone.InRange == true then\n\t\t\t\tSBone.InRange = false\n\n\t\t\t\tfor _, _ParticleTree in SBone.ParticleTrees do\n\t\t\t\t\tSBone:ResetParticles(_ParticleTree)\n\t\t\t\tend\n\n\t\t\t\ttask.synchronize()\n\n\t\t\t\tfor _, _ParticleTree in SBone.ParticleTrees do\n\t\t\t\t\tSBone:ResetTransforms(_ParticleTree, Delta)\n\t\t\t\tend\n\n\t\t\t\ttask.desynchronize()\n\t\t\tend\n\t\tend\n\tend)\n"
+      }
+    ]
+  }
+]

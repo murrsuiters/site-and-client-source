@@ -1,0 +1,10 @@
+[
+  { "why": "Switching animations in the menu (ServerStorage.Menu.UIHandler) kept the sync seat: the menu called StopAnimationOnHumanoid before every PlayAnimation, and that stop destroys the seats (then PlayAnimation made new ones). PlayAnimation replaces the running animation itself (as the quick menu already uses it); the stop now goes only with clicking the playing animation again to turn it off.",
+    "select": "v5\\.StopAnimationOnHumanoid:FireServer\\(v232\\.Humanoid\\);", "expect": 1,
+    "cuts": [
+      { "pattern": "\\t\\t\\t\\t\\tv5\\.StopAnimationOnHumanoid:FireServer\\(v232\\.Humanoid\\);\\n\\t\\t\\t\\t\\tresetlistbuttons\\(v102\\);",
+        "with": "\t\t\t\t\tresetlistbuttons(v102);" },
+      { "pattern": "\\t\\t\\t\\t\\telse\\n\\t\\t\\t\\t\\t\\tv2 = nil;",
+        "with": "\t\t\t\t\telse\n\t\t\t\t\t\tv5.StopAnimationOnHumanoid:FireServer(v232.Humanoid);\n\t\t\t\t\t\tv2 = nil;" }
+    ] }
+]

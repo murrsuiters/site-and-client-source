@@ -4,8 +4,8 @@ This describes the whole client: what it is made of, what happens from pressing 
 WASM was patched (every byte), how the parts Roblox doesn't document were worked out, and how the from-scratch
 Experimental client replaced most of it.
 
-**Where the facts come from.** The code and notes in the repository `murrsuiters/rblx-wasm-private-server`, at commit
-`d8b675e7` (2026-12-29). File paths below are in that repository; this one doesn't contain the source. Things that were never
+**Where the facts come from.** The code in this repository and the notes kept while making it (2026-12-29). File paths below start at the
+repository's root: `client/`, `server/` or `website/`. Things that were never
 tested, or that are still unknown, are marked as such.
 
 ## Contents
@@ -29,8 +29,7 @@ tested, or that are still unknown, are marked as such.
 17. [Building, running, testing, deploying](#17-building-running-testing-deploying)
 18. [What didn't work](#18-what-didnt-work)
 19. [Limits and unknowns](#19-limits-and-unknowns)
-20. [Moving to another engine build](#20-moving-to-another-engine-build)
-21. [File map](#21-file-map)
+20. [File map](#20-file-map)
 
 ---
 
@@ -76,7 +75,7 @@ Everything else was done around the engine: giving it the answers it expects, in
 | 12-22 | The from-scratch client: first version in the morning, running the games' own scripts and menus the same day |
 | 12-24 to 12-28 | Its lighting, physics, menus, Low Graphics and three.js build. It became the default on 12-26 |
 
-`CHECKLIST.md` is the working log and has the evidence behind most claims here.
+The working log with the evidence isn't in this repository.
 
 ## 3. Step 1: getting the engine
 
@@ -91,9 +90,9 @@ The project is pinned to one build and never follows Roblox's newest:
 
 Pinning matters because class numbers, property numbers and patch positions all belong to one build.
 
-`npm run mirror` (`mirror.mjs`) puts the files in `vendor/webclient/`:
+`npm run mirror` (`client/engine/mirror.mjs`) puts the files in `client/engine/webclient/`:
 
-1. It joins the three WASM parts in `vendor/webclient-wasm-parts/` (GitHub refuses files over 100 MB) and checks the hash.
+1. It joins the three WASM parts in `client/engine/webclient-wasm-parts/` (GitHub refuses files over 100 MB) and checks the hash.
 2. Anything missing comes from the build archive (`setup-rbxcdn/webclient-archive` on GitHub; Roblox deletes old builds).
 3. Anything still missing comes from Roblox's CDN.
 
@@ -110,13 +109,13 @@ The pieces that matter:
 
 ## 4. Step 2: hosting it locally
 
-`server.mjs` serves the engine and stands in for Roblox's web APIs.
+`server/server.mjs` serves the engine and stands in for Roblox's web APIs.
 
 1. **Isolation headers.** The engine uses threads on shared memory, which browsers allow only with
    `Cross-Origin-Opener-Policy` and `Cross-Origin-Embedder-Policy`.
-2. **A made-up domain.** The engine's URL code expects a site with subdomains; plain `localhost` broke it. `public/boot.js`
+2. **A made-up domain.** The engine's URL code expects a site with subdomains; plain `localhost` broke it. `client/web/boot.js`
    sets the base URL to `www.localclient.test`. That domain is never looked up.
-3. **Rewriting requests.** `public/local-urls.js` wraps `fetch` and `XMLHttpRequest`. `https://<anything>.localclient.test/path`
+3. **Rewriting requests.** `client/web/local-urls.js` wraps `fetch` and `XMLHttpRequest`. `https://<anything>.localclient.test/path`
    becomes `/path` on our own site. It also:
    - sends the settings request (`clientsettingscdn.roblox.com`) to our saved copy, `/api/settings/WebClientApp`;
    - sends `tr.rbxcdn.com` pictures to `/tr/`;
@@ -143,14 +142,14 @@ The pieces that matter:
 
    `useCdnBinary: false` makes it load our copy of the WASM. `getFlagOverrides` is the clean way to change engine behaviour
    without patching: memory size, graphics level, texture budget, WebGL or WebGPU, logging.
-6. **Settings.** `vendor/client-settings/` holds a saved copy of the flags, so every run is the same. `?liveSettings=1` uses Roblox's
+6. **Settings.** `client/engine/client-settings/` holds a saved copy of the flags, so every run is the same. `?liveSettings=1` uses Roblox's
    live ones. Useful test switches: `?renderer=webgl`, `?flags=Name=Value`, `?flog=Channel,Channel`.
 7. **Keeping the download.** `boot.js` keeps `WebClient.wasm` and the shader packs in the browser's Cache Storage and asks only for the
    headers next time (compares ETags).
 
 ## 5. Step 3: patching the WASM
 
-Code: `gameserver/engine-patch.mjs`. Used by `server.mjs` (as it streams the file) and by `tools/cloudflare/build.mjs` (for
+Code: `server/gameserver/engine-patch.mjs`. Used by `server/server.mjs` (as it streams the file) and by `website/tools/build.mjs` (for
 the site). The file on disk is never changed.
 
 ### How the patching works
@@ -240,7 +239,7 @@ console.log("patched at 0x" + entry.toString(16), sha(data));
 ```
 
 SHA-256 of the patched file: `87fe4ed2ab0dbc89496df763fdefe764bcfa1bf443d805adb819ad30e09396ed`. The site's own build
-(`tools/cloudflare/build.mjs`) gives the same file, so this can be used to check a copy.
+(`website/tools/build.mjs`) gives the same file, so this can be used to check a copy.
 
 ### What was deliberately not patched
 
@@ -252,7 +251,7 @@ SHA-256 of the patched file: `87fe4ed2ab0dbc89496df763fdefe764bcfa1bf443d805adb8
 
 ## 6. Step 4: patching the engine's JavaScript
 
-### WasmPlayer.js (`gameserver/webclient-patch.mjs`)
+### WasmPlayer.js (`server/gameserver/webclient-patch.mjs`)
 
 Plain text replacements while serving:
 
@@ -266,7 +265,7 @@ Plain text replacements while serving:
 
 The memory changes must match exactly once or the server stops with "is this another build?".
 
-### Growable memory (`tools/webclient/growable-heap.mjs`)
+### Growable memory (`client/tools/growable-heap.mjs`)
 
 **The problem.** The web client takes its full memory (up to 2 GB) at the start, and Windows counts all of it as used. The glue's function for
 growing memory was one that always fails:
@@ -278,7 +277,7 @@ function Hs(e){e>>>=0;var r=W.length;return!1}     // emscripten_resize_heap, as
 But the WASM's own memory import allows 256 MB to 4 GB, shared. So only the JavaScript stood in the way, and **no WASM bytes had to
 change**.
 
-**The fix**, written once to `vendor/webclient/WebClient.growable.js`:
+**The fix**, written once to `client/engine/webclient/WebClient.growable.js`:
 
 1. **Pass the cap along.** A new variable `Hmax` gets `wasmMemoryMax`, and goes to each worker in its load message.
 2. **Report the cap as the heap's maximum**, so the engine makes the same memory decisions as before.
@@ -312,7 +311,7 @@ file with **acorn**, follows which names are in scope, and changes only uses of 
 
 1. The page opens with a place id. The engine sends `POST /v1/join-game` with `placeId` and `gameJoinAttemptId`.
 2. The server checks who the player is, picks or starts a game server, and makes a one-time ticket.
-3. It answers with status 2 and a `joinScript` (`gameserver/join.mjs`).
+3. It answers with status 2 and a `joinScript` (`server/gameserver/join.mjs`).
 
 The field names came from the text inside the WASM, near `NetStackConfig`, `ServerConnections` and `MachineAddress`. What had to be
 exactly right:
@@ -331,7 +330,7 @@ fell back to another mode.
 ## 8. Step 6: the transport
 
 The web client doesn't use RakNet like the desktop client. It uses **WebTransport** (HTTP/3), which Roblox calls RNA. Running HTTP/3
-locally is a lot of work, so `public/wt-polyfill.js` replaces `globalThis.WebTransport` with an object that behaves the
+locally is a lot of work, so `client/web/wt-polyfill.js` replaces `globalThis.WebTransport` with an object that behaves the
 same but uses a **WebSocket**.
 
 1. The engine calls `new WebTransport(url)`. Ours keeps the port from that URL, which says which game server to use.
@@ -354,11 +353,11 @@ engine skips its statistics without it.
 **The cost of this shortcut:** datagrams should be allowed to get lost, but a WebSocket delivers everything in order. One lost packet
 delays all that follow.
 
-On the server, `gameserver/rna.mjs` unpacks the frames; in Rust it is `native/net`.
+On the server, `server/gameserver/rna.mjs` unpacks the frames; in Rust it is `server/native/net`.
 
 ### Control streams and lanes
 
-Before the game data, both sides agree on numbered "lanes" for datagrams (`gameserver/rna-control.mjs`):
+Before the game data, both sides agree on numbered "lanes" for datagrams (`server/gameserver/rna-control.mjs`):
 
 - The client opens streams that begin with `06 01 04 "ctrl"` and `06 01 00 "ctrl"`.
 - It sends `02 <class> <u32 kind> <u32 its id>`, big-endian. The server answers with its own id (class 4: client id + 3).
@@ -386,7 +385,7 @@ A game stream starts with `06 01 04 00 00 00 01`. Each packet then has a 4-byte 
 ### The schema
 
 The schema lists classes in order, with each property's name and type number. It is saved in
-`gameserver/schema/version-1ef59424f70d4932.bin` (633 classes). Class numbers are positions in this list, so they belong to it:
+`server/gameserver/schema/version-1ef59424f70d4932.bin` (633 classes). Class numbers are positions in this list, so they belong to it:
 Roblox's live servers had 651 classes, and 590 of the shared ones had another number.
 
 ### Globals (`81`)
@@ -437,17 +436,17 @@ A batch is `F1 8D | u32 count | u32 packed size | u32 size | zstd(records, then 
 | `19` | Event (RemoteEvents and more) | reference, u16 global event number, values |
 | `83` | Attribute | reference, name, length, type + value |
 
-The global property number counts all properties of all classes in schema order. `gameserver/live-replication.mjs` sends changes about 30
+The global property number counts all properties of all classes in schema order. `server/gameserver/live-replication.mjs` sends changes about 30
 times a second and slows down for a client that can't keep up; one batch of 157,000 objects used to disconnect it.
 
 ## 10. Step 8: running scripts on the client
 
 This was the first big blocker. Roblox's servers send clients compiled **Luau bytecode**, never source. The client ignores a
-script without it, so no controls, no camera and no game code ran. Code: `gameserver/script-codec.mjs`.
+script without it, so no controls, no camera and no game code ran. Code: `server/gameserver/script-codec.mjs`.
 
 ### Step by step
 
-**1. Compile.** `tools/rbxcompile` is the open-source Luau compiler with a small patch. The client accepts bytecode versions 3 to 14.
+**1. Compile.** `server/tools/rbxcompile` is the open-source Luau compiler with a small patch. The client accepts bytecode versions 3 to 14.
 
 **2. Encode the opcodes.** Roblox multiplies each instruction's opcode by 227:
 
@@ -507,7 +506,7 @@ Sending the same content twice disconnects the client (`duplicate entry`, error 
 ### The default scripts
 
 Roblox's server also places PlayerModule (controls and camera). Ours does the same with the scripts of exactly this client version,
-from the public Roblox-Client-Tracker (`vendor/playerscripts/0.748.0.7481526/`, 43 files). The client copies them to the player and
+from the public Roblox-Client-Tracker (`server/vendor/playerscripts/0.748.0.7481526/`, 43 files). The client copies them to the player and
 walking works as on Roblox.
 
 ## 11. Step 9: movement and physics
@@ -522,7 +521,7 @@ also the server's number on its own objects. Roblox gives 5. With peer 5 in the 
 
 ### The packets
 
-Code: `gameserver/physics.mjs`. Everything was checked by holding the character at known positions and comparing.
+Code: `server/gameserver/physics.mjs`. Everything was checked by holding the character at known positions and comparing.
 
 - **Datagram:** lane, sequence number, length, data. Numbers from 64 up take two bytes with the flag `0x40`. Big packets are split.
 - **Client → server is item `1B`;** the client refuses that item from a server. **Server → client is item `A1`.**
@@ -541,27 +540,27 @@ belong to the middle component; that was fixed on 12-05.
 
 ### Other players
 
-`gameserver/movement-relay.mjs` sends each player the others' positions every 50 ms when they are near (120 studs), four times
+`server/gameserver/movement-relay.mjs` sends each player the others' positions every 50 ms when they are near (120 studs), four times
 slower to 400 studs and ten times slower beyond. Limbs go as `ReplicateCurrentAngle6D` on the joints.
 
 ### Touches
 
-`Touched` runs on the server: `gameserver/touch.mjs` moves the character's copy and tests its boxes against parts that listen.
+`Touched` runs on the server: `server/gameserver/touch.mjs` moves the character's copy and tests its boxes against parts that listen.
 There is no full physics engine on the server; loose parts are simulated by one player's client.
 
 ## 12. Step 10: the game server
 
 A place file is read, its scripts run, and changes are sent to the players.
 
-**The Node.js version** (`gameserver/`) came first and does everything:
+**The Node.js version** (`server/gameserver/`) came first and does everything:
 
 - `place-source.mjs`, `rbx-binary.mjs` read `.rbxl` and `.rbxlx`.
-- `server-runtime.mjs` holds the objects. `tools/luau-host` is a C++ program with the Luau VM that runs the scripts and
+- `server-runtime.mjs` holds the objects. `server/tools/luau-host` is a C++ program with the Luau VM that runs the scripts and
   asks Node for everything about objects. `prelude.luau` builds Roblox's types on top.
 - `remotes.mjs` (RemoteEvents), `attributes.mjs`, `unions.mjs`, `terrain.mjs`, `asset-store.mjs`, and more.
 - `server-pool.mjs` gives every game server its own process, so a busy one doesn't slow the others.
 
-**The Rust version** (`native/`, program `reggie-game`) does the same with far less memory:
+**The Rust version** (`server/native/`, program `reggie-game`) does the same with far less memory:
 
 | Crate | Job |
 | --- | --- |
@@ -584,12 +583,12 @@ Host Online uses Rust for the two big places and Node for the rest. If the Rust 
 | --- | --- | --- |
 | **Text in the WASM** | string search | Join field names, error messages, hints like `Assigned peer id` |
 | **The engine's own logs** | `?flog=…` | Where a join stops |
-| **Reading WASM functions** | disassembly, `tools/wasm-trace.mjs` (breakpoints and stack traces through Chrome's debugger) | Which function reads what |
-| **Trial packets** | `tools/item-probe.sh`, `prop-probe.sh` | Sending one item and reading the error it causes. Item numbers `60`–`A0` were swept this way |
+| **Reading WASM functions** | disassembly, `client/tools/wasm-trace.mjs` (breakpoints and stack traces through Chrome's debugger) | Which function reads what |
+| **Trial packets** | `server/tools/item-probe.sh`, `prop-probe.sh` | Sending one item and reading the error it causes. Item numbers `60`–`A0` were swept this way |
 | **Copying the client** | `LOG_CLIENT_PACKETS=1` | The client sends `93` items too; its own bytes showed the layout |
-| **Recording a real session** | `tools/capture/roblox-capture.user.js` | The trailer, peer id 5, `NetStackConfig`, delete, attributes, events |
-| **Known answers** | `tools/client-scripts/*-probe` | Positions and angles set by a script, compared with the bytes |
-| **Comparing with Roblox** | `tools/testplace.mjs` | A test place ran on real Roblox and here; its printed lines were compared |
+| **Recording a real session** | `server/tools/capture/roblox-capture.user.js` | The trailer, peer id 5, `NetStackConfig`, delete, attributes, events |
+| **Known answers** | `server/tools/client-scripts/*-probe` | Positions and angles set by a script, compared with the bytes |
+| **Comparing with Roblox** | `server/tools/testplace.mjs` | A test place ran on real Roblox and here; its printed lines were compared |
 
 The binary has no function names, so numbers are used. They are only valid for this build:
 
@@ -609,7 +608,7 @@ must never be committed.
 
 ## 14. The Experimental client
 
-`lite/` is not a patched engine. No code from `WebClient.wasm` runs in it. It joins the same servers with the same protocol, which was possible
+`client/experimental/` is not a patched engine. No code from `WebClient.wasm` runs in it. It joins the same servers with the same protocol, which was possible
 only because sections 7 to 11 had been worked out. It uses much less memory and runs on phones and weak PCs. It is about 11,000 lines in
 52 modules, bundled into one file of about 1 MB.
 
@@ -633,7 +632,7 @@ It does use Roblox's data: material textures, fonts, water and sky pictures, and
 
 ### Its own Luau
 
-`lite/luau/build.sh` compiles the open-source Luau VM to `public/lite/luau.wasm` (378 KB) with clang. The server sends already
+`client/experimental/luau/build.sh` compiles the open-source Luau VM to `client/web/lite/luau.wasm` (378 KB) with clang. The server sends already
 compiled bytecode, so there is no compiler in the page. Four changes are made to Luau's source while building:
 
 - `lvmload.cpp`: opcodes are multiplied by **203** when a script is loaded, which undoes the server's ×227.
@@ -651,7 +650,7 @@ pictures of both were compared.
 
 - The sun has 4 shadow maps by distance. The nearest 12 lamps cast shadows, as in Roblox.
 - `room.js` works out how much sky each 4-stud cell sees, so it is darker under a roof. Its rules were measured with some 140 test shapes.
-- `lite/README.md` ("Light") lists every rule, and what is close but not exact.
+- `client/experimental/README.md` ("Light") lists every rule, and what is close but not exact.
 
 ### Loose parts
 
@@ -660,7 +659,7 @@ constraints and body movers. One player's client moves the parts and tells the s
 
 ### Making three.js smaller and faster
 
-`lite/three.mjs` bundles three.js 0.187.0 from its source and changes it while building. Nothing in `node_modules` is touched.
+`client/experimental/three.mjs` bundles three.js 0.187.0 from its source and changes it while building. Nothing in `node_modules` is touched.
 
 - Left out: VR, its own shadow maps, its output pass, baked surroundings and the shaders of unused materials.
 - Quicker: finding an object's vertex array, and checking whether it changed.
@@ -672,16 +671,16 @@ constraints and body movers. One player's client moves the parts and tells the s
 Far characters move less often. `Pace` lowers the sharpness as soon as frames come late and raises it again when there is room.
 
 Since 12-28 it switches **in the middle of a game** (`switchGraphics` in `main.js`): materials and light are made again and everything else
-stays. `lite/README.md` still says in one place that it needs a new join; that is outdated.
+stays. `client/experimental/README.md` still says in one place that it needs a new join; that is outdated.
 
 ### Offline file
 
-`lite/offline/` packs the client, the Node game server (in a web worker) and the Luau compiler into one HTML file that opens a place file without a
+`client/experimental/offline/` packs the client, the Node game server (in a web worker) and the Luau compiler into one HTML file that opens a place file without a
 server.
 
 ## 15. The native Windows player
 
-`native-player/` runs the same engine without a browser.
+`client/windows/` runs the same engine without a browser.
 
 1. **WASM to C.** `wasm2c` (from wabt, commit `4fdb5de`) turns `WebClient.wasm` into 2.3 GB of C in 64 files: 156,418
    functions.
@@ -711,12 +710,12 @@ server.
 The trusted-domain patch and the growable-memory glue are not part of this build script: it reads the unpatched file and replaces the
 glue with its own C.
 
-`launcher/` and `native-player/launcher` hold the program that shows the site in a window and hands Play to the player. The notes still list several
+`client/launcher/` and `client/windows/launcher` hold the program that shows the site in a window and hands Play to the player. The notes still list several
 in-game checks of this player as open.
 
 ## 16. The website
 
-`cloudflare/`; the site stays up while the host PC is off.
+`website/`; the site stays up while the host PC is off.
 
 | Part | Job |
 | --- | --- |
@@ -749,21 +748,21 @@ Then open `http://localhost:8080/?placeId=1818`. On Windows, `Setup.bat` and `Pl
 
 | What | How |
 | --- | --- |
-| Growable glue | `node tools/webclient/growable-heap.mjs` |
-| Luau compiler | Patch and build Luau, then `tools/rbxcompile/build.sh` (steps in the file) |
-| Server's Luau host | `tools/luau-host/build.sh` |
-| Rust game server | `native/build.sh` |
-| Experimental client | `node lite/build.mjs` |
-| Its Luau | `lite/luau/build.sh` |
-| Native player | `native-player/build-c.sh`, then `build-host.sh` |
-| Whole site | `node tools/cloudflare/build.mjs` |
+| Growable glue | `node client/tools/growable-heap.mjs` |
+| Luau compiler | Patch and build Luau, then `server/tools/rbxcompile/build.sh` (steps in the file) |
+| Server's Luau host | `server/tools/luau-host/build.sh` |
+| Rust game server | `server/native/build.sh` |
+| Experimental client | `node client/experimental/build.mjs` |
+| Its Luau | `client/experimental/luau/build.sh` |
+| Native player | `client/windows/build-c.sh`, then `build-host.sh` |
+| Whole site | `node website/tools/build.mjs` |
 
 **Test:** `npm test` (join, walking, jumping, scripts, physics), `npm run test:multiplayer`, `test:touch`, `test:gear`,
-`test:tycoon`, `test:place`. For the Experimental client there are nine tests in `lite/tests/`; run `boot.mjs` before every deploy.
+`test:tycoon`, `test:place`. For the Experimental client there are nine tests in `client/experimental/tests/`; run `boot.mjs` before every deploy.
 
 **Deploy:** build the site, start an asset upload session, send only the files Cloudflare doesn't have
-(`tools/cloudflare/upload.mjs`), then publish the Worker with the upload's token. Secrets stay as they are. The steps are in
-`cloudflare/README.md`. Game server changes reach the host PC with `reggie update`.
+(`website/tools/upload.mjs`), then publish the Worker with the upload's token. Secrets stay as they are. The steps are in
+`website/README.md`. Game server changes reach the host PC with `reggie update`.
 
 ## 18. What didn't work
 
@@ -777,7 +776,7 @@ Then open `http://localhost:8080/?placeId=1818`. On Windows, `Setup.bat` and `Pl
 | 12 runs changing settings bytes to start physics | It was the peer id |
 | Sending `1B` items from the server | `Read past end`; servers must send `A1` |
 | Safari's WebGPU | Refused the engine's command encoders; iPhones use WebGL |
-| Engine 0.751.11 | See section 20 |
+| Engine 0.751.11 | It connects, then stops before applying the first objects, without an error |
 
 ## 19. Limits and unknowns
 
@@ -787,48 +786,29 @@ Then open `http://localhost:8080/?placeId=1818`. On Windows, `Setup.bat` and `Pl
 - **WebSocket instead of datagrams:** a bad connection stalls more than on Roblox.
 - **Unknown:** what the bytecode table byte does, the last two bytes per service in `81`, some orientation codes in physics records, and the
   wire layout of a model's `WorldPivotData`.
-- **Experimental client, not done** (`lite/README.md`): motors of VehicleSeats, collision groups, buoyancy, breaking joints, and stacking and
+- **Experimental client, not done** (`client/experimental/README.md`): motors of VehicleSeats, collision groups, buoyancy, breaking joints, and stacking and
   bouncing exactly as in Roblox.
 - **Legal:** `WebClient.wasm` and its content belong to Roblox. This project isn't connected with Roblox.
 
-## 20. Moving to another engine build
-
-0.751.11 (`version-d9ee426f8fd444d9`) was tried on 12-21 because it runs better on iPhones. It starts, connects, accepts our
-schema and gets its peer id. Then it **stops before applying the first objects**, without an error. The reason isn't known.
-`docs/CLIENT-0751-UPGRADE.md` has the findings and a checklist.
-
-What has to be redone for any new build:
-
-1. Get all files and record their hashes; split the WASM.
-2. Save its settings and record its schema.
-3. Check the trusted-domain pattern. The patch reports it when it isn't found exactly once.
-4. Update the exact texts in `webclient-patch.mjs` and `growable-heap.mjs`, whose minified names change. Both stop with an error if they
-   don't match.
-5. Check opcodes, trailer and RSB1 with one small and one large script.
-6. Get the PlayerModule of the same version.
-7. For the native player: the 11 shared accesses, the TextBox function and new imports.
-
-The Experimental client doesn't need any of this, because it doesn't contain the engine. That is the main reason to finish it.
-
-## 21. File map
+## 20. File map
 
 | Path | What |
 | --- | --- |
-| `mirror.mjs` | Gets the engine |
-| `server.mjs` | Local host and main process |
-| `gameserver/engine-patch.mjs` | **WASM patches** |
-| `gameserver/webclient-patch.mjs` | `WasmPlayer.js` patches |
-| `tools/webclient/growable-heap.mjs` | Growable memory |
-| `public/boot.js`, `local-urls.js`, `wt-polyfill.js` | Start, URL rewriting, transport |
-| `gameserver/join.mjs` | The join answer |
-| `gameserver/rna.mjs`, `rna-control.mjs`, `rna-game.mjs`, `datagrams.mjs` | Transport and session |
-| `gameserver/world-replication.mjs`, `live-replication.mjs` | Objects at the join and after |
-| `gameserver/script-codec.mjs` | Script format |
-| `gameserver/physics.mjs`, `physics-sender.mjs`, `movement-relay.mjs`, `touch.mjs` | Movement |
-| `gameserver/server-runtime.mjs`, `tools/luau-host/` | Server scripts |
-| `native/` | Rust game server |
-| `lite/` | Experimental client |
-| `native-player/`, `launcher/` | Windows |
-| `cloudflare/`, `tools/cloudflare/` | Website and deploy |
-| `tools/capture/`, `tools/client-scripts/`, `tools/wasm-trace.mjs` | Research tools |
-| `CHECKLIST.md`, `CONTINUE.md`, `lite/README.md` | Notes with the evidence |
+| `client/engine/mirror.mjs` | Gets the engine |
+| `server/server.mjs` | Local host and main process |
+| `server/gameserver/engine-patch.mjs` | **WASM patches** |
+| `server/gameserver/webclient-patch.mjs` | `WasmPlayer.js` patches |
+| `client/tools/growable-heap.mjs` | Growable memory |
+| `client/web/boot.js`, `local-urls.js`, `wt-polyfill.js` | Start, URL rewriting, transport |
+| `server/gameserver/join.mjs` | The join answer |
+| `server/gameserver/rna.mjs`, `rna-control.mjs`, `rna-game.mjs`, `datagrams.mjs` | Transport and session |
+| `server/gameserver/world-replication.mjs`, `live-replication.mjs` | Objects at the join and after |
+| `server/gameserver/script-codec.mjs` | Script format |
+| `server/gameserver/physics.mjs`, `physics-sender.mjs`, `movement-relay.mjs`, `touch.mjs` | Movement |
+| `server/gameserver/server-runtime.mjs`, `server/tools/luau-host/` | Server scripts |
+| `server/native/` | Rust game server |
+| `client/experimental/` | Experimental client |
+| `client/windows/`, `client/launcher/` | Windows |
+| `website/`, `website/tools/` | Website and deploy |
+| `server/tools/capture/`, `server/tools/client-scripts/`, `client/tools/wasm-trace.mjs` | Research tools |
+| `client/experimental/README.md`, `client/docs/` | Notes |

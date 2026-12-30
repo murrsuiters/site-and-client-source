@@ -1,0 +1,8 @@
+/// The lite client's engine in Blood (client/experimental/blood/README.md).
+Package {
+    name: "reggie"
+    ffi: Ffi {
+        symbols: ["host_*", "place_*"],
+        common: Link { ld_flags: ["--allow-undefined", "--export-memory"] },
+    }
+}

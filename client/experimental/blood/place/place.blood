@@ -1,0 +1,132 @@
+/// The place as read: instances numbered class by class, their tree, and
+/// their properties in per-class columns.
+namespace reggie.place
+
+/// A property's type, as scripts and the replication code name it.
+@derive(Copy, Eq) pub enum Kind {
+    String, Bool, Int, Float, Double, UDim, UDim2, Ray, Faces, Axes, BrickColor, Color3, Vector2, Vector3, CFrame, Enum, Instance,
+    NumberSequence, ColorSequence, NumberRange, Rect2D, PhysicalProperties, Int64, SharedString, UnknownScriptFormat, UniqueId,
+    /// Types nothing reads: kept as they are.
+    Other,
+}
+
+pub fn Kind.name(k: Kind) -> str {
+    match k {
+        .String => "string", .Bool => "bool", .Int => "int", .Float => "float", .Double => "double", .UDim => "UDim", .UDim2 => "UDim2",
+        .Ray => "Ray", .Faces => "Faces", .Axes => "Axes", .BrickColor => "BrickColor", .Color3 => "Color3", .Vector2 => "Vector2",
+        .Vector3 => "Vector3", .CFrame => "CFrame", .Enum => "Enum", .Instance => "Instance", .NumberSequence => "NumberSequence",
+        .ColorSequence => "ColorSequence", .NumberRange => "NumberRange", .Rect2D => "Rect2D", .PhysicalProperties => "PhysicalProperties",
+        .Int64 => "int64", .SharedString => "SharedString", .UnknownScriptFormat => "UnknownScriptFormat", .UniqueId => "UniqueId", .Other => "",
+    }
+}
+
+/// How a row's bytes hold its value.
+@derive(Copy, Eq) pub enum Layout {
+    /// u32 string id.
+    Str,
+    Bool,
+    /// The file's word: a zigzag int, or an unsigned one.
+    Int, Uint,
+    /// So many f32.
+    Floats(u64),
+    Double,
+    /// f32 scale, offset word.
+    UDim,
+    /// f32 x scale, f32 y scale, x offset word, y offset word.
+    UDim2,
+    Faces, Axes, Color3u8, V3i16, V2i16,
+    /// u32 instance or NONE.
+    Ref,
+    /// u32 start, u32 count into the column's extra f32s (3 or 5 a keypoint).
+    NumSeq, ColorSeq,
+    /// u8 flags (1 custom, 2 acoustic), 6 f32.
+    Phys,
+    Int64, Shared, UniqueId,
+    /// u32 family, u16 weight, u8 style, u32 cached face id.
+    Font,
+    /// No row data.
+    NoFormat, Optional, Raw,
+}
+
+pub fn Layout.stride(l: Layout) -> u64 {
+    match l {
+        .Str | .Int | .Uint | .Ref | .Shared | .V2i16 => 4,
+        .Bool | .Faces | .Axes => 1,
+        .Floats(n) => 4 * n,
+        .Double | .Int64 | .UDim | .NumSeq | .ColorSeq => 8,
+        .UDim2 | .UniqueId => 16,
+        .Color3u8 => 3,
+        .V3i16 => 6,
+        .Phys => 25,
+        .Font => 11,
+        .NoFormat | .Optional | .Raw => 0,
+    }
+}
+
+/// A property of every instance of a class. rows holds one record when all
+/// of them are the same.
+pub struct Column {
+    pub name: str,
+    pub kind: Kind,
+    pub layout: Layout,
+    pub rows: Vec<u8>,
+    pub same: bool,
+    pub extra: Vec<u8>,
+    /// Which rows have a value; empty: all of them.
+    pub present: Vec<bool>,
+}
+
+pub fn Column.new(name: str, kind: Kind, layout: Layout, count: u64) -> Column {
+    Column { name: name.clone(), kind, layout, rows: Vec.filled(count * layout.stride(), 0u8), same: false, extra: [], present: [] }
+}
+
+pub fn Column.has(c: Column, row: u64) -> bool { c.present.len() == 0 || c.present[row] }
+
+pub fn Column.row(c: Column, row: u64) -> [u8] {
+    let n = c.layout.stride()
+    let at = if c.same { 0 } else { row * n }
+    c.rows[at..at + n]
+}
+
+/// Keeps one record when every row has the same.
+pub fn Column.pack(mut c: Column, count: u64) {
+    let n = c.layout.stride()
+    if n == 0 || count < 2 || c.same { return }
+    for i in n..c.rows.len() { if c.rows[i] != c.rows[i - n] { return } }
+    let one: Vec<u8> = []
+    one.push_bytes(c.rows[0..n])
+    c.rows = move one
+    c.same = true
+}
+
+pub struct Class { pub name: str, pub first: u32, pub count: u64, pub columns: Vec<Column> }
+
+pub fn Class.find(c: Class, name: str) -> Option<u64> {
+    for i in 0..c.columns.len() { if c.columns[i].name == name { return .Some(i) } }
+    .None
+}
+
+pub struct Place {
+    pub strings: Strings,
+    pub classes: Vec<Class>,
+    /// By instance: its class, parent (NONE: none) and id in the file.
+    pub class_of: Vec<u32>,
+    pub parents: Vec<u32>,
+    pub file_ids: Vec<u32>,
+    /// Children grouped by parent; where each instance's end.
+    pub child_list: Vec<u32>,
+    pub child_end: Vec<u64>,
+    pub roots: Vec<u32>,
+    /// The file's shared strings: string ids.
+    pub shared: Vec<u32>,
+}
+
+pub fn Place.children(p: Place, id: u32) -> [u32] {
+    let i = id.to_u64()
+    let start = if i == 0 { 0 } else { p.child_end[i - 1] }
+    p.child_list[start..p.child_end[i]]
+}
+
+pub fn Place.class(p: Place, id: u32) -> view Class { p.classes[p.class_of[id.to_u64()].to_u64()] }
+
+pub fn Place.len(p: Place) -> u64 { p.parents.len() }

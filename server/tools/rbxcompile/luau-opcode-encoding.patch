@@ -1,0 +1,36 @@
+diff --git a/Bytecode/src/BytecodeBuilder.cpp b/Bytecode/src/BytecodeBuilder.cpp
+index 3dbf623..9548b65 100644
+--- a/Bytecode/src/BytecodeBuilder.cpp
++++ b/Bytecode/src/BytecodeBuilder.cpp
+@@ -14,6 +14,8 @@
+ 
+ LUAU_FASTFLAG(DebugLuauUserDefinedClasses)
+ 
++bool gRbxEncodeOpcodes = false;
++
+ namespace Luau
+ {
+ 
+@@ -844,8 +846,20 @@ void BytecodeBuilder::writeFunction(std::string& ss, uint32_t id, uint8_t flags,
+     // instructions
+     writeVarInt(ss, uint32_t(insns.size()));
+ 
+-    for (uint32_t insn : insns)
+-        writeInt(ss, insn);
++    // Local patch for rbxcompile: optional client opcode encoding (op * 227).
++    for (size_t i = 0; i < insns.size();)
++    {
++        uint8_t op = LUAU_INSN_OP(insns[i]);
++        int length = getOpLength(LuauOpcode(op));
++        for (int k = 0; k < length; ++k)
++        {
++            uint32_t word = insns[i + k];
++            if (k == 0 && ::gRbxEncodeOpcodes)
++                word = (word & ~0xffu) | uint8_t(op * 227);
++            writeInt(ss, word);
++        }
++        i += length;
++    }
+ 
+     // constants
+     writeVarInt(ss, uint32_t(constants.size()));

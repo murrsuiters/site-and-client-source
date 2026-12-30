@@ -1,0 +1,21 @@
+[
+  {
+    "why": "LocalAnimPlayerV2: find each joint's poses with a cursor over pre-sorted lists instead of sorting every keyframe per joint per frame; skip joints that hold still; pose far characters less often",
+    "select": "--LOCALANIMPLAYERv2",
+    "expect": 1,
+    "cuts": [
+      {
+        "pattern": "function getMotorC1\\(v64, v65\\)[\\s\\S]*?\\n\\treturn v64\\.OriginC1\\nend\\n",
+        "with": "-- reggie: each joint's poses are sorted by time once (prepPoses), and a cursor walks them. The old lookup copied and\n-- sorted every keyframe of the animation twice for every joint on every frame, on every client, for every animated\n-- character: long dances and morphs with many jointed parts cost joints x keyframes each frame.\nfunction prepPoses()\n\tfor item, data in pairs(partList) do\n\t\tlocal list = {}\n\t\tfor _, kf in pairs(keyframeList) do\n\t\t\tlocal p = kf.Poses[item]\n\t\t\tif p then list[#list + 1] = p end\n\t\tend\n\t\ttable.sort(list, function(a, b) return a.Time < b.Time end)\n\t\tfor _, p in ipairs(list) do\n\t\t\tp.Style = p.EasingStyle.Name\n\t\t\tp.Dir = p.EasingDirection.Name\n\t\t\tp.Inv = p.CFrame:inverse()\n\t\t\tp.Held = repairedCFrame(p.CFrame * data.OriginC1)\n\t\tend\n\t\tdata.Poses = list\n\t\tdata.Cursor = 1\n\tend\nend\n\n-- Returns the joint's C1 at time v65, and a key that stays the same while the joint holds still (nil while it moves).\nfunction getMotorC1(v64, v65)\n\tif v65 > animationLength then v65 = animationLength end\n\tlocal list = v64.Poses\n\tlocal n = list and #list or 0\n\tif n == 0 then return v64.OriginC1, \"origin\" end\n\tlocal i = v64.Cursor or 1\n\tif i > n or list[i].Time > v65 then i = 1 end\n\twhile i < n and list[i + 1].Time <= v65 do i = i + 1 end\n\tv64.Cursor = i\n\tlocal prev = list[i]\n\tif prev.Time > v65 then return v64.OriginC1, \"origin\" end\n\tlocal nxt = list[i + 1]\n\tif Interpolate and nxt and (prev.CFrame ~= nxt.CFrame) and (v65 ~= prev.Time) then\n\t\tlocal alpha = (v65 - prev.Time) / (nxt.Time - prev.Time)\n\t\talpha = v10.GetEasing(prev.Style, prev.Dir, 1 - alpha)\n\t\tlocal lerp = prev.Inv:lerp(nxt.Inv, alpha):inverse()\n\t\treturn repairedCFrame(lerp * v64.OriginC1), nil\n\tend\n\treturn prev.Held, prev\nend\n"
+      },
+      {
+        "pattern": "loadKeyframes\\(v2\\)\\n",
+        "with": "loadKeyframes(v2)\nprepPoses()\n-- reggie: joints that hold still are not written again (each write moves the part and its welds), except every\n-- 0.3 s in case something else reset them; characters far from the camera are posed 20 or 10 times a second.\nlocal reggieLastT, reggieRefresh, reggiePending, reggieInterval, reggieDistAt = -1, 0, 0, 0, 0\n"
+      },
+      {
+        "pattern": "\\tfor _, data in pairs\\(partList\\) do\\n\\t\\tif data\\.Motor6D then\\n\\t\\t\\tdata\\.Motor6D\\.C1 = getMotorC1\\(data, v12\\)\\n\\t\\tend\\n\\tend\\n",
+        "with": "\treggiePending = reggiePending + dt\n\treggieRefresh = reggieRefresh + dt\n\tif not v8 then\n\t\treggieDistAt = reggieDistAt - dt\n\t\tif reggieDistAt <= 0 then\n\t\t\treggieDistAt = 0.5\n\t\t\tlocal root = v6:FindFirstChild(\"HumanoidRootPart\")\n\t\t\tlocal cam = workspace.CurrentCamera\n\t\t\tlocal dist = (root and cam) and (root.Position - cam.CFrame.Position).Magnitude or 0\n\t\t\treggieInterval = (dist > 250 and 0.1) or (dist > 120 and 0.05) or 0\n\t\tend\n\tend\n\tlocal refresh = reggieRefresh >= 0.3\n\tif reggiePending >= reggieInterval and (v12 ~= reggieLastT or refresh) then\n\t\treggiePending = 0\n\t\treggieLastT = v12\n\t\tif refresh then reggieRefresh = 0 end\n\t\tfor _, data in pairs(partList) do\n\t\t\tlocal motor = data.Motor6D\n\t\t\tif motor then\n\t\t\t\tlocal cf, key = getMotorC1(data, v12)\n\t\t\t\tif key == nil or key ~= data.LastKey or refresh then motor.C1 = cf end\n\t\t\t\tdata.LastKey = key\n\t\t\tend\n\t\tend\n\tend\n"
+      }
+    ]
+  }
+]

@@ -1,0 +1,13 @@
+[
+ {
+  "why": "UNO: centre flashes play one after another instead of stacking (a 2-player Reverse showed 'skipped', 'REVERSE' and 'Your turn!' on top of each other; owner, 2026-12-18)",
+  "select": "Big centre flash for UNO!, REVERSE, SKIP",
+  "expect": 4,
+  "cuts": [
+   {
+    "pattern": "-- Big centre flash for UNO!, REVERSE, SKIP \\.\\.\\.\\r?\\nlocal function flash\\(text, color\\)[\\s\\S]*?Debris:AddItem\\(l, 1\\.5\\)\\r?\\nend",
+    "with": "-- Big centre flash for UNO!, REVERSE, SKIP ... one after another: a 2-player Reverse announces\n-- \"skipped\", \"REVERSE\" and \"Your turn!\" together, which drew all three on top of each other.\nlocal flashQueue = {}\nlocal flashBusy = false\nlocal function showFlash(text, color)\n\tlocal center = overlay.AbsoluteSize / 2\n\tlocal l = label(overlay, {\n\t\tAnchorPoint = Vector2.new(0.5, 0.5),\n\t\tPosition = UDim2.fromOffset(center.X, center.Y - 40 * scale),\n\t\tSize = UDim2.fromOffset(600 * scale, 80 * scale),\n\t\tText = text,\n\t\tTextScaled = true,\n\t\tTextColor3 = color or COLOR.accent,\n\t\tTextStrokeTransparency = 0.2,\n\t\tZIndex = 60,\n\t})\n\ttween(l, 0.5, {\n\t\tPosition = UDim2.fromOffset(center.X, center.Y - 90 * scale),\n\t\tTextTransparency = 1,\n\t\tTextStrokeTransparency = 1,\n\t}, Enum.EasingStyle.Quad, Enum.EasingDirection.In, 0.25)\n\tDebris:AddItem(l, 0.8)\nend\nlocal function flash(text, color)\n\tif #flashQueue >= 3 then\n\t\ttable.remove(flashQueue, 1)\n\tend\n\ttable.insert(flashQueue, { text, color })\n\tif flashBusy then\n\t\treturn\n\tend\n\tflashBusy = true\n\ttask.spawn(function()\n\t\twhile #flashQueue > 0 do\n\t\t\tlocal f = table.remove(flashQueue, 1)\n\t\t\tlocal ok, err = pcall(showFlash, f[1], f[2])\n\t\t\tif not ok then\n\t\t\t\twarn(\"UnoGui: flash failed: \" .. tostring(err))\n\t\t\tend\n\t\t\ttask.wait(0.8)\n\t\tend\n\t\tflashBusy = false\n\tend)\nend"
+   }
+  ]
+ }
+]

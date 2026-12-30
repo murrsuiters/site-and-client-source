@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="theme-color" content="#e85d9c" />
+  <title>Reggie's Client</title>
+  <link rel="icon" type="image/png" href="/branding/favicon.png" />
+  <link rel="apple-touch-icon" href="/branding/logo-192.png" />
+  <link rel="manifest" href="/manifest.json" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-title" content="Reggie's Client" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <link rel="stylesheet" href="/portal/portal.css" />
+</head>
+<body>
+  <main id="main">
+    <!-- Signed out -->
+    <section id="auth" class="auth" hidden>
+      <img class="auth-art" src="/branding/reggie/reggie-5.gif" alt="" />
+      <form class="card auth-card" id="auth-form" autocomplete="on">
+        <img class="auth-logo" src="/branding/logo-192.png" alt="" width="72" height="72" />
+        <h1 id="auth-title">Sign in</h1>
+        <label>Username <input name="username" required minlength="3" maxlength="20" pattern="[A-Za-z0-9_]+" autocomplete="username" /></label>
+        <label>Password <input name="password" type="password" required minlength="6" autocomplete="current-password" /></label>
+        <!-- Signing up: a Discord account has to be connected first (website/src/discord.js) -->
+        <div id="auth-discord" class="auth-discord" hidden>
+          <button type="button" id="auth-discord-btn" class="secondary">Connect Discord</button>
+          <span id="auth-discord-status" class="muted">Connect your Discord account to sign up.</span>
+        </div>
+        <div id="auth-captcha" class="captcha"></div>
+        <p class="error" id="auth-error" role="alert"></p>
+        <button type="submit" id="auth-submit">Sign in</button>
+        <!-- Signing in with Discord, and a forgotten password (website/src/discord.js): shown when Discord is set up on the site -->
+        <div id="auth-discord-login" class="auth-discord" hidden>
+          <button type="button" id="auth-discord-login-btn">Sign in with Discord</button>
+        </div>
+        <p class="muted switch" id="auth-forgot" hidden><a href="#" id="auth-forgot-link">Forgot your password?</a></p>
+        <p class="muted switch"><a href="#" id="auth-switch">Create an account</a></p>
+        <p class="muted switch" id="auth-back" hidden><a href="#" id="auth-back-link">Back to coming soon</a></p>
+        <p class="muted switch small"><a href="/delete-my-data">Delete my data</a></p>
+      </form>
+      <!-- A forgotten password: the Discord bot sends a code to the Discord account linked to the account -->
+      <form class="card auth-card" id="reset-form" autocomplete="on" hidden>
+        <img class="auth-logo" src="/branding/logo-192.png" alt="" width="72" height="72" />
+        <h1>Reset your password</h1>
+        <p class="muted small" id="reset-intro">Type your username. Reggie's Discord bot will send a code to the Discord account connected to it.</p>
+        <label>Username <input name="username" required minlength="3" maxlength="20" pattern="[A-Za-z0-9_]+" autocomplete="username" /></label>
+        <div id="reset-captcha" class="captcha"></div>
+        <button type="button" id="reset-send" class="secondary">Send me a code</button>
+        <div id="reset-step2" class="stack" hidden>
+          <label>Code from Discord <input name="code" inputmode="numeric" maxlength="6" pattern="[0-9]{6}" autocomplete="one-time-code" /></label>
+          <label>New password <input name="password" type="password" minlength="6" autocomplete="new-password" /></label>
+        </div>
+        <p class="error" id="reset-error" role="alert"></p>
+        <p class="status ok small" id="reset-status" role="status"></p>
+        <button type="submit" id="reset-submit" hidden>Set new password</button>
+        <p class="muted switch"><a href="#" id="reset-back">Back to sign in</a></p>
+      </form>
+    </section>
+
+  </main>
+
+  <!-- First visit: the visitor says they are 18 or older before anything else shows (portal.js, kept in this browser) -->
+  <section id="age-attest" class="age-attest" hidden role="dialog" aria-modal="true" aria-labelledby="age-attest-title">
+    <div class="card age-attest-card">
+      <img class="auth-logo" src="/branding/logo-192.png" alt="" width="72" height="72" />
+      <h1 id="age-attest-title">Are you 18 or older?</h1>
+      <p>Reggie's Client has games and content for adults only. By entering you confirm that you are at least 18 years old (or the age of majority where you live, if that is higher) and that viewing adult content is legal where you are.</p>
+      <div class="age-attest-actions">
+        <button type="button" id="age-attest-yes">I'm 18 or older, enter</button>
+        <button type="button" class="ghost" id="age-attest-no">I'm under 18, leave</button>
+      </div>
+      <p class="error" id="age-attest-error" role="alert"></p>
+      <p class="muted small"><a href="/delete-my-data">Delete my data</a></p>
+    </div>
+  </section>
+
+  <div class="toast" id="toast" role="status" hidden></div>
+  <script type="module" src="/portal/portal.js"></script>
+  <script src="/install.js" defer></script>
+</body>
+</html>

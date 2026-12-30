@@ -1,0 +1,25 @@
+[
+ {
+  "why": "Teleports: MapManager kept one map besides the Beach and deleted it whenever anyone teleported to another one, dropping everyone still in it into the void. Maps now stay while someone is in them.",
+  "select": "local currentDynamicMap = nil",
+  "expect": 1,
+  "cuts": [
+   {
+    "pattern": "local currentDynamicMap = nil[\\s\\S]*?\\n\\treturn true\\nend",
+    "with": "-- Patched (tools/places/goatedech-maps-stay.json): the game kept one map besides the Beach and deleted it as soon as anyone\n-- teleported somewhere else, so everyone still in it fell into the void. Now every map someone teleports to stays loaded while\n-- a player is in it (or was sent there), and is removed only after it has been empty for EMPTY_FOR seconds.\nlocal NEAR, EMPTY_FOR = 600, 90\nlocal lastUsed = {} -- map name -> os.clock() when a player was last in it\nlocal sentTo = {} -- userId -> the map they were last teleported to\nlocal isTeleporting = {} -- Table to debounce players individually\n\nlocal function safeUnload(inst)\n\tif inst then\n\t\tinst:Destroy()\n\tend\nend\n\nlocal function loadMap(targetName)\n\tlocal mapTemplate = MapsFolder:FindFirstChild(targetName)\n\tif not mapTemplate then warn(\"Map missing in ReplicatedStorage:\", targetName) return false end\n\tlastUsed[targetName] = os.clock()\n\tif not mapContainer:FindFirstChild(targetName) then\n\t\tmapTemplate:Clone().Parent = mapContainer\n\tend\n\treturn true\nend\n\nlocal function inUse(map)\n\tif map.Name == CONFIG.AlwaysLoadedMap then return true end\n\tlocal point = TeleportPoints:FindFirstChild(map.Name)\n\tfor _, plr in ipairs(Players:GetPlayers()) do\n\t\tif sentTo[plr.UserId] == map.Name then return true end\n\t\tlocal root = plr.Character and plr.Character:FindFirstChild(\"HumanoidRootPart\")\n\t\tif point and root and (root.Position - point.Position).Magnitude < NEAR then return true end\n\tend\n\treturn false\nend\n\ntask.spawn(function()\n\twhile true do\n\t\ttask.wait(15)\n\t\tfor _, map in ipairs(mapContainer:GetChildren()) do\n\t\t\tif inUse(map) then\n\t\t\t\tlastUsed[map.Name] = os.clock()\n\t\t\telseif os.clock() - (lastUsed[map.Name] or 0) > EMPTY_FOR then\n\t\t\t\tlastUsed[map.Name] = nil\n\t\t\t\tsafeUnload(map)\n\t\t\tend\n\t\tend\n\tend\nend)"
+   },
+   {
+    "pattern": "\\tloadMap\\(targetName\\)\\n\\troot\\.CFrame = tpPoint\\.CFrame",
+    "with": "\tloadMap(targetName)\n\tsentTo[player.UserId] = targetName\n\troot.CFrame = tpPoint.CFrame"
+   },
+   {
+    "pattern": "\\t\\tloadMap\\(CONFIG\\.AlwaysLoadedMap\\)\\n",
+    "with": "\t\tloadMap(CONFIG.AlwaysLoadedMap)\n\t\tsentTo[player.UserId] = CONFIG.AlwaysLoadedMap\n"
+   },
+   {
+    "pattern": "Players\\.PlayerAdded:Connect\\(onPlayerAdded\\)\\n",
+    "with": "Players.PlayerAdded:Connect(onPlayerAdded)\nPlayers.PlayerRemoving:Connect(function(player) sentTo[player.UserId] = nil end)\n"
+   }
+  ]
+ }
+]

@@ -1,0 +1,147 @@
+[
+  {
+    "why": "ServerHandler: SyncPlayer only for a request asked in the last 60 s; SendRequest once a second; CumEvent checked, clamped and rate limited; SexSound only for your own character or bots",
+    "select": "SyncPlayer\\.OnServerEvent:Connect\\(function\\(sender,\\ target\\)",
+    "expect": 1,
+    "cuts": [
+      {
+        "pattern": "\\\tSendRequest\\.OnServerEvent:Connect\\(function\\(sender,\\ targetPlayer\\)\\\n",
+        "with": "\t-- reggie: refused remotes a real client never sends are counted per player; 5 in 10 minutes flags the account for the admin panel\n\t-- (a \"[reggieflag] {json}\" line: the server pool posts it to the site), at most once every 10 minutes per player\n\t_G.ReggieFlag = _G.ReggieFlag or (function()\n\t\tlocal Http = game:GetService(\"HttpService\")\n\t\tlocal seen = {}\n\t\tgame:GetService(\"Players\").PlayerRemoving:Connect(function(p) seen[p] = nil end)\n\t\treturn function(p, what)\n\t\t\tif typeof(p) ~= \"Instance\" or not p:IsA(\"Player\") then return end\n\t\t\tlocal now = os.clock()\n\t\t\tlocal s = seen[p]\n\t\t\tif not s or now - s.t0 > 600 then s = {t0 = now, n = 0, what = {}, sent = s and s.sent or -1e9}; seen[p] = s end\n\t\t\ts.n += 1\n\t\t\ts.what[what] = (s.what[what] or 0) + 1\n\t\t\tif s.n < 5 or now - s.sent < 600 then return end\n\t\t\ts.sent = now\n\t\t\tlocal parts = {}\n\t\t\tfor k, c in pairs(s.what) do table.insert(parts, k .. \" x\" .. c) end\n\t\t\tlocal ok, line = pcall(Http.JSONEncode, Http, {kind = \"remote-abuse\", players = {{userId = p.UserId, name = p.Name}}, detail = \"GOATED refused remotes a real client never sends (10 min): \" .. table.concat(parts, \", \")})\n\t\t\tif ok then print(\"[reggieflag] \" .. line) end\n\t\tend\n\tend)()\n\t-- reggie: SyncPlayer only answers a request (a changed client could sync and seat anyone without asking)\n\tlocal reggieSyncPending, reggieSyncAsked = {}, {}\n\tgame:GetService(\"Players\").PlayerRemoving:Connect(function(p) reggieSyncPending[p] = nil; reggieSyncAsked[p] = nil end)\n\tSendRequest.OnServerEvent:Connect(function(sender, targetPlayer)\n"
+      },
+      {
+        "pattern": "\\\t\\\tActivateLocalUI:FireClient\\(targetPlayer,\\ sender\\.Name\\)\\\n\\\tend\\)\\\n\\\n\\\tSyncPlayer\\.OnServerEvent",
+        "with": "\t\tif targetPlayer == sender then return end\n\t\tlocal now = os.clock()\n\t\tif now - (reggieSyncAsked[sender] or 0) < 1 then return end\n\t\treggieSyncAsked[sender] = now\n\t\treggieSyncPending[targetPlayer] = reggieSyncPending[targetPlayer] or {}\n\t\treggieSyncPending[targetPlayer][sender] = now\n\t\tActivateLocalUI:FireClient(targetPlayer, sender.Name)\n\tend)\n\n\tSyncPlayer.OnServerEvent"
+      },
+      {
+        "pattern": "\\\t\\\tif\\ not\\ target\\ or\\ not\\ target:IsA\\(\"Player\"\\)\\ then\\ return\\ end\\\n\\\n\\\t\\\tlocal\\ sGui\\ =\\ sender:FindFirstChild",
+        "with": "\t\tif typeof(target) ~= \"Instance\" or not target:IsA(\"Player\") or target == sender then return end\n\t\tlocal asked = reggieSyncPending[sender] and reggieSyncPending[sender][target]\n\t\tif not asked then if _G.ReggieFlag then _G.ReggieFlag(sender, \"sync without a request\") end return end\n\t\tif os.clock() - asked > 1800 then return end\n\t\treggieSyncPending[sender][target] = nil\n\n\t\tlocal sGui = sender:FindFirstChild"
+      },
+      {
+        "pattern": "\\\t\\\tif\\ not\\ sGui\\ or\\ not\\ tGui\\ then\\ return\\ end\\\n",
+        "with": "\t\tif not sGui or not tGui then return end\n\t\tif sGui:FindFirstChild(target.Name) or tGui:FindFirstChild(sender.Name) then return end\n"
+      },
+      {
+        "pattern": "\\\tFluidEvent\\.OnServerEvent:Connect\\(function\\(player,\\ origin,\\ vel,\\ rayParams,\\ settings\\)\\\n\\\t\\\tFluidEvent:FireAllClients\\(origin,\\ vel,\\ rayParams,\\ settings\\)\\\n",
+        "with": "\tlocal reggieFluid = {}\n\tFluidEvent.OnServerEvent:Connect(function(player, origin, vel, rayParams, settings)\n\t\t-- reggie: checked and clamped (a changed client could send huge or endless shots to everyone), at most 20 a second\n\t\tif typeof(origin) ~= \"CFrame\" or typeof(vel) ~= \"Vector3\" or vel.Magnitude > 200 then if _G.ReggieFlag then _G.ReggieFlag(player, \"bad fluid shot\") end return end\n\t\tlocal now = os.clock()\n\t\tlocal b = reggieFluid[player]\n\t\tif not b or now - b.t > 1 then b = {t = now, n = 0}; reggieFluid[player] = b end\n\t\tb.n += 1\n\t\tif b.n > 20 then if b.n == 60 then if _G.ReggieFlag then _G.ReggieFlag(player, \"fluid flood\") end end return end\n\t\tlocal clean = nil\n\t\tif type(settings) == \"table\" then\n\t\t\tclean = {}\n\t\t\tif type(settings.Size) == \"number\" and settings.Size == settings.Size then clean.Size = math.clamp(settings.Size, 0.01, 3) end\n\t\t\tif type(settings.Lifetime) == \"number\" and settings.Lifetime == settings.Lifetime then clean.Lifetime = math.clamp(settings.Lifetime, 0, 60) end\n\t\t\tif typeof(settings.Color) == \"Color3\" then clean.Color = settings.Color end\n\t\t\tif typeof(settings.Material) == \"EnumItem\" and settings.Material.EnumType == Enum.Material then clean.Material = settings.Material end\n\t\tend\n\t\tif typeof(rayParams) ~= \"Instance\" then rayParams = player.Character end\n\t\tFluidEvent:FireAllClients(origin, vel, rayParams, clean)\n"
+      },
+      {
+        "pattern": "\\\t\\\tif\\ not\\ character\\ or\\ not\\ character:FindFirstChild\\(\"HumanoidRootPart\"\\)\\ then\\ return\\ end\\\n\\\n\\\t\\\t\\-\\-\\ New\\ Logic",
+        "with": "\t\tif not character or not character:FindFirstChild(\"HumanoidRootPart\") then return end\n\t\t-- reggie: only your own character or your bots (every client used to send one per animated character)\n\t\tif typeof(character) ~= \"Instance\" or not (character == player.Character or character.Name == player.Name .. \"Bot\" or character.Name == player.Name .. \"Bot2\") then return end\n\n\t\t-- New Logic"
+      }
+    ]
+  },
+  {
+    "why": "AnimationHandlerV4: PlayAnimation only on your own character or bots, 10 a second, no client IsBot/sync flags; AnimSpeed a number",
+    "select": "storage\\.AnimSpeed\\.OnServerInvoke\\ =\\ function\\(Playerrr,\\ NewSpeed\\)",
+    "expect": 1,
+    "cuts": [
+      {
+        "pattern": "storage\\.AnimSpeed\\.OnServerInvoke\\ =\\ function\\(Playerrr,\\ NewSpeed\\)\\\n",
+        "with": "storage.AnimSpeed.OnServerInvoke = function(Playerrr, NewSpeed)\n\tif type(NewSpeed) ~= \"number\" or NewSpeed ~= NewSpeed then if _G.ReggieFlag then _G.ReggieFlag(Playerrr, \"bad animation speed\") end return end\n"
+      },
+      {
+        "pattern": "\\\tif\\ handler:IsA\\(\"RemoteFunction\"\\)\\ then\\\n\\\t\\\thandler\\.OnServerInvoke\\ =\\ function\\(\\.\\.\\.\\)\\\n\\\t\\\t\\\treturn\\ v\\(\\.\\.\\.\\)\\\n\\\t\\\tend\\\n",
+        "with": "\tif handler:IsA(\"RemoteFunction\") and i == \"PlayAnimation\" then\n\t\t-- reggie: a changed client could play animations on anyone (and pile up animation scripts for every client)\n\t\tlocal last = {}\n\t\tgame:GetService(\"Players\").PlayerRemoving:Connect(function(p) last[p] = nil end)\n\t\thandler.OnServerInvoke = function(p, seq, character, _isBot, botName)\n\t\t\tlocal now = os.clock()\n\t\t\tif now - (last[p] or 0) < 0.1 then return end\n\t\t\tlast[p] = now\n\t\t\tif typeof(character) ~= \"Instance\" or not (character == p.Character or character == workspace:FindFirstChild(p.Name .. \"Bot\") or character == workspace:FindFirstChild(p.Name .. \"Bot2\")) then\n\t\t\t\tif typeof(character) == \"Instance\" and character:FindFirstChildOfClass(\"Humanoid\") then if _G.ReggieFlag then _G.ReggieFlag(p, \"animated someone else\") end end\n\t\t\t\treturn\n\t\t\tend\n\t\t\tif type(seq) ~= \"string\" and not (typeof(seq) == \"Instance\" and seq:IsA(\"KeyframeSequence\")) then if _G.ReggieFlag then _G.ReggieFlag(p, \"bad animation\") end return end\n\t\t\treturn v(p, seq, character, nil, type(botName) == \"string\" and botName or nil)\n\t\tend\n\telseif handler:IsA(\"RemoteFunction\") then\n\t\thandler.OnServerInvoke = function(...)\n\t\t\treturn v(...)\n\t\tend\n"
+      }
+    ]
+  },
+  {
+    "why": "AM: StopAnimationOnHumanoid only for your own character, bots or synced partners",
+    "select": "function\\ Animator\\.StopAnimationOnHumanoid\\(player,humanoid\\)",
+    "expect": 1,
+    "cuts": [
+      {
+        "pattern": "function\\ Animator\\.StopAnimationOnHumanoid\\(player,humanoid\\)\\\n",
+        "with": "function Animator.StopAnimationOnHumanoid(player,humanoid)\n\t-- reggie: a changed client could stop anyone's animation and remove their seat\n\tif typeof(humanoid) ~= \"Instance\" or not humanoid:IsA(\"Humanoid\") then return end\n\tlocal c = humanoid.Parent\n\tlocal syncs = player:FindFirstChild(\"PlayerGui\") and player.PlayerGui:FindFirstChild(\"Syncs\")\n\tif not c or not (c == player.Character or c.Name == player.Name .. \"Bot\" or c.Name == player.Name .. \"Bot2\" or (syncs and syncs:FindFirstChild(c.Name))) then return end\n"
+      }
+    ]
+  },
+  {
+    "why": "Tweener: ChangeSpeed only for your own animation, your bots' or a synced partner's; NaN refused",
+    "select": "\\-\\-TWEENER",
+    "expect": 1,
+    "cuts": [
+      {
+        "pattern": "script\\.Parent\\.ChangeSpeed\\.OnServerEvent:connect\\(function\\(player,newspeed\\)\\\n\\\tif\\ tonumber\\(newspeed\\)\\ ==\\ nil\\ then\\\n\\\t\\\treturn\\\n\\\tend\\\n\\\tnewspeed\\ =\\ tonumber\\(newspeed\\)\\\n",
+        "with": "script.Parent.ChangeSpeed.OnServerEvent:connect(function(player,newspeed)\n\tif tonumber(newspeed) == nil then\n\t\treturn\n\tend\n\tnewspeed = tonumber(newspeed)\n\tif newspeed ~= newspeed then return end\n\t-- reggie: a changed client could change anyone's animation speed\n\tlocal target = script.Parent:FindFirstChild(\"Target\") and script.Parent.Target.Value\n\tlocal syncs = player:FindFirstChild(\"PlayerGui\") and player.PlayerGui:FindFirstChild(\"Syncs\")\n\tif not target or not (target == player.Character or target.Name == player.Name .. \"Bot\" or target.Name == player.Name .. \"Bot2\" or (syncs and syncs:FindFirstChild(target.Name))) then return end\n"
+      }
+    ]
+  },
+  {
+    "why": "CollarUIManager: CollarPlayer only answers a request (SendRequest records it, once a second)",
+    "select": "events\\.CollarPlayer\\.OnServerEvent:Connect\\(function\\(victim,\\ owner\\)",
+    "expect": 1,
+    "cuts": [
+      {
+        "pattern": "events\\.SendRequest\\.OnServerEvent:Connect\\(function\\(player,\\ target\\)\\\n\\\tprint\\(\"Filtering\\ a\\ request\\ to\\ the\\ player\"\\)\\\n\\\tevents\\.ActivateLocalUI:FireClient\\(target,\\ player\\.Name\\)\\\nend\\)\\\n\\\nevents\\.CollarPlayer\\.OnServerEvent:Connect\\(function\\(victim,\\ owner\\)\\\n\\\tcollar\\.MakeCollar\\(owner,\\ victim\\)\\\nend\\)",
+        "with": "-- reggie: a collar only answers a request (a changed client could collar itself to anyone, or spam requests)\nlocal pending, asked = {}, {}\ngame:GetService(\"Players\").PlayerRemoving:Connect(function(p) pending[p] = nil; asked[p] = nil end)\nevents.SendRequest.OnServerEvent:Connect(function(player, target)\n\tif typeof(target) ~= \"Instance\" or not target:IsA(\"Player\") or target == player then return end\n\tlocal now = os.clock()\n\tif now - (asked[player] or 0) < 1 then return end\n\tasked[player] = now\n\tpending[target] = pending[target] or {}\n\tpending[target][player] = now\n\tevents.ActivateLocalUI:FireClient(target, player.Name)\nend)\n\nevents.CollarPlayer.OnServerEvent:Connect(function(victim, owner)\n\tif typeof(owner) ~= \"Instance\" or not owner:IsA(\"Player\") or owner == victim then return end\n\tlocal t = pending[victim] and pending[victim][owner]\n\tif not t then if _G.ReggieFlag then _G.ReggieFlag(victim, \"collar without a request\") end return end\n\tif os.clock() - t > 60 then return end\n\tpending[victim][owner] = nil\n\tcollar.MakeCollar(owner, victim)\nend)"
+      }
+    ]
+  },
+  {
+    "why": "morph remote script.Parent.Rem: only its wearer",
+    "select": "script\\.Parent\\.Rem\\.OnServerEvent:Connect\\(function\\(plr,state\\)",
+    "expect": 71,
+    "cuts": [
+      {
+        "pattern": "script\\.Parent\\.Rem\\.OnServerEvent:Connect\\(function\\(plr,state\\)\\n",
+        "with": "script.Parent.Rem.OnServerEvent:Connect(function(plr,state)\n\tdo -- reggie: only the player wearing this morph (or their bots); a changed client could set anyone's\n\t\tlocal c = script.Parent\n\t\twhile c and not c:FindFirstChildOfClass(\"Humanoid\") do c = c.Parent end\n\t\tif not c or not (c == plr.Character or c.Name == plr.Name .. \"Bot\" or c.Name == plr.Name .. \"Bot2\") then if _G.ReggieFlag then _G.ReggieFlag(plr, \"changed someone else's morph\") end return end\n\tend\n"
+      }
+    ]
+  },
+  {
+    "why": "morph remote script.Parent.Remote: only its wearer",
+    "select": "script\\.Parent\\.Remote\\.OnServerEvent:Connect\\(function\\(plr,state\\)",
+    "expect": 24,
+    "cuts": [
+      {
+        "pattern": "script\\.Parent\\.Remote\\.OnServerEvent:Connect\\(function\\(plr,state\\)\\n",
+        "with": "script.Parent.Remote.OnServerEvent:Connect(function(plr,state)\n\tdo -- reggie: only the player wearing this morph (or their bots); a changed client could set anyone's\n\t\tlocal c = script.Parent\n\t\twhile c and not c:FindFirstChildOfClass(\"Humanoid\") do c = c.Parent end\n\t\tif not c or not (c == plr.Character or c.Name == plr.Name .. \"Bot\" or c.Name == plr.Name .. \"Bot2\") then if _G.ReggieFlag then _G.ReggieFlag(plr, \"changed someone else's morph\") end return end\n\tend\n"
+      }
+    ]
+  },
+  {
+    "why": "morph remote script.Parent.Rem2: only its wearer",
+    "select": "script\\.Parent\\.Rem2\\.OnServerEvent:Connect\\(function\\(plr,state\\)",
+    "expect": 8,
+    "cuts": [
+      {
+        "pattern": "script\\.Parent\\.Rem2\\.OnServerEvent:Connect\\(function\\(plr,state\\)\\n",
+        "with": "script.Parent.Rem2.OnServerEvent:Connect(function(plr,state)\n\tdo -- reggie: only the player wearing this morph (or their bots); a changed client could set anyone's\n\t\tlocal c = script.Parent\n\t\twhile c and not c:FindFirstChildOfClass(\"Humanoid\") do c = c.Parent end\n\t\tif not c or not (c == plr.Character or c.Name == plr.Name .. \"Bot\" or c.Name == plr.Name .. \"Bot2\") then if _G.ReggieFlag then _G.ReggieFlag(plr, \"changed someone else's morph\") end return end\n\tend\n"
+      }
+    ]
+  },
+  {
+    "why": "morph remote remoteEvent: only its wearer",
+    "select": "remoteEvent\\.OnServerEvent:Connect\\(function\\(plr,\\ event\\)",
+    "expect": 7,
+    "cuts": [
+      {
+        "pattern": "remoteEvent\\.OnServerEvent:Connect\\(function\\(plr,\\ event\\)\\n",
+        "with": "remoteEvent.OnServerEvent:Connect(function(plr, event)\n\tdo -- reggie: only the player wearing this morph (or their bots); a changed client could set anyone's\n\t\tlocal c = script.Parent\n\t\twhile c and not c:FindFirstChildOfClass(\"Humanoid\") do c = c.Parent end\n\t\tif not c or not (c == plr.Character or c.Name == plr.Name .. \"Bot\" or c.Name == plr.Name .. \"Bot2\") then if _G.ReggieFlag then _G.ReggieFlag(plr, \"changed someone else's morph\") end return end\n\tend\n"
+      }
+    ]
+  },
+  {
+    "why": "morph remote script.Parent.Rem0: only its wearer",
+    "select": "script\\.Parent\\.Rem0\\.OnServerEvent:Connect\\(function\\(plr,state\\)",
+    "expect": 2,
+    "cuts": [
+      {
+        "pattern": "script\\.Parent\\.Rem0\\.OnServerEvent:Connect\\(function\\(plr,state\\)\\n",
+        "with": "script.Parent.Rem0.OnServerEvent:Connect(function(plr,state)\n\tdo -- reggie: only the player wearing this morph (or their bots); a changed client could set anyone's\n\t\tlocal c = script.Parent\n\t\twhile c and not c:FindFirstChildOfClass(\"Humanoid\") do c = c.Parent end\n\t\tif not c or not (c == plr.Character or c.Name == plr.Name .. \"Bot\" or c.Name == plr.Name .. \"Bot2\") then if _G.ReggieFlag then _G.ReggieFlag(plr, \"changed someone else's morph\") end return end\n\tend\n"
+      }
+    ]
+  },
+  {
+    "why": "morph remote script.Parent.Rem: only its wearer",
+    "select": "script\\.Parent\\.Rem\\.OnServerEvent:Connect\\(function\\(plr,\\ state\\)",
+    "expect": 2,
+    "cuts": [
+      {
+        "pattern": "script\\.Parent\\.Rem\\.OnServerEvent:Connect\\(function\\(plr,\\ state\\)\\n",
+        "with": "script.Parent.Rem.OnServerEvent:Connect(function(plr, state)\n\tdo -- reggie: only the player wearing this morph (or their bots); a changed client could set anyone's\n\t\tlocal c = script.Parent\n\t\twhile c and not c:FindFirstChildOfClass(\"Humanoid\") do c = c.Parent end\n\t\tif not c or not (c == plr.Character or c.Name == plr.Name .. \"Bot\" or c.Name == plr.Name .. \"Bot2\") then if _G.ReggieFlag then _G.ReggieFlag(plr, \"changed someone else's morph\") end return end\n\tend\n"
+      }
+    ]
+  }
+]

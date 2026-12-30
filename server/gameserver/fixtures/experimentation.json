@@ -1,0 +1,2679 @@
+{
+ "meta": {
+  "projectId": 1,
+  "version": 16,
+  "publishedAt": 1790640061,
+  "platformType": "PcWasm",
+  "platformTypeId": 163
+ },
+ "layers": {
+  "Portal.MacUnifyKeyCodeMapping-1752599684": {
+   "experimentName": null,
+   "isAudienceSpecified": false,
+   "isAudienceMember": null,
+   "segment": 0,
+   "experimentVariant": "da39a3e",
+   "reassignedExperimentVariant": null,
+   "parameters": {
+    "programmaticExperimentVariantDistributionVariable": 1,
+    "FFlagMacUnifyKeyCodeMapping": "true"
+   },
+   "primaryUnit": "userid",
+   "holdoutGroupExperimentName": null
+  },
+  "AvatarMarketplace.TimedOption": {
+   "experimentName": null,
+   "isAudienceSpecified": false,
+   "isAudienceMember": null,
+   "segment": 0,
+   "experimentVariant": "da39a3e",
+   "reassignedExperimentVariant": null,
+   "parameters": {
+    "FFlagAXDurablesFooter2": true,
+    "FFlagAXDurablesFooterWithPermanent": true
+   },
+   "primaryUnit": "userid",
+   "holdoutGroupExperimentName": null
+  },
+  "Social.SelfProfileView": {
+   "experimentName": null,
+   "isAudienceSpecified": false,
+   "isAudienceMember": null,
+   "segment": 0,
+   "experimentVariant": "da39a3e",
+   "reassignedExperimentVariant": null,
+   "parameters": {
+    "dn_tooltip_enabled": true,
+    "generatedExperimentVariantDistributionVariable": 0,
+    "FFlagProfilePlatformEnableEditAvatar": true,
+    "programmaticExperimentVariantDistributionVariable": 1,
+    "FFlagProfilePlatformEnableEditAppearanceMenu": "true"
+   },
+   "primaryUnit": "userid",
+   "holdoutGroupExperimentName": null
+  },
+  "Social.ProfilePeekView": {
+   "experimentName": null,
+   "isAudienceSpecified": false,
+   "isAudienceMember": null,
+   "segment": 0,
+   "experimentVariant": "da39a3e",
+   "reassignedExperimentVariant": null,
+   "parameters": {
+    "mutual_friends_names_enabled": true,
+    "mutualFriendsListEnabled": true,
+    "sortCurrentlyWearingVariant": "priceDecreasing",
+    "profileRepositionEnabled": true,
+    "generatedExperimentVariantDistributionVariable": 1,
+    "FFlagProfilePlatformEnableClickToCopyUsername": true,
+    "FFlagProfilePlatformEnableChipSocialRow_v6": true,
+    "FFlagProfilePlatformNewAboutSection_v9": true,
+    "emoteVariant": "EmoteWheel",
+    "FFlagProfilePlatformNewProfileHeader_v4": true,
+    "FFlagUserTileShowBadges": true,
+    "FFlagProfilePlatformAddCurrentlyPlaying_V4": true,
+    "FFlagProfilePlatformAboutBeforeActionClient": true,
+    "FFlagProfilePlatformCTAsRefactor_V3": true,
+    "FFlagProfilePlatformEnableUnlockChat_V2": true,
+    "addUnlockChatVariant": "UnlockChatPossible",
+    "transferRobuxCtaVariant": "PrimaryActionPossible",
+    "moveAddTrustedFriendCTAToPrimaryForNonFriends": true,
+    "FFlagProfilePlatformPresenceStoreMigration_v1": true,
+    "FFlagSocialExperienceJoinPresenceStoreMigration_v1": true,
+    "FFlagProfilePlatformEnableUserFollow": true
+   },
+   "primaryUnit": "userid",
+   "holdoutGroupExperimentName": null
+  },
+  "Moments.Profile": {
+   "experimentName": null,
+   "isAudienceSpecified": false,
+   "isAudienceMember": null,
+   "segment": 0,
+   "experimentVariant": "da39a3e",
+   "reassignedExperimentVariant": null,
+   "parameters": {},
+   "primaryUnit": "userid",
+   "holdoutGroupExperimentName": null
+  },
+  "UIEcosystem.User": {
+   "experimentName": null,
+   "isAudienceSpecified": false,
+   "isAudienceMember": null,
+   "segment": 0,
+   "experimentVariant": "da39a3e",
+   "reassignedExperimentVariant": null,
+   "parameters": {},
+   "primaryUnit": "userid",
+   "holdoutGroupExperimentName": null
+  },
+  "Safety.Identity.FAEHandOff.V1": {
+   "experimentName": null,
+   "isAudienceSpecified": false,
+   "isAudienceMember": null,
+   "segment": 0,
+   "experimentVariant": "da39a3e",
+   "reassignedExperimentVariant": null,
+   "parameters": {},
+   "primaryUnit": "userid",
+   "holdoutGroupExperimentName": null
+  },
+  "HarmonyExposure": {
+   "experimentName": "HarmonyDFTTStepsV3iOS",
+   "isAudienceSpecified": true,
+   "isAudienceMember": false,
+   "segment": 0,
+   "experimentVariant": "da39a3e",
+   "reassignedExperimentVariant": null,
+   "parameters": {},
+   "primaryUnit": "userid",
+   "holdoutGroupExperimentName": null
+  },
+  "Portal.RM3Tier0VisualFilterHoldout-Q22026-1777312263": {
+   "experimentName": null,
+   "isAudienceSpecified": false,
+   "isAudienceMember": null,
+   "segment": 0,
+   "experimentVariant": "da39a3e",
+   "reassignedExperimentVariant": null,
+   "parameters": {},
+   "primaryUnit": "userid",
+   "holdoutGroupExperimentName": null
+  },
+  "Economy.MonetizationProducts.Offer5": {
+   "experimentName": "DeveloperMonetization.OfferWIthMaxNotificationExposure",
+   "isAudienceSpecified": false,
+   "isAudienceMember": true,
+   "segment": 0,
+   "experimentVariant": "b1447ef",
+   "reassignedExperimentVariant": null,
+   "parameters": {
+    "generatedExperimentVariantDistributionVariable": 0,
+    "FIntInExperienceOffersNotificationMaxExposureCount": 3
+   },
+   "primaryUnit": "userid",
+   "holdoutGroupExperimentName": null
+  },
+  "Portal.AppLazyLoadingSwitchRouter-1748983083": {
+   "experimentName": null,
+   "isAudienceSpecified": false,
+   "isAudienceMember": null,
+   "segment": 0,
+   "experimentVariant": "da39a3e",
+   "reassignedExperimentVariant": null,
+   "parameters": {},
+   "primaryUnit": "userid",
+   "holdoutGroupExperimentName": null
+  },
+  "Portal.FastClusterToolsOptimizationNov24-1764027935": {
+   "experimentName": null,
+   "isAudienceSpecified": false,
+   "isAudienceMember": null,
+   "segment": 0,
+   "experimentVariant": "da39a3e",
+   "reassignedExperimentVariant": null,
+   "parameters": {},
+   "primaryUnit": "userid",
+   "holdoutGroupExperimentName": null
+  },
+  "Portal.User.Communication.HiddenMessages.RateLimit-1775081705": {
+   "experimentName": null,
+   "isAudienceSpecified": false,
+   "isAudienceMember": null,
+   "segment": 0,
+   "experimentVariant": "da39a3e",
+   "reassignedExperimentVariant": null,
+   "parameters": {
+    "programmaticExperimentVariantDistributionVariable": 1,
+    "DFFlagTextChatUserMessageIntentRaisedLimitEnabled": "true"
+   },
+   "primaryUnit": "userid",
+   "holdoutGroupExperimentName": null
+  },
+  "Ads.RewardedAds.Client.ShowAd": {
+   "experimentName": "Ads.RewardedAds.2026Q3.ShowAdMemoryCheck",
+   "isAudienceSpecified": false,
+   "isAudienceMember": true,
+   "segment": 0,
+   "experimentVariant": "1de6301",
+   "reassignedExperimentVariant": null,
+   "parameters": {
+    "programmaticExperimentVariantDistributionVariable": 0,
+    "FFlagExperimentShowRewardedAdOnLowMemoryAnyway": "false"
+   },
+   "primaryUnit": "userid",
+   "holdoutGroupExperimentName": null
+  },
+  "Economy.DevMoney.InExperienceShops.ClientAndFrontend": {
+   "experimentName": null,
+   "isAudienceSpecified": false,
+   "isAudienceMember": null,
+   "segment": 0,
+   "experimentVariant": "da39a3e",
+   "reassignedExperimentVariant": null,
+   "parameters": {},
+   "primaryUnit": "userid",
+   "holdoutGroupExperimentName": null
+  },
+  "Engine.System.MemoryOptimization.UserID": {
+   "experimentName": null,
+   "isAudienceSpecified": false,
+   "isAudienceMember": null,
+   "segment": 0,
+   "experimentVariant": "da39a3e",
+   "reassignedExperimentVariant": null,
+   "parameters": {},
+   "primaryUnit": "userid",
+   "holdoutGroupExperimentName": null
+  },
+  "Portal.DisplayWakeLock2-1787686032": {
+   "experimentName": null,
+   "isAudienceSpecified": false,
+   "isAudienceMember": null,
+   "segment": 0,
+   "experimentVariant": "da39a3e",
+   "reassignedExperimentVariant": null,
+   "parameters": {},
+   "primaryUnit": "userid",
+   "holdoutGroupExperimentName": null
+  },
+  "Social.ContactList": {
+   "experimentName": null,
+   "isAudienceSpecified": false,
+   "isAudienceMember": null,
+   "segment": 0,
+   "experimentVariant": "da39a3e",
+   "reassignedExperimentVariant": null,
+   "parameters": {
+    "show_new_ci_ui": true
+   },
+   "primaryUnit": "userid",
+   "holdoutGroupExperimentName": null
+  },
+  "Portal.SetAnimationParallelMultiSubmitBatchSizeToOne-1791914020": {
+   "experimentName": null,
+   "isAudienceSpecified": false,
+   "isAudienceMember": null,
+   "segment": 0,
+   "experimentVariant": "da39a3e",
+   "reassignedExperimentVariant": null,
+   "parameters": {},
+   "primaryUnit": "userid",
+   "holdoutGroupExperimentName": null
+  },
+  "Party.PartyLobbyPage": {
+   "experimentName": null,
+   "isAudienceSpecified": false,
+   "isAudienceMember": null,
+   "segment": 0,
+   "experimentVariant": "da39a3e",
+   "reassignedExperimentVariant": null,
+   "parameters": {
+    "generatedExperimentVariantDistributionVariable": 1,
+    "FFlagSquadsPresenceStoreMigration": true
+   },
+   "primaryUnit": "userid",
+   "holdoutGroupExperimentName": null
+  },
+  "Portal.OpenUserLuaProfileFromEDP_V3-1757006083": {
+   "experimentName": null,
+   "isAudienceSpecified": false,
+   "isAudienceMember": null,
+   "segment": 0,
+   "experimentVariant": "da39a3e",
+   "reassignedExperimentVariant": null,
+   "parameters": {},
+   "primaryUnit": "userid",
+   "holdoutGroupExperimentName": null
+  },
+  "UserSafety.SafetyDashboard.UserID": {
+   "experimentName": null,
+   "isAudienceSpecified": false,
+   "isAudienceMember": null,
+   "segment": 0,
+   "experimentVariant": "da39a3e",
+   "reassignedExperimentVariant": null,
+   "parameters": {
+    "generatedExperimentVariantDistributionVariable": 1,
+    "EnableReportInbox": true,
+    "FFlagEnableReportInbox": true
+   },
+   "primaryUnit": "userid",
+   "holdoutGroupExperimentName": null
+  },
+  "Portal.VideoPlaybackManagerWithEarlyServiceShutdownHandling-1758059695": {
+   "experimentName": null,
+   "isAudienceSpecified": false,
+   "isAudienceMember": null,
+   "segment": 0,
+   "experimentVariant": "da39a3e",
+   "reassignedExperimentVariant": null,
+   "parameters": {},
+   "primaryUnit": "userid",
+   "holdoutGroupExperimentName": null
+  },
+  "Portal.Safety.InGameMenu.RedesignExperimentV2-1782252231": {
+   "experimentName": null,
+   "isAudienceSpecified": false,
+   "isAudienceMember": null,
+   "segment": 0,
+   "experimentVariant": "da39a3e",
+   "reassignedExperimentVariant": null,
+   "parameters": {
+    "programmaticExperimentVariantDistributionVariable": 1,
+    "FFlagSwitchOverToAbuseReportMenuV2": "true",
+    "FFlagAbuseReportMenuV2": "true"
+   },
+   "primaryUnit": "userid",
+   "holdoutGroupExperimentName": null
+  },
+  "Party.Chat.Performance": {
+   "experimentName": null,
+   "isAudienceSpecified": false,
+   "isAudienceMember": null,
+   "segment": 0,
+   "experimentVariant": "da39a3e",
+   "reassignedExperimentVariant": null,
+   "parameters": {
+    "generatedExperimentVariantDistributionVariable": 1,
+    "FFlagAppChatRemoveUserProfileTitles2": "true"
+   },
+   "primaryUnit": "userid",
+   "holdoutGroupExperimentName": null
+  },
+  "UniversalApp.KidsTheme": {
+   "experimentName": null,
+   "isAudienceSpecified": false,
+   "isAudienceMember": null,
+   "segment": 0,
+   "experimentVariant": "da39a3e",
+   "reassignedExperimentVariant": null,
+   "parameters": {},
+   "primaryUnit": "userid",
+   "holdoutGroupExperimentName": null
+  },
+  "Social.AppChat": {
+   "experimentName": null,
+   "isAudienceSpecified": false,
+   "isAudienceMember": null,
+   "segment": 0,
+   "experimentVariant": "da39a3e",
+   "reassignedExperimentVariant": null,
+   "parameters": {},
+   "primaryUnit": "userid",
+   "holdoutGroupExperimentName": null
+  },
+  "Moments.Comments": {
+   "experimentName": null,
+   "isAudienceSpecified": false,
+   "isAudienceMember": null,
+   "segment": 0,
+   "experimentVariant": "da39a3e",
+   "reassignedExperimentVariant": null,
+   "parameters": {},
+   "primaryUnit": "userid",
+   "holdoutGroupExperimentName": null
+  },
+  "Experience.Menu.Settings.Exposure": {
+   "experimentName": null,
+   "isAudienceSpecified": false,
+   "isAudienceMember": null,
+   "segment": 0,
+   "experimentVariant": "da39a3e",
+   "reassignedExperimentVariant": null,
+   "parameters": {},
+   "primaryUnit": "userid",
+   "holdoutGroupExperimentName": null
+  },
+  "Social.Presence.Frontend": {
+   "experimentName": null,
+   "isAudienceSpecified": false,
+   "isAudienceMember": null,
+   "segment": 0,
+   "experimentVariant": "da39a3e",
+   "reassignedExperimentVariant": null,
+   "parameters": {
+    "generatedExperimentVariantDistributionVariable": 0,
+    "receive_rtn_from_our": true,
+    "FFlagUsePresenceDataFromRtn": true
+   },
+   "primaryUnit": "userid",
+   "holdoutGroupExperimentName": null
+  },
+  "Experience.Menu.VR": {
+   "experimentName": null,
+   "isAudienceSpecified": false,
+   "isAudienceMember": null,
+   "segment": 0,
+   "experimentVariant": "da39a3e",
+   "reassignedExperimentVariant": null,
+   "parameters": {},
+   "primaryUnit": "userid",
+   "holdoutGroupExperimentName": null
+  },
+  "Moments.Feed.CreatorAttribution": {
+   "experimentName": null,
+   "isAudienceSpecified": false,
+   "isAudienceMember": null,
+   "segment": 0,
+   "experimentVariant": "da39a3e",
+   "reassignedExperimentVariant": null,
+   "parameters": {},
+   "primaryUnit": "userid",
+   "holdoutGroupExperimentName": null
+  },
+  "LuauGC": {
+   "experimentName": null,
+   "isAudienceSpecified": false,
+   "isAudienceMember": null,
+   "segment": 0,
+   "experimentVariant": "da39a3e",
+   "reassignedExperimentVariant": null,
+   "parameters": {},
+   "primaryUnit": "userid",
+   "holdoutGroupExperimentName": null
+  },
+  "AvatarExperience.UA.SearchView": {
+   "experimentName": "Economy Marketplace 2026 H2 Holdout",
+   "isAudienceSpecified": false,
+   "isAudienceMember": null,
+   "segment": -1,
+   "experimentVariant": "da39a3e",
+   "reassignedExperimentVariant": null,
+   "parameters": {},
+   "primaryUnit": "userid",
+   "holdoutGroupExperimentName": "Economy Marketplace 2026 H2 Holdout"
+  },
+  "Engine.Telemetry": {
+   "experimentName": null,
+   "isAudienceSpecified": false,
+   "isAudienceMember": null,
+   "segment": 0,
+   "experimentVariant": "da39a3e",
+   "reassignedExperimentVariant": null,
+   "parameters": {},
+   "primaryUnit": "userid",
+   "holdoutGroupExperimentName": null
+  },
+  "Portal.JoinTime_WithoutOptAll-1748372105": {
+   "experimentName": null,
+   "isAudienceSpecified": false,
+   "isAudienceMember": null,
+   "segment": 0,
+   "experimentVariant": "da39a3e",
+   "reassignedExperimentVariant": null,
+   "parameters": {},
+   "primaryUnit": "userid",
+   "holdoutGroupExperimentName": null
+  },
+  "SearchDiscover.DiscoverPage.UX": {
+   "experimentName": "Discovery.Holdout.2026.H2",
+   "isAudienceSpecified": false,
+   "isAudienceMember": null,
+   "segment": -1,
+   "experimentVariant": "da39a3e",
+   "reassignedExperimentVariant": null,
+   "parameters": {
+    "generatedExperimentVariantDistributionVariable": 1,
+    "FFlagLuaAppChartsAppUseHoverTile": true
+   },
+   "primaryUnit": "userid",
+   "holdoutGroupExperimentName": "Discovery.Holdout.2026.H2"
+  },
+  "P13N.TopCharts.ChartsMigration": {
+   "experimentName": null,
+   "isAudienceSpecified": false,
+   "isAudienceMember": null,
+   "segment": 0,
+   "experimentVariant": "da39a3e",
+   "reassignedExperimentVariant": null,
+   "parameters": {},
+   "primaryUnit": "userid",
+   "holdoutGroupExperimentName": null
+  },
+  "Party.ConversationPage": {
+   "experimentName": null,
+   "isAudienceSpecified": false,
+   "isAudienceMember": null,
+   "segment": 0,
+   "experimentVariant": "da39a3e",
+   "reassignedExperimentVariant": null,
+   "parameters": {
+    "programmaticExperimentVariantDistributionVariable": 1,
+    "FFlagAppChatBlueSentBubblesIxpEnabled": "true",
+    "FFlagAppChatBlueSentBubbles": "true",
+    "generatedExperimentVariantDistributionVariable": 1,
+    "ChatabilityVariant": "TREATMENT"
+   },
+   "primaryUnit": "userid",
+   "holdoutGroupExperimentName": null
+  },
+  "Party.ChatMembersPage": {
+   "experimentName": null,
+   "isAudienceSpecified": false,
+   "isAudienceMember": null,
+   "segment": 0,
+   "experimentVariant": "da39a3e",
+   "reassignedExperimentVariant": null,
+   "parameters": {},
+   "primaryUnit": "userid",
+   "holdoutGroupExperimentName": null
+  },
+  "ExperienceChat.MessageHistory": {
+   "experimentName": null,
+   "isAudienceSpecified": false,
+   "isAudienceMember": null,
+   "segment": 0,
+   "experimentVariant": "da39a3e",
+   "reassignedExperimentVariant": null,
+   "parameters": {},
+   "primaryUnit": "userid",
+   "holdoutGroupExperimentName": null
+  },
+  "Social.CommunityProfileView": {
+   "experimentName": null,
+   "isAudienceSpecified": false,
+   "isAudienceMember": null,
+   "segment": 0,
+   "experimentVariant": "da39a3e",
+   "reassignedExperimentVariant": null,
+   "parameters": {
+    "enableCommunityProfilePage": true,
+    "FFlagProfilePlatformEnableCoverPhotoPeekViewFix_v2": true,
+    "programmaticExperimentVariantDistributionVariable": 1,
+    "FFlagAddEventsToCommunityProfile": "true"
+   },
+   "primaryUnit": "userid",
+   "holdoutGroupExperimentName": null
+  },
+  "Engine.Voice.Exposure.1": {
+   "experimentName": null,
+   "isAudienceSpecified": false,
+   "isAudienceMember": null,
+   "segment": 0,
+   "experimentVariant": "da39a3e",
+   "reassignedExperimentVariant": null,
+   "parameters": {
+    "generatedExperimentVariantDistributionVariable": 1,
+    "FIntVoiceWebrtcNeteqMaxPackets": 200,
+    "FFlagWebRtcBackgroundNoiseGenerationSkipped": true,
+    "FFlagVoiceWebrtcNeteqMaxPacketsEnable": false,
+    "FFlagEngineVoiceChatClientRewriteIxpEnabled": true
+   },
+   "primaryUnit": "userid",
+   "holdoutGroupExperimentName": null
+  },
+  "PlayerApp.DevStoreSeeAllPage.Exposure": {
+   "experimentName": null,
+   "isAudienceSpecified": false,
+   "isAudienceMember": null,
+   "segment": 0,
+   "experimentVariant": "da39a3e",
+   "reassignedExperimentVariant": null,
+   "parameters": {},
+   "primaryUnit": "userid",
+   "holdoutGroupExperimentName": null
+  },
+  "Safety.AbuseReportDialog": {
+   "experimentName": null,
+   "isAudienceSpecified": false,
+   "isAudienceMember": null,
+   "segment": 0,
+   "experimentVariant": "da39a3e",
+   "reassignedExperimentVariant": null,
+   "parameters": {
+    "generatedExperimentVariantDistributionVariable": 0,
+    "enableARDialog": true,
+    "FFlagEnableDynamicReportV2ForUserProfileReports3": true,
+    "content": ""
+   },
+   "primaryUnit": "userid",
+   "holdoutGroupExperimentName": null
+  },
+  "AvatarExperience.UA.ActionBarView": {
+   "experimentName": null,
+   "isAudienceSpecified": false,
+   "isAudienceMember": null,
+   "segment": 0,
+   "experimentVariant": "da39a3e",
+   "reassignedExperimentVariant": null,
+   "parameters": {},
+   "primaryUnit": "userid",
+   "holdoutGroupExperimentName": null
+  },
+  "Portal.VideoPlaybackManager-LoadCount6-1752168351": {
+   "experimentName": null,
+   "isAudienceSpecified": false,
+   "isAudienceMember": null,
+   "segment": 0,
+   "experimentVariant": "da39a3e",
+   "reassignedExperimentVariant": null,
+   "parameters": {},
+   "primaryUnit": "userid",
+   "holdoutGroupExperimentName": null
+  },
+  "PlayerApp.GameDetailsPage.Exposure": {
+   "experimentName": "Discovery.App.ExperienceDetails.SDUI.Console",
+   "isAudienceSpecified": true,
+   "isAudienceMember": false,
+   "segment": 0,
+   "experimentVariant": "da39a3e",
+   "reassignedExperimentVariant": null,
+   "parameters": {
+    "IsShowContainsStrongLanguageWarningEnabled": true,
+    "variant": "Treatment1",
+    "ShowSingleColumnDesktop": true,
+    "IsMediaFirstInSingleColumn": true,
+    "ShowSingleColumnDesktopAcrossPlatforms": true,
+    "ClipMediaCarouselFrameTablet": true,
+    "generatedExperimentVariantDistributionVariable": 0,
+    "FFlagCreatorSubtitleNavigationIXPEnabled": true,
+    "FFlagEnableCreatorSubtitleNavigation_v2": true,
+    "showMigratedExperienceCarousel": true,
+    "showSongCarousel": true,
+    "MediaGalleryRedesignEnabled": true,
+    "shouldHydrateLegacy": true,
+    "shouldInterleaveSdui": true,
+    "IXPConfigs": {
+     "Rules": [
+      {
+       "Condition": "",
+       "Data": {
+        "SduiContext": {
+         "IsEdpActionModuleEnabled": "true",
+         "ActionModuleTreatment": "Treatment1"
+        }
+       }
+      }
+     ]
+    }
+   },
+   "primaryUnit": "userid",
+   "holdoutGroupExperimentName": null
+  },
+  "PlayerApp.SeeAll.UX": {
+   "experimentName": "Accounts.AccountManagement.ParentExperienceApprovals.V1",
+   "isAudienceSpecified": true,
+   "isAudienceMember": false,
+   "segment": 0,
+   "experimentVariant": "da39a3e",
+   "reassignedExperimentVariant": null,
+   "parameters": {},
+   "primaryUnit": "userid",
+   "holdoutGroupExperimentName": null
+  },
+  "Engine.Rendering.TextureStreaming": {
+   "experimentName": null,
+   "isAudienceSpecified": false,
+   "isAudienceMember": null,
+   "segment": 0,
+   "experimentVariant": "da39a3e",
+   "reassignedExperimentVariant": null,
+   "parameters": {},
+   "primaryUnit": "userid",
+   "holdoutGroupExperimentName": null
+  },
+  "Portal.FFlagAndroidEnableFlushingTelemetryV1Events_IXPExperimentName2-1795481396": {
+   "experimentName": null,
+   "isAudienceSpecified": false,
+   "isAudienceMember": null,
+   "segment": 0,
+   "experimentVariant": "da39a3e",
+   "reassignedExperimentVariant": null,
+   "parameters": {},
+   "primaryUnit": "userid",
+   "holdoutGroupExperimentName": null
+  },
+  "Social.ConnectionsHub": {
+   "experimentName": null,
+   "isAudienceSpecified": false,
+   "isAudienceMember": null,
+   "segment": 0,
+   "experimentVariant": "da39a3e",
+   "reassignedExperimentVariant": null,
+   "parameters": {
+    "generatedExperimentVariantDistributionVariable": 2,
+    "FFlagFriendsPageUserListEnabled_v2": true,
+    "FFlagAddFriendsUserListEnabled_v2": true,
+    "FFlagFriendsPageViewBtnEnabled": true,
+    "FFlagFriendsPageViewBtnWidth": true,
+    "FFlagConnectionsHubLayerExposure": true
+   },
+   "primaryUnit": "userid",
+   "holdoutGroupExperimentName": null
+  },
+  "ExperienceChat.Performance": {
+   "experimentName": null,
+   "isAudienceSpecified": false,
+   "isAudienceMember": null,
+   "segment": 0,
+   "experimentVariant": "da39a3e",
+   "reassignedExperimentVariant": null,
+   "parameters": {
+    "generatedExperimentVariantDistributionVariable": 1,
+    "FFlagUnreduxLastInputTypeChanged": "true",
+    "FFlagExpChatUseVoiceParticipantsStore2": true,
+    "FFlagExpChatMemoBillboardGui": false,
+    "FFlagExpChatRemoveBubbleChatAppUserMessagesState": true,
+    "FFlagEnableLeaveGameUpsellEntrypoint": "false",
+    "FFlagExpChatUseAdorneeStoreV4": true,
+    "FFlagEnableChatMicPerfBinding": true,
+    "FFlagExpChatUseChannelTabsStore6": true
+   },
+   "primaryUnit": "userid",
+   "holdoutGroupExperimentName": null
+  },
+  "Party.LandingPage": {
+   "experimentName": null,
+   "isAudienceSpecified": false,
+   "isAudienceMember": null,
+   "segment": 0,
+   "experimentVariant": "da39a3e",
+   "reassignedExperimentVariant": null,
+   "parameters": {
+    "generatedExperimentVariantDistributionVariable": 1,
+    "FFlagAppChatPresenceStoreMigration_v1": true
+   },
+   "primaryUnit": "userid",
+   "holdoutGroupExperimentName": null
+  },
+  "PlayerApp.PlayButton.UX": {
+   "experimentName": "Discovery.Holdout.2026.H2",
+   "isAudienceSpecified": false,
+   "isAudienceMember": null,
+   "segment": -1,
+   "experimentVariant": "da39a3e",
+   "reassignedExperimentVariant": null,
+   "parameters": {
+    "HasUpdatedPlayButtons": true
+   },
+   "primaryUnit": "userid",
+   "holdoutGroupExperimentName": "Discovery.Holdout.2026.H2"
+  },
+  "PlayerApp.GridUI": {
+   "experimentName": null,
+   "isAudienceSpecified": false,
+   "isAudienceMember": null,
+   "segment": 0,
+   "experimentVariant": "da39a3e",
+   "reassignedExperimentVariant": null,
+   "parameters": {
+    "IsGameCollectionCarouselEnabled": true,
+    "IsGameCollectionGridEnabled": true,
+    "bucket": "enabled",
+    "IsPYMKCollectionCarouselEnabled": true,
+    "generatedExperimentVariantDistributionVariable": 2,
+    "IsUpdatedHeaderEnabled": true,
+    "IsDesktopScrollable": true,
+    "IsNewSortHeaderEnabled": true,
+    "IsCarouselHorizontalScrollEnabled": true,
+    "IsNewScrollArrowsEnabled": true
+   },
+   "primaryUnit": "userid",
+   "holdoutGroupExperimentName": null
+  },
+  "AvatarExperience.UA.Performance": {
+   "experimentName": null,
+   "isAudienceSpecified": false,
+   "isAudienceMember": null,
+   "segment": 0,
+   "experimentVariant": "da39a3e",
+   "reassignedExperimentVariant": null,
+   "parameters": {
+    "generatedExperimentVariantDistributionVariable": 1,
+    "FFlagAXPrefetchMarketplaceThumbnailsXPV4": true,
+    "FFlagAXPrefetchMarketplaceThumbnailsXPExposureV4": true
+   },
+   "primaryUnit": "userid",
+   "holdoutGroupExperimentName": null
+  },
+  "Social.AddFriendsPage": {
+   "experimentName": null,
+   "isAudienceSpecified": false,
+   "isAudienceMember": null,
+   "segment": 0,
+   "experimentVariant": "da39a3e",
+   "reassignedExperimentVariant": null,
+   "parameters": {
+    "show_add_friends_page_search_bar": true,
+    "add_friends_page_pymk_variant": "requestsTwoRows",
+    "treatment": "largerWindow",
+    "generatedExperimentVariantDistributionVariable": 2,
+    "FFlagAddFriendsBannersNewUI_exp": true,
+    "FFlagAddFriendsOldIconForChannelsVariant_exp": true,
+    "FFlagAddFriendsCINewIcon_exp": true,
+    "FFlagAddFriendsPageHighlightUnseenRequests_v3": true,
+    "FFlagAddFriendsPageUseSections_v3": true,
+    "FFlagAddFriendsPresenceStoreMigration_v5": true,
+    "FFlagAddFriendsPageUpdateOnNewFriendshipRequest_v1": true,
+    "FFlagAddFriendsPageKeepAcceptedRequest_1": true
+   },
+   "primaryUnit": "userid",
+   "holdoutGroupExperimentName": null
+  },
+  "Portal.SessionL2ValidationTelemetry3-1778776826": {
+   "experimentName": "SessionL2ValidationTelemetry3",
+   "isAudienceSpecified": false,
+   "isAudienceMember": true,
+   "segment": 0,
+   "experimentVariant": "87e30b7",
+   "reassignedExperimentVariant": null,
+   "parameters": {
+    "programmaticExperimentVariantDistributionVariable": 1,
+    "FStringSessionL2AlgoCheckValue": "prod_v1",
+    "FFlagSessionL2Validation2": "true",
+    "FFlagSessionL2ValidationCountResetFix": "true"
+   },
+   "primaryUnit": "userid",
+   "holdoutGroupExperimentName": null
+  },
+  "InExperience.Performance": {
+   "experimentName": null,
+   "isAudienceSpecified": false,
+   "isAudienceMember": null,
+   "segment": 0,
+   "experimentVariant": "da39a3e",
+   "reassignedExperimentVariant": null,
+   "parameters": {
+    "generatedExperimentVariantDistributionVariable": 1,
+    "FFlagPlayerListClosedNoRenderWithTenFoot": true,
+    "FFlagPlayerListReduceRerenders": false,
+    "FFlagEnableGamepadHookForCorescriptGlobalEffects": true,
+    "FFlagRemoveLoggingHookForCorescriptGlobalEffects2": true,
+    "FFlagPlayerListClosedNoRender": true,
+    "FFlagUseNewPlayerList3": true,
+    "FFlagLazyPerfStatsInit": true,
+    "FFlagLazyInitiateExperienceLanguageSwitcher": true
+   },
+   "primaryUnit": "userid",
+   "holdoutGroupExperimentName": null
+  },
+  "AvatarExperience.UA.FilterAndSortView": {
+   "experimentName": "Economy Marketplace 2026 H2 Holdout",
+   "isAudienceSpecified": false,
+   "isAudienceMember": null,
+   "segment": -1,
+   "experimentVariant": "da39a3e",
+   "reassignedExperimentVariant": null,
+   "parameters": {},
+   "primaryUnit": "userid",
+   "holdoutGroupExperimentName": "Economy Marketplace 2026 H2 Holdout"
+  },
+  "PlayerApp.HomePage.UX": {
+   "experimentName": "Discovery.Holdout.2026.H2",
+   "isAudienceSpecified": false,
+   "isAudienceMember": null,
+   "segment": -1,
+   "experimentVariant": "da39a3e",
+   "reassignedExperimentVariant": null,
+   "parameters": {
+    "FFlagEnableHomePageSduiPrefetch": true,
+    "FFlagLuaAppEnableSduiHomePage3": true,
+    "experiment": "Discovery.SDUI.Homepage.V1",
+    "variant": "Treatment"
+   },
+   "primaryUnit": "userid",
+   "holdoutGroupExperimentName": "Discovery.Holdout.2026.H2"
+  },
+  "Social.PYMK": {
+   "experimentName": null,
+   "isAudienceSpecified": false,
+   "isAudienceMember": null,
+   "segment": 0,
+   "experimentVariant": "da39a3e",
+   "reassignedExperimentVariant": null,
+   "parameters": {
+    "friend_rec_pipeline_config": "production",
+    "enable_d0_recs_v2": true,
+    "disable_friend_carousel_recs": true,
+    "enable_higher_max_candidates_from_ranker": true,
+    "enable_d7_candidates_uprank": true,
+    "enable_friend_request_prefilter": true,
+    "enable_online_frequents": true,
+    "enable_higher_friends_limit_for_online_friends_of_friends": true,
+    "enable_max_one_friends_of_friends_retrieval_source": true,
+    "enable_same_ip_coplay_candidates": true,
+    "enable_d7_fof_candidates": true,
+    "enable_online_friends_of_friends_from_recent_friends": true,
+    "enable_freshness_heuristics": true,
+    "enable_online_fof_age_bucket_filter": true,
+    "enable_refactored_model_v2": true,
+    "enable_in_game_chat_candidates": true,
+    "enable_presence_model": true,
+    "FFlagAddFriendsPYMKPresence": true,
+    "FFlagHomepagePYMKPresence_2": true,
+    "generatedExperimentVariantDistributionVariable": 1,
+    "FFlagHomepagePYMKUseHorizontalUserList_V7": true,
+    "FFlagAdjustHorizontalUserListSizeForMobile": true,
+    "FFlagPymkCarouselPresenceStoreMigration_v2": true
+   },
+   "primaryUnit": "userid",
+   "holdoutGroupExperimentName": null
+  },
+  "PlayerApp.SearchResultsPage.PowerSearch": {
+   "experimentName": "Discovery.Holdout.2026.H2",
+   "isAudienceSpecified": false,
+   "isAudienceMember": null,
+   "segment": -1,
+   "experimentVariant": "da39a3e",
+   "reassignedExperimentVariant": null,
+   "parameters": {},
+   "primaryUnit": "userid",
+   "holdoutGroupExperimentName": "Discovery.Holdout.2026.H2"
+  },
+  "Avatar.AvatarExperience2": {
+   "experimentName": null,
+   "isAudienceSpecified": false,
+   "isAudienceMember": null,
+   "segment": 0,
+   "experimentVariant": "da39a3e",
+   "reassignedExperimentVariant": null,
+   "parameters": {
+    "textUnderTiles2Enabled": true,
+    "generatedExperimentVariantDistributionVariable": 1,
+    "isAvatarBackgroundInHeadshotThumbnailsEnabled": true,
+    "FFlagAXBackgroundsInHeadshotThumbnails": true
+   },
+   "primaryUnit": "userid",
+   "holdoutGroupExperimentName": null
+  },
+  "Social.ProfileCurrentlyWearingClickThrough": {
+   "experimentName": null,
+   "isAudienceSpecified": false,
+   "isAudienceMember": null,
+   "segment": 0,
+   "experimentVariant": "da39a3e",
+   "reassignedExperimentVariant": null,
+   "parameters": {
+    "isNewCarouselsEnabled": true
+   },
+   "primaryUnit": "userid",
+   "holdoutGroupExperimentName": null
+  },
+  "Engine.Video.VideoPlayback": {
+   "experimentName": null,
+   "isAudienceSpecified": false,
+   "isAudienceMember": null,
+   "segment": 0,
+   "experimentVariant": "da39a3e",
+   "reassignedExperimentVariant": null,
+   "parameters": {
+    "generatedExperimentVariantDistributionVariable": 1,
+    "programmaticExperimentVariantDistributionVariable": 1,
+    "DFFlagGetHlsLodManifest2": true
+   },
+   "primaryUnit": "userid",
+   "holdoutGroupExperimentName": null
+  },
+  "Social.ProfilePeekView.Secondary": {
+   "experimentName": null,
+   "isAudienceSpecified": false,
+   "isAudienceMember": null,
+   "segment": 0,
+   "experimentVariant": "da39a3e",
+   "reassignedExperimentVariant": null,
+   "parameters": {},
+   "primaryUnit": "userid",
+   "holdoutGroupExperimentName": null
+  },
+  "ConsumerPlatforms.VRFeatures.2026": {
+   "experimentName": null,
+   "isAudienceSpecified": false,
+   "isAudienceMember": null,
+   "segment": 0,
+   "experimentVariant": "da39a3e",
+   "reassignedExperimentVariant": null,
+   "parameters": {
+    "generatedExperimentVariantDistributionVariable": 1,
+    "FFlagEnableVRChartsTab": true,
+    "programmaticExperimentVariantDistributionVariable": 1,
+    "FFlagEnableVRComfortSettingsInUA": "true"
+   },
+   "primaryUnit": "userid",
+   "holdoutGroupExperimentName": null
+  },
+  "CreatorSuccess.VirtualEvents": {
+   "experimentName": null,
+   "isAudienceSpecified": false,
+   "isAudienceMember": null,
+   "segment": 0,
+   "experimentVariant": "da39a3e",
+   "reassignedExperimentVariant": null,
+   "parameters": {
+    "virtualEventsMVPEnabled": true,
+    "isJoinEventPlaceEnabled": true,
+    "joinNonRootPlaceEnabled": true,
+    "generatedExperimentVariantDistributionVariable": 0,
+    "FFlagLuaAppSduiEventDetailsEnabled": true,
+    "FFlagLuaAppSduiEventDetailsLogExposure": true,
+    "FFlagLuaAppSduiEventDetailsActionBarInFeed": false,
+    "FFlagLuaAppSduiEventDetailsCenterSheet2": true,
+    "EventDetailsFeed": "event-details-vertical-feed-20260818",
+    "EventAttributionRow": "event-details-attribution-row-20260819",
+    "EventDetailsActionButton": "event-action-button-large-20260714",
+    "EventDetailsShareButton": "event-details-share-button-large-20260714",
+    "EventDetailsSheetFullBleed": "event-details-full-bleed-happening-now-20260806"
+   },
+   "primaryUnit": "userid",
+   "holdoutGroupExperimentName": null
+  },
+  "ExperienceChat.FriendsTab.LandingPage": {
+   "experimentName": null,
+   "isAudienceSpecified": false,
+   "isAudienceMember": null,
+   "segment": 0,
+   "experimentVariant": "da39a3e",
+   "reassignedExperimentVariant": null,
+   "parameters": {},
+   "primaryUnit": "userid",
+   "holdoutGroupExperimentName": null
+  },
+  "Portal.UniverseChat.NewInputBar-1781035962": {
+   "experimentName": "UniverseChat.Dictation-Quality-Improvements",
+   "isAudienceSpecified": true,
+   "isAudienceMember": true,
+   "segment": 0,
+   "experimentVariant": "148702d",
+   "reassignedExperimentVariant": null,
+   "parameters": {
+    "programmaticExperimentVariantDistributionVariable": 1,
+    "generatedExperimentVariantDistributionVariable": 1,
+    "FFlagAudioSpeechToTextPlatformEnableVolumeCheck": false,
+    "FFlagAudioSpeechToTextPlatformStreamingEnableVolumeCheck": false,
+    "DFFlagDebugDictationEchoCancellation": false,
+    "DFFlagDebugDictationNoiseSuppression": false,
+    "DFFlagDebugDictationGainControl": false,
+    "FFlagEnableManualVad": true,
+    "FFlagExpChatDictationExplicitFinish2": true,
+    "FFlagAudioSpeechToTextFixMaxLengthSplit": true,
+    "variant_label": "quality_improvements",
+    "FFlagAudioSpeechToTextPlatformDisableSpeechToTextVAD": false,
+    "DFIntAudioSpeechToTextPlatformLowerThresholdDb": -48,
+    "DFIntAudioSpeechToTextPlatformUpperThresholdDb": -48,
+    "DFIntAudioSpeechToTextPlatformVadHoldMs": 1250,
+    "DFIntAudioSpeechToTextSpeechPlatformProbabilityThresholdx1000": 900,
+    "FFlagAudioSpeechToTextBetterSimpleVad": true,
+    "DFFlagLinkingResumeOnDataModelThread": true,
+    "FFlagExpChatDictationMicToastFix": true,
+    "FIntExpChatDictationNoMicAccessToastBodyKeyIndex": 1,
+    "FFlagExpChatDictationStopOnSafetyIntervention": true,
+    "FFlagExpChatDictationContinuousSafetyReminder": true,
+    "FFlagExpChatDictationVoiceTypingModeSettingV2": false,
+    "FFlagExpChatDictationContinuousByDefault": false
+   },
+   "primaryUnit": "userid",
+   "holdoutGroupExperimentName": null
+  },
+  "Party.LandingPage.Performance": {
+   "experimentName": null,
+   "isAudienceSpecified": false,
+   "isAudienceMember": null,
+   "segment": 0,
+   "experimentVariant": "da39a3e",
+   "reassignedExperimentVariant": null,
+   "parameters": {},
+   "primaryUnit": "userid",
+   "holdoutGroupExperimentName": null
+  },
+  "Discovery.Homepage.GrowthAcquisition.Tier2": {
+   "experimentName": "Discovery.Holdout.2026.H2",
+   "isAudienceSpecified": false,
+   "isAudienceMember": null,
+   "segment": -1,
+   "experimentVariant": "da39a3e",
+   "reassignedExperimentVariant": null,
+   "parameters": {},
+   "primaryUnit": "userid",
+   "holdoutGroupExperimentName": "Discovery.Holdout.2026.H2"
+  },
+  "Social.Friends": {
+   "experimentName": "Build.HomeFriendCarousel.BuildPresence-2",
+   "isAudienceSpecified": true,
+   "isAudienceMember": false,
+   "segment": 0,
+   "experimentVariant": "da39a3e",
+   "reassignedExperimentVariant": null,
+   "parameters": {
+    "show_lua_add_friends_page": "True",
+    "show_lua_profile": true,
+    "profile_qr_code": true,
+    "variant": "filter",
+    "disable_alias_search": true,
+    "include_alias_in_combined_name": true,
+    "friendScorePaginationExperimentPaginationOptionParam": "friendScorePaginationExperimentTruePagination",
+    "friendship_score_version": "unlagged_universe_feature_202404_f20_m50",
+    "in_friend_limit_rollout": true,
+    "x": 2,
+    "useNewAddFriendsTile": true,
+    "generatedExperimentVariantDistributionVariable": 1,
+    "enableNewFriendRequestsBadge": true,
+    "enableAddFriendsTileOnWeb": true,
+    "shouldDisableFRRStreamNotification": true,
+    "showNewFriendRequestsBadge": true,
+    "FFlagCarouselUseNewUserTileWithPresenceIcon": true,
+    "show_tc_management_hub": true,
+    "friends_sort_feature_logging_enabled": true,
+    "isIARCJoinCardRedesignEnabled": true,
+    "isIARCJoinCardGameRowClickableEnabled": true,
+    "FFlagFriendSortedByPresenceSignalsImplementation_v2": true,
+    "FFlagFriendsCarouselProfileFrameEnabled": true,
+    "friendsCarouselProfileFrameEnabled": true,
+    "threshold": 0.3433,
+    "FFlagSocialCarouselXXSmallTiles": true
+   },
+   "primaryUnit": "userid",
+   "holdoutGroupExperimentName": null
+  },
+  "Social.Moments.CTA": {
+   "experimentName": null,
+   "isAudienceSpecified": false,
+   "isAudienceMember": null,
+   "segment": 0,
+   "experimentVariant": "da39a3e",
+   "reassignedExperimentVariant": null,
+   "parameters": {
+    "generatedExperimentVariantDistributionVariable": 1,
+    "FFlagMomentsUpdateExperienceActionLabelText": true
+   },
+   "primaryUnit": "userid",
+   "holdoutGroupExperimentName": null
+  },
+  "Portal.DisableFoundationButtonOverrideFlag-1779998968": {
+   "experimentName": null,
+   "isAudienceSpecified": false,
+   "isAudienceMember": null,
+   "segment": 0,
+   "experimentVariant": "da39a3e",
+   "reassignedExperimentVariant": null,
+   "parameters": {},
+   "primaryUnit": "userid",
+   "holdoutGroupExperimentName": null
+  },
+  "Economy.MonetizationProducts.Offer.BackendAndML": {
+   "experimentName": null,
+   "isAudienceSpecified": false,
+   "isAudienceMember": null,
+   "segment": 0,
+   "experimentVariant": "da39a3e",
+   "reassignedExperimentVariant": null,
+   "parameters": {},
+   "primaryUnit": "userid",
+   "holdoutGroupExperimentName": null
+  },
+  "Economy.InExperience.AvatarItemPurchase": {
+   "experimentName": null,
+   "isAudienceSpecified": false,
+   "isAudienceMember": null,
+   "segment": 0,
+   "experimentVariant": "da39a3e",
+   "reassignedExperimentVariant": null,
+   "parameters": {
+    "generatedExperimentVariantDistributionVariable": 1,
+    "FFlagAXAddPlusUpsellToBulkPurchase": true,
+    "FFlagAXAddPlusUpsellToBulkPurchaseExposure": true
+   },
+   "primaryUnit": "userid",
+   "holdoutGroupExperimentName": null
+  },
+  "User.Communication.FAEUpsell": {
+   "experimentName": null,
+   "isAudienceSpecified": false,
+   "isAudienceMember": null,
+   "segment": 0,
+   "experimentVariant": "da39a3e",
+   "reassignedExperimentVariant": null,
+   "parameters": {
+    "ShowHomepageBanner": true,
+    "IsHomepageBannerDismissable": true,
+    "HomepageBannerDismissableAfterImpressionCount": 10,
+    "variantName": "ShowHomepageModal",
+    "dismissModal": false,
+    "IsHomepageBannerDismissibleAfterCommsBlocked": true,
+    "HomepageBannerDismissibleAfterImpressionCountAfterCommsBlocked": 10,
+    "generatedExperimentVariantDistributionVariable": 2,
+    "homeBannerCopyOrder": "treatment3",
+    "programmaticExperimentVariantDistributionVariable": 1,
+    "homeDialogCopy": "v2",
+    "homeBannerFtuxCopy": "v2"
+   },
+   "primaryUnit": "userid",
+   "holdoutGroupExperimentName": null
+  },
+  "Portal.MomentsPreloading-1780341765": {
+   "experimentName": null,
+   "isAudienceSpecified": false,
+   "isAudienceMember": null,
+   "segment": 0,
+   "experimentVariant": "da39a3e",
+   "reassignedExperimentVariant": null,
+   "parameters": {},
+   "primaryUnit": "userid",
+   "holdoutGroupExperimentName": null
+  },
+  "Party.LandingPage.ConversationList": {
+   "experimentName": null,
+   "isAudienceSpecified": false,
+   "isAudienceMember": null,
+   "segment": 0,
+   "experimentVariant": "da39a3e",
+   "reassignedExperimentVariant": null,
+   "parameters": {},
+   "primaryUnit": "userid",
+   "holdoutGroupExperimentName": null
+  },
+  "Roblox.ProjectArgo": {
+   "experimentName": null,
+   "isAudienceSpecified": false,
+   "isAudienceMember": null,
+   "segment": 0,
+   "experimentVariant": "da39a3e",
+   "reassignedExperimentVariant": null,
+   "parameters": {
+    "FFlagArgoEnableMoments": true,
+    "FFlagRenameAvatarToMe": true,
+    "FFlagMeTabRightOfPartyBottomNav": true,
+    "FFlagEnableMeTabProfile": true,
+    "FFlagEnableMeTabMarketplaceNav": true,
+    "FFlagHiddenFriendsSortHeaderRemoveFlyoutDependency": true,
+    "FFlagLuaAppIaHomeSubTab": true,
+    "FFlagAXUseProfileIconEntryPoint": true,
+    "generatedExperimentVariantDistributionVariable": 2,
+    "FFlagMeTabBadgeEnabled": true,
+    "FFlagRemoveMobileHomeProfileHeader_v2": true,
+    "FFlagMeProfileEntryTooltipEnabled": true,
+    "IXPConfigs": {
+     "Rules": [
+      {
+       "Condition": "",
+       "Data": {
+        "RemoveHomeProfileHeader": true
+       }
+      }
+     ]
+    },
+    "FFlagAppNavMyStatsTab3": true
+   },
+   "primaryUnit": "userid",
+   "holdoutGroupExperimentName": null
+  },
+  "ExperienceChat.FriendsTab.ConversationPage.Messages": {
+   "experimentName": "ExperienceChat.FriendsTab.MessageListBubblesExperiment",
+   "isAudienceSpecified": false,
+   "isAudienceMember": true,
+   "segment": 0,
+   "experimentVariant": "a5199ac",
+   "reassignedExperimentVariant": null,
+   "parameters": {
+    "programmaticExperimentVariantDistributionVariable": 0,
+    "FFlagFriendsChatBubbleMessages": false,
+    "FIntFriendsChatBubbleMaxMessages": 50,
+    "FFlagFriendsChatPaginateOlderMessages": false,
+    "FFlagFriendsChatMessageListHeaderFade": false,
+    "FIntExpChatMessageListOverscanRows": 1,
+    "FFlagExpChatMessageListScrollParity": true,
+    "FFlagFriendsChatScreenExitLoadedMessageCount": true
+   },
+   "primaryUnit": "userid",
+   "holdoutGroupExperimentName": null
+  },
+  "ExperienceChat.FriendsTab.ConversationPage": {
+   "experimentName": null,
+   "isAudienceSpecified": false,
+   "isAudienceMember": null,
+   "segment": 0,
+   "experimentVariant": "da39a3e",
+   "reassignedExperimentVariant": null,
+   "parameters": {
+    "generatedExperimentVariantDistributionVariable": 2,
+    "FFlagExpChatAutocompleteOptimization": true,
+    "FFlagExpChatAutocompleteLazyBuild": true
+   },
+   "primaryUnit": "userid",
+   "holdoutGroupExperimentName": null
+  },
+  "UniversalApp.HeaderBar": {
+   "experimentName": null,
+   "isAudienceSpecified": false,
+   "isAudienceMember": null,
+   "segment": 0,
+   "experimentVariant": "da39a3e",
+   "reassignedExperimentVariant": null,
+   "parameters": {},
+   "primaryUnit": "userid",
+   "holdoutGroupExperimentName": null
+  },
+  "UniversalApp.SettingsRootPage": {
+   "experimentName": null,
+   "isAudienceSpecified": false,
+   "isAudienceMember": null,
+   "segment": 0,
+   "experimentVariant": "da39a3e",
+   "reassignedExperimentVariant": null,
+   "parameters": {},
+   "primaryUnit": "userid",
+   "holdoutGroupExperimentName": null
+  },
+  "Moments.Feed": {
+   "experimentName": null,
+   "isAudienceSpecified": false,
+   "isAudienceMember": null,
+   "segment": 0,
+   "experimentVariant": "da39a3e",
+   "reassignedExperimentVariant": null,
+   "parameters": {},
+   "primaryUnit": "userid",
+   "holdoutGroupExperimentName": null
+  },
+  "Engine.Video.Stratus": {
+   "experimentName": null,
+   "isAudienceSpecified": false,
+   "isAudienceMember": null,
+   "segment": 0,
+   "experimentVariant": "da39a3e",
+   "reassignedExperimentVariant": null,
+   "parameters": {},
+   "primaryUnit": "userid",
+   "holdoutGroupExperimentName": null
+  },
+  "Moments.PostFetching": {
+   "experimentName": null,
+   "isAudienceSpecified": false,
+   "isAudienceMember": null,
+   "segment": 0,
+   "experimentVariant": "da39a3e",
+   "reassignedExperimentVariant": null,
+   "parameters": {
+    "generatedExperimentVariantDistributionVariable": 1,
+    "FFlagMomentsRenderPostAssets2": true
+   },
+   "primaryUnit": "userid",
+   "holdoutGroupExperimentName": null
+  },
+  "Portal.Wuffs2-1790027106": {
+   "experimentName": null,
+   "isAudienceSpecified": false,
+   "isAudienceMember": null,
+   "segment": 0,
+   "experimentVariant": "da39a3e",
+   "reassignedExperimentVariant": null,
+   "parameters": {},
+   "primaryUnit": "userid",
+   "holdoutGroupExperimentName": null
+  },
+  "Social.Presence": {
+   "experimentName": null,
+   "isAudienceSpecified": false,
+   "isAudienceMember": null,
+   "segment": 0,
+   "experimentVariant": "da39a3e",
+   "reassignedExperimentVariant": null,
+   "parameters": {},
+   "primaryUnit": "userid",
+   "holdoutGroupExperimentName": null
+  },
+  "PlayerApp.GameDetailsPage.Mobile.Exposure": {
+   "experimentName": null,
+   "isAudienceSpecified": false,
+   "isAudienceMember": null,
+   "segment": 0,
+   "experimentVariant": "da39a3e",
+   "reassignedExperimentVariant": null,
+   "parameters": {},
+   "primaryUnit": "userid",
+   "holdoutGroupExperimentName": null
+  },
+  "Social.EditProfilePage": {
+   "experimentName": null,
+   "isAudienceSpecified": false,
+   "isAudienceMember": null,
+   "segment": 0,
+   "experimentVariant": "da39a3e",
+   "reassignedExperimentVariant": null,
+   "parameters": {},
+   "primaryUnit": "userid",
+   "holdoutGroupExperimentName": null
+  },
+  "Experience.Menu.Console": {
+   "experimentName": null,
+   "isAudienceSpecified": false,
+   "isAudienceMember": null,
+   "segment": 0,
+   "experimentVariant": "da39a3e",
+   "reassignedExperimentVariant": null,
+   "parameters": {},
+   "primaryUnit": "userid",
+   "holdoutGroupExperimentName": null
+  },
+  "AvatarExperience.UA.AllViews": {
+   "experimentName": "Economy Marketplace 2026 H2 Holdout",
+   "isAudienceSpecified": false,
+   "isAudienceMember": null,
+   "segment": -1,
+   "experimentVariant": "da39a3e",
+   "reassignedExperimentVariant": null,
+   "parameters": {
+    "bucket": "ablation",
+    "enableUnusedEventAblation": true,
+    "removeBackButtonOnDesktopClients": true
+   },
+   "primaryUnit": "userid",
+   "holdoutGroupExperimentName": "Economy Marketplace 2026 H2 Holdout"
+  },
+  "Subscriptions.PlusDays": {
+   "experimentName": null,
+   "isAudienceSpecified": false,
+   "isAudienceMember": null,
+   "segment": 0,
+   "experimentVariant": "da39a3e",
+   "reassignedExperimentVariant": null,
+   "parameters": {},
+   "primaryUnit": "userid",
+   "holdoutGroupExperimentName": null
+  },
+  "PlayerApp.HomePage.UX.WholePageRanking": {
+   "experimentName": "Discovery.Holdout.2026.H2",
+   "isAudienceSpecified": false,
+   "isAudienceMember": null,
+   "segment": -1,
+   "experimentVariant": "93a969d",
+   "reassignedExperimentVariant": null,
+   "parameters": {
+    "experiment": "ORv2",
+    "variant": "Holdout2026H2",
+    "shouldShowSearchLandingPage": true
+   },
+   "primaryUnit": "userid",
+   "holdoutGroupExperimentName": "Discovery.Holdout.2026.H2"
+  },
+  "UserSafety.Voice.UserID": {
+   "experimentName": "UserSafety.Voice.UfrProactiveUI-1794510807794",
+   "isAudienceSpecified": false,
+   "isAudienceMember": true,
+   "segment": 0,
+   "experimentVariant": "a6d3d0f",
+   "reassignedExperimentVariant": null,
+   "parameters": {
+    "programmaticExperimentVariantDistributionVariable": 1,
+    "FFlagProactiveVoiceRestrictionsUFRIXPExposure": "true",
+    "FFlagProactiveVoiceRestrictionsUFR": "true"
+   },
+   "primaryUnit": "userid",
+   "holdoutGroupExperimentName": null
+  },
+  "Party.ConversationPage.Performance": {
+   "experimentName": "AppChatSignalsMessageStoreReadsV3",
+   "isAudienceSpecified": false,
+   "isAudienceMember": true,
+   "segment": 0,
+   "experimentVariant": "71076d3",
+   "reassignedExperimentVariant": null,
+   "parameters": {
+    "programmaticExperimentVariantDistributionVariable": 0,
+    "FFlagAppChatReadMessageListFromSignalsStore": false,
+    "FFlagAppChatUseViewRecyclerMessageList": false
+   },
+   "primaryUnit": "userid",
+   "holdoutGroupExperimentName": null
+  },
+  "Engine.Voice.SdpCompression.Exposure": {
+   "experimentName": null,
+   "isAudienceSpecified": false,
+   "isAudienceMember": null,
+   "segment": 0,
+   "experimentVariant": "da39a3e",
+   "reassignedExperimentVariant": null,
+   "parameters": {},
+   "primaryUnit": "userid",
+   "holdoutGroupExperimentName": null
+  },
+  "Ads.UI2": {
+   "experimentName": null,
+   "isAudienceSpecified": false,
+   "isAudienceMember": null,
+   "segment": 0,
+   "experimentVariant": "da39a3e",
+   "reassignedExperimentVariant": null,
+   "parameters": {},
+   "primaryUnit": "userid",
+   "holdoutGroupExperimentName": null
+  },
+  "Engine.Voice.Exposure.2": {
+   "experimentName": "Voice.RtcStatsSplit.Mobile.v7",
+   "isAudienceSpecified": true,
+   "isAudienceMember": false,
+   "segment": 0,
+   "experimentVariant": "da39a3e",
+   "reassignedExperimentVariant": null,
+   "parameters": {},
+   "primaryUnit": "userid",
+   "holdoutGroupExperimentName": null
+  },
+  "Engine.Video.WatchPage": {
+   "experimentName": null,
+   "isAudienceSpecified": false,
+   "isAudienceMember": null,
+   "segment": 0,
+   "experimentVariant": "da39a3e",
+   "reassignedExperimentVariant": null,
+   "parameters": {},
+   "primaryUnit": "userid",
+   "holdoutGroupExperimentName": null
+  },
+  "Universality.MorePage.Exposure": {
+   "experimentName": "UniversalApp.CTA.MorePageFlyoutCTAButton",
+   "isAudienceSpecified": true,
+   "isAudienceMember": true,
+   "segment": 0,
+   "experimentVariant": "8655074",
+   "reassignedExperimentVariant": null,
+   "parameters": {
+    "generatedExperimentVariantDistributionVariable": 0,
+    "FFlagCTAChangeMorePageFlyoutButtonText": false,
+    "FFlagCTAChangeMorePageFlyoutButtonTextIxpEnabled": true
+   },
+   "primaryUnit": "userid",
+   "holdoutGroupExperimentName": null
+  },
+  "Social.PostMomentsMigration": {
+   "experimentName": null,
+   "isAudienceSpecified": false,
+   "isAudienceMember": null,
+   "segment": 0,
+   "experimentVariant": "da39a3e",
+   "reassignedExperimentVariant": null,
+   "parameters": {},
+   "primaryUnit": "userid",
+   "holdoutGroupExperimentName": null
+  },
+  "ChatWindow.Performance": {
+   "experimentName": null,
+   "isAudienceSpecified": false,
+   "isAudienceMember": null,
+   "segment": 0,
+   "experimentVariant": "da39a3e",
+   "reassignedExperimentVariant": null,
+   "parameters": {
+    "generatedExperimentVariantDistributionVariable": 1,
+    "FFlagMemoizeChatInputApp": true,
+    "FFlagMemoizeChatReportingMenu": true,
+    "FFlagChatOptimizeCommandProcessing": "true",
+    "FFlagUseUserProfileStore4": true,
+    "y": "b"
+   },
+   "primaryUnit": "userid",
+   "holdoutGroupExperimentName": null
+  },
+  "Experience.Menu": {
+   "experimentName": null,
+   "isAudienceSpecified": false,
+   "isAudienceMember": null,
+   "segment": 0,
+   "experimentVariant": "da39a3e",
+   "reassignedExperimentVariant": null,
+   "parameters": {
+    "NewInviteMenuStyleEnabled": true,
+    "NewInviteMenuCustomizationEnabled": true,
+    "NewInviteMenuEndpointEnabled": true,
+    "ReportAbuseMenuRoactEnabled": true,
+    "menuVersion": "v10.2",
+    "generatedExperimentVariantDistributionVariable": 1,
+    "FFlagPlayerListPersistVisibility": true,
+    "FFlagIEMSettingsGroups709": true,
+    "FFlagRefactorPeoplePage9": true,
+    "FFlagReactEnableNewTreeCleanupPath": true,
+    "FIntReactDeletedTreeCleanUpLevel": 3
+   },
+   "primaryUnit": "userid",
+   "holdoutGroupExperimentName": null
+  },
+  "AvatarExperience.UA.CustomizeView": {
+   "experimentName": "Economy Marketplace 2026 H2 Holdout",
+   "isAudienceSpecified": false,
+   "isAudienceMember": null,
+   "segment": -1,
+   "experimentVariant": "da39a3e",
+   "reassignedExperimentVariant": null,
+   "parameters": {
+    "combineGetOutfitDispatches": true
+   },
+   "primaryUnit": "userid",
+   "holdoutGroupExperimentName": "Economy Marketplace 2026 H2 Holdout"
+  },
+  "Portal.FCBatchingExtraction-1748450695": {
+   "experimentName": null,
+   "isAudienceSpecified": false,
+   "isAudienceMember": null,
+   "segment": 0,
+   "experimentVariant": "da39a3e",
+   "reassignedExperimentVariant": null,
+   "parameters": {},
+   "primaryUnit": "userid",
+   "holdoutGroupExperimentName": null
+  },
+  "Portal.Open_User_Lua_Profile_From_Item_Details_Page_V2-1757009637": {
+   "experimentName": null,
+   "isAudienceSpecified": false,
+   "isAudienceMember": null,
+   "segment": 0,
+   "experimentVariant": "da39a3e",
+   "reassignedExperimentVariant": null,
+   "parameters": {},
+   "primaryUnit": "userid",
+   "holdoutGroupExperimentName": null
+  },
+  "Party.ConversationPage.Messages": {
+   "experimentName": null,
+   "isAudienceSpecified": false,
+   "isAudienceMember": null,
+   "segment": 0,
+   "experimentVariant": "da39a3e",
+   "reassignedExperimentVariant": null,
+   "parameters": {},
+   "primaryUnit": "userid",
+   "holdoutGroupExperimentName": null
+  },
+  "ConsumerApps.Platforms.SplitPane": {
+   "experimentName": "ConsumerApps.Platforms.SplitPaneLowMemoryBucket-Variant2",
+   "isAudienceSpecified": true,
+   "isAudienceMember": false,
+   "segment": 0,
+   "experimentVariant": "da39a3e",
+   "reassignedExperimentVariant": null,
+   "parameters": {},
+   "primaryUnit": "userid",
+   "holdoutGroupExperimentName": null
+  },
+  "UserSafety.NotApprovedPage.UserID": {
+   "experimentName": null,
+   "isAudienceSpecified": false,
+   "isAudienceMember": null,
+   "segment": 0,
+   "experimentVariant": "da39a3e",
+   "reassignedExperimentVariant": null,
+   "parameters": {},
+   "primaryUnit": "userid",
+   "holdoutGroupExperimentName": null
+  },
+  "Moments.PostFeedback.M1": {
+   "experimentName": null,
+   "isAudienceSpecified": false,
+   "isAudienceMember": null,
+   "segment": 0,
+   "experimentVariant": "da39a3e",
+   "reassignedExperimentVariant": null,
+   "parameters": {},
+   "primaryUnit": "userid",
+   "holdoutGroupExperimentName": null
+  },
+  "DataModelChangeTracking.ClientRecording": {
+   "experimentName": null,
+   "isAudienceSpecified": false,
+   "isAudienceMember": null,
+   "segment": 0,
+   "experimentVariant": "da39a3e",
+   "reassignedExperimentVariant": null,
+   "parameters": {},
+   "primaryUnit": "userid",
+   "holdoutGroupExperimentName": null
+  },
+  "Portal.GameSafety-PreciseScreenshot-1788308570": {
+   "experimentName": null,
+   "isAudienceSpecified": false,
+   "isAudienceMember": null,
+   "segment": 0,
+   "experimentVariant": "da39a3e",
+   "reassignedExperimentVariant": null,
+   "parameters": {},
+   "primaryUnit": "userid",
+   "holdoutGroupExperimentName": null
+  },
+  "Economy.DevMoney.InExperienceShops": {
+   "experimentName": "Economy.DeveloperMonetization.PersonalizedShopRanking.V2-1",
+   "isAudienceSpecified": false,
+   "isAudienceMember": true,
+   "segment": 0,
+   "experimentVariant": "a0c9279",
+   "reassignedExperimentVariant": null,
+   "parameters": {
+    "generatedExperimentVariantDistributionVariable": 1,
+    "experimentArm": "personalized-shops-v1-ranking:game-items-v3",
+    "FFlagEnableInExperienceShop3": true,
+    "FFlagEnableRobuxInExperienceShop3": true
+   },
+   "primaryUnit": "userid",
+   "holdoutGroupExperimentName": null
+  },
+  "UniversalApp.UnifyShortcutBar": {
+   "experimentName": null,
+   "isAudienceSpecified": false,
+   "isAudienceMember": null,
+   "segment": 0,
+   "experimentVariant": "da39a3e",
+   "reassignedExperimentVariant": null,
+   "parameters": {},
+   "primaryUnit": "userid",
+   "holdoutGroupExperimentName": null
+  },
+  "Social.UserCTAs": {
+   "experimentName": null,
+   "isAudienceSpecified": false,
+   "isAudienceMember": null,
+   "segment": 0,
+   "experimentVariant": "da39a3e",
+   "reassignedExperimentVariant": null,
+   "parameters": {},
+   "primaryUnit": "userid",
+   "holdoutGroupExperimentName": null
+  },
+  "Social.PlatformLeaderboardsInGameExposureValidConfigOnly": {
+   "experimentName": null,
+   "isAudienceSpecified": false,
+   "isAudienceMember": null,
+   "segment": 0,
+   "experimentVariant": "da39a3e",
+   "reassignedExperimentVariant": null,
+   "parameters": {
+    "generatedExperimentVariantDistributionVariable": 1,
+    "x": 2,
+    "FFlagPlatformLeaderboardEnabled": true,
+    "FFlagPlatformLeaderboardLocalizedUnitEnabled": true,
+    "FFlagPlatformLeaderboardPersistStoreOnRemount": true,
+    "FFlagPlayerListTwoTabsOnLegacy": true,
+    "FFlagPlatformLeaderboardsIXPNoLeaderboardsShown_V3": false
+   },
+   "primaryUnit": "userid",
+   "holdoutGroupExperimentName": null
+  },
+  "UIEcosystem.User.Migration": {
+   "experimentName": null,
+   "isAudienceSpecified": false,
+   "isAudienceMember": null,
+   "segment": 0,
+   "experimentVariant": "da39a3e",
+   "reassignedExperimentVariant": null,
+   "parameters": {
+    "bucket": "MigratedTileOnly",
+    "IsTileMigrationEnabled": true,
+    "IsPlayButtonMigrationEnabled": false,
+    "generatedExperimentVariantDistributionVariable": 1,
+    "FFlagUIBloxUseFoundationSkeleton": true,
+    "FFlagUIBloxUseFoundationButtonInGame2": true,
+    "FFlagLuaAppUseFoundationCheckbox": true,
+    "FFlagLuaAppUseFoundationLoading": true,
+    "FFlagUIBloxUseFoundationButton5": true
+   },
+   "primaryUnit": "userid",
+   "holdoutGroupExperimentName": null
+  },
+  "Party.Reactions": {
+   "experimentName": null,
+   "isAudienceSpecified": false,
+   "isAudienceMember": null,
+   "segment": -1,
+   "experimentVariant": "da39a3e",
+   "reassignedExperimentVariant": null,
+   "parameters": {},
+   "primaryUnit": null,
+   "holdoutGroupExperimentName": null
+  },
+  "UniversalApp.Theme": {
+   "experimentName": null,
+   "isAudienceSpecified": false,
+   "isAudienceMember": null,
+   "segment": 0,
+   "experimentVariant": "da39a3e",
+   "reassignedExperimentVariant": null,
+   "parameters": {},
+   "primaryUnit": "userid",
+   "holdoutGroupExperimentName": null
+  },
+  "Portal.ExperiencePreloading-1781030384": {
+   "experimentName": null,
+   "isAudienceSpecified": false,
+   "isAudienceMember": null,
+   "segment": 0,
+   "experimentVariant": "da39a3e",
+   "reassignedExperimentVariant": null,
+   "parameters": {},
+   "primaryUnit": "userid",
+   "holdoutGroupExperimentName": null
+  },
+  "Experience.Menu.HelpPage.Exposure": {
+   "experimentName": null,
+   "isAudienceSpecified": false,
+   "isAudienceMember": null,
+   "segment": 0,
+   "experimentVariant": "da39a3e",
+   "reassignedExperimentVariant": null,
+   "parameters": {},
+   "primaryUnit": "userid",
+   "holdoutGroupExperimentName": null
+  },
+  "Portal.DevMoney.HttpPriority.V1-1771612901": {
+   "experimentName": null,
+   "isAudienceSpecified": false,
+   "isAudienceMember": null,
+   "segment": 0,
+   "experimentVariant": "da39a3e",
+   "reassignedExperimentVariant": null,
+   "parameters": {},
+   "primaryUnit": "userid",
+   "holdoutGroupExperimentName": null
+  },
+  "Ads.UI": {
+   "experimentName": null,
+   "isAudienceSpecified": false,
+   "isAudienceMember": null,
+   "segment": 0,
+   "experimentVariant": "da39a3e",
+   "reassignedExperimentVariant": null,
+   "parameters": {
+    "programmaticExperimentVariantDistributionVariable": 1,
+    "FFlagLuaAppEnableNxMRoduxApportioning": "true"
+   },
+   "primaryUnit": "userid",
+   "holdoutGroupExperimentName": null
+  },
+  "Moments.CreationTools": {
+   "experimentName": null,
+   "isAudienceSpecified": false,
+   "isAudienceMember": null,
+   "segment": 0,
+   "experimentVariant": "da39a3e",
+   "reassignedExperimentVariant": null,
+   "parameters": {
+    "FFlagMomentsTTSAudioOverlayLua5": true,
+    "FFlagMomentsTTSStartTimePositioning": true,
+    "FFlagMomentsTTSVoiceSelector": true
+   },
+   "primaryUnit": "userid",
+   "holdoutGroupExperimentName": null
+  },
+  "AvatarExperience.UA.MarketplaceView": {
+   "experimentName": "Economy Marketplace 2026 H2 Holdout",
+   "isAudienceSpecified": false,
+   "isAudienceMember": null,
+   "segment": -1,
+   "experimentVariant": "42ceed6",
+   "reassignedExperimentVariant": null,
+   "parameters": {
+    "activeTaxonomyVersion": "m2.1_20251009",
+    "choice": true,
+    "enableMidViewScrolling": true,
+    "enableSearchResultsCategories": true,
+    "bucket": "isTallTile",
+    "isTallCatalogItemTile": true,
+    "enableCatalogRefreshEverywhere": true,
+    "searchLandingPageIXPChoice": "enableSearchLandingPage",
+    "enableSearchLandingPage": true,
+    "enableSearchLandingPageAndExpandedSearchBar": false,
+    "enableDynamicHeadClassicFaceSwapping": true,
+    "disableAlwaysRenderedScreens": true,
+    "reduceCatalogDispatches": true,
+    "reduceCatalogApiPayloadVariantGroup": "payload30",
+    "reduceCatalogApiPayloadSize30": true,
+    "reduceCatalogApiPayloadSize60": false,
+    "catalogUseSelectorPerf": true,
+    "generatedExperimentVariantDistributionVariable": 0,
+    "catalogReactPerf": true,
+    "SearchToLooksAlgorithm": "interleave",
+    "IsAvatarsTabEnabled": true,
+    "AvatarTabCandidateFetcher": {
+     "ValuesMap": {
+      "MinCandidatesCount": "0",
+      "SearchToAvatarLooksAlgorithm": "blend",
+      "AvatarRootAvatarRecStrategyProfile": "RecommendedAvatarLooksV2",
+      "avatarWidgetRecsStrategy": "avatar-tab"
+     }
+    },
+    "WidgetConfig": {
+     "WidgetsMap": {
+      "WidgetService.Pipelines.CandidateFetchers.AvatarTabCandidateFetcher": {
+       "ValuesMap": {
+        "SearchToAvatarLooksAlgorithm": "blend"
+       }
+      }
+     },
+     "RankerConfig": {
+      "Name": "WidgetService.Pipelines.CandidateRankers.AvatarShopV1Ranker"
+     },
+     "Metadata": {
+      "CustomizedDataMap": {
+       "creatorNameTileFooterEnabled": "true"
+      }
+     }
+    },
+    "enableMarketplacePrefetch": true,
+    "FIntAXBackgroundsCatalogTabPosition": 3
+   },
+   "primaryUnit": "userid",
+   "holdoutGroupExperimentName": "Economy Marketplace 2026 H2 Holdout"
+  },
+  "Universality.MorePage.Access": {
+   "experimentName": "UniversalApp.FlyoutSidePanel.Console",
+   "isAudienceSpecified": true,
+   "isAudienceMember": false,
+   "segment": 0,
+   "experimentVariant": "da39a3e",
+   "reassignedExperimentVariant": null,
+   "parameters": {},
+   "primaryUnit": "userid",
+   "holdoutGroupExperimentName": null
+  },
+  "ConsumerPlatforms.UnlockedMobileOrientation": {
+   "experimentName": "ConsumerPlatforms.UnlockedMobileOrientation.DuoOrientationUnlock.1",
+   "isAudienceSpecified": true,
+   "isAudienceMember": false,
+   "segment": 0,
+   "experimentVariant": "da39a3e",
+   "reassignedExperimentVariant": null,
+   "parameters": {},
+   "primaryUnit": "userid",
+   "holdoutGroupExperimentName": null
+  },
+  "ExperienceChat.FriendsTab": {
+   "experimentName": "Comms2026Holdout.FriendsTab",
+   "isAudienceSpecified": false,
+   "isAudienceMember": null,
+   "segment": -1,
+   "experimentVariant": "d41927a",
+   "reassignedExperimentVariant": null,
+   "parameters": {
+    "FFlagExpChatCanShowFriendsTabRC1": false,
+    "FFlagAppChatFriendsTabIxpEnabledRC1": true,
+    "programmaticExperimentVariantDistributionVariable": 1
+   },
+   "primaryUnit": "userid",
+   "holdoutGroupExperimentName": "Comms2026Holdout.FriendsTab"
+  },
+  "Party.LandingPage.ConversationRows": {
+   "experimentName": null,
+   "isAudienceSpecified": false,
+   "isAudienceMember": null,
+   "segment": 0,
+   "experimentVariant": "da39a3e",
+   "reassignedExperimentVariant": null,
+   "parameters": {},
+   "primaryUnit": "userid",
+   "holdoutGroupExperimentName": null
+  },
+  "PlayerApp.R20.AccessEnrollment": {
+   "experimentName": "Foundation.Tokens.Color.ActionEmphasis.V1-AccessEnrollment-AllPlatforms",
+   "isAudienceSpecified": false,
+   "isAudienceMember": true,
+   "segment": 0,
+   "experimentVariant": "6d23652",
+   "reassignedExperimentVariant": null,
+   "parameters": {
+    "generatedExperimentVariantDistributionVariable": 1,
+    "FFlagAppClassicThemeGreenButtonColors": true
+   },
+   "primaryUnit": "userid",
+   "holdoutGroupExperimentName": null
+  },
+  "Engine.Physics.BatchedRaycasts.Layer1": {
+   "experimentName": null,
+   "isAudienceSpecified": false,
+   "isAudienceMember": null,
+   "segment": 0,
+   "experimentVariant": "da39a3e",
+   "reassignedExperimentVariant": null,
+   "parameters": {},
+   "primaryUnit": "userid",
+   "holdoutGroupExperimentName": null
+  },
+  "Portal.wuffs_insteadof_libpng-1782244803": {
+   "experimentName": null,
+   "isAudienceSpecified": false,
+   "isAudienceMember": null,
+   "segment": 0,
+   "experimentVariant": "da39a3e",
+   "reassignedExperimentVariant": null,
+   "parameters": {},
+   "primaryUnit": "userid",
+   "holdoutGroupExperimentName": null
+  },
+  "Social.ViewFriendSortInGameFriends": {
+   "experimentName": "Social.ViewFriendSortInGameFriends.MobileGameJoinCardVideoPreview",
+   "isAudienceSpecified": true,
+   "isAudienceMember": false,
+   "segment": 0,
+   "experimentVariant": "da39a3e",
+   "reassignedExperimentVariant": null,
+   "parameters": {},
+   "primaryUnit": "userid",
+   "holdoutGroupExperimentName": null
+  },
+  "UniversalApp.Scrolling": {
+   "experimentName": "UniversalApp.Scrolling.VideoDetectorOptimizations.v2",
+   "isAudienceSpecified": true,
+   "isAudienceMember": false,
+   "segment": 0,
+   "experimentVariant": "da39a3e",
+   "reassignedExperimentVariant": null,
+   "parameters": {
+    "scroll_input_cell": "treatment_2",
+    "FFlagScrollerDontCumulateDragEventsWithinFrame": false,
+    "FFlagScrollerUsePlatformVelocity": true,
+    "FFlagAndroidSendTouchEndVelocity": true,
+    "FFlagAndroidGuardNullInputAdapter": true,
+    "FIntIntervalPerformanceTrackerEventStream": 10000,
+    "FFlagSduiFeedCacheScrollExtents": true,
+    "FFlagLuaAppGateTooltipPositionTracking": true
+   },
+   "primaryUnit": "userid",
+   "holdoutGroupExperimentName": null
+  },
+  "Engine.Video.WinCapture": {
+   "experimentName": "Engine.Video.Capture.60s.V1",
+   "isAudienceSpecified": false,
+   "isAudienceMember": true,
+   "segment": 0,
+   "experimentVariant": "f072a39",
+   "reassignedExperimentVariant": null,
+   "parameters": {
+    "x": 0,
+    "FIntMaxVideoCaptureDurationSeconds": 30,
+    "DFIntVideoCaptureDefaultDurationMs": 30000
+   },
+   "primaryUnit": "userid",
+   "holdoutGroupExperimentName": null
+  },
+  "Growth.Omnisearch.SearchLandingPage.Autocomplete": {
+   "experimentName": null,
+   "isAudienceSpecified": false,
+   "isAudienceMember": null,
+   "segment": -1,
+   "experimentVariant": "da39a3e",
+   "reassignedExperimentVariant": null,
+   "parameters": {},
+   "primaryUnit": null,
+   "holdoutGroupExperimentName": null
+  },
+  "UniversalApp.PageLoad": {
+   "experimentName": null,
+   "isAudienceSpecified": false,
+   "isAudienceMember": null,
+   "segment": 0,
+   "experimentVariant": "da39a3e",
+   "reassignedExperimentVariant": null,
+   "parameters": {},
+   "primaryUnit": "userid",
+   "holdoutGroupExperimentName": null
+  },
+  "Party.Formation.Create.User": {
+   "experimentName": null,
+   "isAudienceSpecified": false,
+   "isAudienceMember": null,
+   "segment": 0,
+   "experimentVariant": "da39a3e",
+   "reassignedExperimentVariant": null,
+   "parameters": {
+    "generatedExperimentVariantDistributionVariable": 1,
+    "enablePartyQuickStartChanges": true
+   },
+   "primaryUnit": "userid",
+   "holdoutGroupExperimentName": null
+  },
+  "Engine.Network": {
+   "experimentName": null,
+   "isAudienceSpecified": false,
+   "isAudienceMember": null,
+   "segment": 0,
+   "experimentVariant": "da39a3e",
+   "reassignedExperimentVariant": null,
+   "parameters": {},
+   "primaryUnit": "userid",
+   "holdoutGroupExperimentName": null
+  },
+  "ConsumerPlatforms.UnifyConsoleUA.PlayStation": {
+   "experimentName": "ConsumerApps.Consoles.UnifyConsoleUA.AppChat.PlayStation",
+   "isAudienceSpecified": true,
+   "isAudienceMember": false,
+   "segment": 0,
+   "experimentVariant": "da39a3e",
+   "reassignedExperimentVariant": null,
+   "parameters": {},
+   "primaryUnit": "userid",
+   "holdoutGroupExperimentName": null
+  },
+  "Engine.Interactivity.UICreation.NotchScreenSupport": {
+   "experimentName": null,
+   "isAudienceSpecified": false,
+   "isAudienceMember": null,
+   "segment": 0,
+   "experimentVariant": "da39a3e",
+   "reassignedExperimentVariant": null,
+   "parameters": {
+    "trueNotchVariant": "symmetrical",
+    "notchVariant": "symmetrical",
+    "notchEnabled": true
+   },
+   "primaryUnit": "userid",
+   "holdoutGroupExperimentName": null
+  },
+  "ClientTestUseridLayer": {
+   "experimentName": null,
+   "isAudienceSpecified": false,
+   "isAudienceMember": null,
+   "segment": -1,
+   "experimentVariant": "da39a3e",
+   "reassignedExperimentVariant": null,
+   "parameters": {},
+   "primaryUnit": null,
+   "holdoutGroupExperimentName": null
+  },
+  "Party.Coordination.UnifyCoplay": {
+   "experimentName": null,
+   "isAudienceSpecified": false,
+   "isAudienceMember": null,
+   "segment": 0,
+   "experimentVariant": "da39a3e",
+   "reassignedExperimentVariant": null,
+   "parameters": {
+    "generatedExperimentVariantDistributionVariable": 1,
+    "enableSquadRegroup": true
+   },
+   "primaryUnit": "userid",
+   "holdoutGroupExperimentName": null
+  },
+  "Studio.Platform.NewUserOnboarding": {
+   "experimentName": null,
+   "isAudienceSpecified": false,
+   "isAudienceMember": null,
+   "segment": 0,
+   "experimentVariant": "da39a3e",
+   "reassignedExperimentVariant": null,
+   "parameters": {
+    "dataset": 3
+   },
+   "primaryUnit": "userid",
+   "holdoutGroupExperimentName": null
+  },
+  "Voice.AudioInputQuality": {
+   "experimentName": null,
+   "isAudienceSpecified": false,
+   "isAudienceMember": null,
+   "segment": 0,
+   "experimentVariant": "da39a3e",
+   "reassignedExperimentVariant": null,
+   "parameters": {},
+   "primaryUnit": "userid",
+   "holdoutGroupExperimentName": null
+  },
+  "Engine.MemoryAdvice": {
+   "experimentName": null,
+   "isAudienceSpecified": false,
+   "isAudienceMember": null,
+   "segment": 0,
+   "experimentVariant": "da39a3e",
+   "reassignedExperimentVariant": null,
+   "parameters": {},
+   "primaryUnit": "userid",
+   "holdoutGroupExperimentName": null
+  },
+  "caf.tti.layer1": {
+   "experimentName": null,
+   "isAudienceSpecified": false,
+   "isAudienceMember": null,
+   "segment": 0,
+   "experimentVariant": "da39a3e",
+   "reassignedExperimentVariant": null,
+   "parameters": {},
+   "primaryUnit": "userid",
+   "holdoutGroupExperimentName": null
+  },
+  "Party.Coordination.ExperienceJoin": {
+   "experimentName": null,
+   "isAudienceSpecified": false,
+   "isAudienceMember": null,
+   "segment": 0,
+   "experimentVariant": "da39a3e",
+   "reassignedExperimentVariant": null,
+   "parameters": {},
+   "primaryUnit": "userid",
+   "holdoutGroupExperimentName": null
+  },
+  "ConsumerApps.Platforms.SplitPane.LowMemory": {
+   "experimentName": null,
+   "isAudienceSpecified": false,
+   "isAudienceMember": null,
+   "segment": 0,
+   "experimentVariant": "da39a3e",
+   "reassignedExperimentVariant": null,
+   "parameters": {},
+   "primaryUnit": "userid",
+   "holdoutGroupExperimentName": null
+  },
+  "Studio.Platform.NewUserStartPage": {
+   "experimentName": null,
+   "isAudienceSpecified": false,
+   "isAudienceMember": null,
+   "segment": 0,
+   "experimentVariant": "da39a3e",
+   "reassignedExperimentVariant": null,
+   "parameters": {},
+   "primaryUnit": "userid",
+   "holdoutGroupExperimentName": null
+  },
+  "Engine.Voice.Exposure.3": {
+   "experimentName": null,
+   "isAudienceSpecified": false,
+   "isAudienceMember": null,
+   "segment": 0,
+   "experimentVariant": "da39a3e",
+   "reassignedExperimentVariant": null,
+   "parameters": {},
+   "primaryUnit": "userid",
+   "holdoutGroupExperimentName": null
+  },
+  "Party.Formation.Invite": {
+   "experimentName": null,
+   "isAudienceSpecified": false,
+   "isAudienceMember": null,
+   "segment": 0,
+   "experimentVariant": "da39a3e",
+   "reassignedExperimentVariant": null,
+   "parameters": {
+    "generatedExperimentVariantDistributionVariable": 1,
+    "enablePartyInviteChanges": true
+   },
+   "primaryUnit": "userid",
+   "holdoutGroupExperimentName": null
+  },
+  "Party.ChatDetailsPage": {
+   "experimentName": null,
+   "isAudienceSpecified": false,
+   "isAudienceMember": null,
+   "segment": -1,
+   "experimentVariant": "da39a3e",
+   "reassignedExperimentVariant": null,
+   "parameters": {},
+   "primaryUnit": null,
+   "holdoutGroupExperimentName": null
+  },
+  "Party.Formation.Create.MoreMenu": {
+   "experimentName": null,
+   "isAudienceSpecified": false,
+   "isAudienceMember": null,
+   "segment": 0,
+   "experimentVariant": "da39a3e",
+   "reassignedExperimentVariant": null,
+   "parameters": {
+    "generatedExperimentVariantDistributionVariable": 1,
+    "enableCreatePartyInChatMoreMenu": true
+   },
+   "primaryUnit": "userid",
+   "holdoutGroupExperimentName": null
+  },
+  "CSC.TeleportHistory": {
+   "experimentName": null,
+   "isAudienceSpecified": false,
+   "isAudienceMember": null,
+   "segment": 0,
+   "experimentVariant": "da39a3e",
+   "reassignedExperimentVariant": null,
+   "parameters": {},
+   "primaryUnit": "userid",
+   "holdoutGroupExperimentName": null
+  },
+  "Party.Coordination.UI": {
+   "experimentName": null,
+   "isAudienceSpecified": false,
+   "isAudienceMember": null,
+   "segment": 0,
+   "experimentVariant": "da39a3e",
+   "reassignedExperimentVariant": null,
+   "parameters": {
+    "generatedExperimentVariantDistributionVariable": 1,
+    "enablePartyCoordinationUi": true
+   },
+   "primaryUnit": "userid",
+   "holdoutGroupExperimentName": null
+  },
+  "Engine.Harmony": {
+   "experimentName": null,
+   "isAudienceSpecified": false,
+   "isAudienceMember": null,
+   "segment": 0,
+   "experimentVariant": "da39a3e",
+   "reassignedExperimentVariant": null,
+   "parameters": {},
+   "primaryUnit": "userid",
+   "holdoutGroupExperimentName": null
+  },
+  "User.Communication.NonAgeCheckedUser": {
+   "experimentName": null,
+   "isAudienceSpecified": false,
+   "isAudienceMember": null,
+   "segment": 0,
+   "experimentVariant": "da39a3e",
+   "reassignedExperimentVariant": null,
+   "parameters": {
+    "generatedExperimentVariantDistributionVariable": 0,
+    "FOMOUpsellEnabled": true
+   },
+   "primaryUnit": "userid",
+   "holdoutGroupExperimentName": null
+  },
+  "Experience.Menu.Gamepad.Exposure": {
+   "experimentName": null,
+   "isAudienceSpecified": false,
+   "isAudienceMember": null,
+   "segment": 0,
+   "experimentVariant": "da39a3e",
+   "reassignedExperimentVariant": null,
+   "parameters": {},
+   "primaryUnit": "userid",
+   "holdoutGroupExperimentName": null
+  },
+  "Party.Chat.Perf": {
+   "experimentName": null,
+   "isAudienceSpecified": false,
+   "isAudienceMember": null,
+   "segment": 0,
+   "experimentVariant": "da39a3e",
+   "reassignedExperimentVariant": null,
+   "parameters": {},
+   "primaryUnit": "userid",
+   "holdoutGroupExperimentName": null
+  },
+  "User.Communication.ConsoleVoice": {
+   "experimentName": null,
+   "isAudienceSpecified": false,
+   "isAudienceMember": null,
+   "segment": 0,
+   "experimentVariant": "da39a3e",
+   "reassignedExperimentVariant": null,
+   "parameters": {},
+   "primaryUnit": "userid",
+   "holdoutGroupExperimentName": null
+  },
+  "Engine.Voice.Exposure.4": {
+   "experimentName": null,
+   "isAudienceSpecified": false,
+   "isAudienceMember": null,
+   "segment": 0,
+   "experimentVariant": "da39a3e",
+   "reassignedExperimentVariant": null,
+   "parameters": {},
+   "primaryUnit": "userid",
+   "holdoutGroupExperimentName": null
+  },
+  "Party.PartySheet": {
+   "experimentName": null,
+   "isAudienceSpecified": false,
+   "isAudienceMember": null,
+   "segment": -1,
+   "experimentVariant": "da39a3e",
+   "reassignedExperimentVariant": null,
+   "parameters": {},
+   "primaryUnit": null,
+   "holdoutGroupExperimentName": null
+  },
+  "ConsumerPlatforms.UnifyConsoleUA.Xbox": {
+   "experimentName": "ConsumerApps.Consoles.UnifyConsoleUA.AppChat.Xbox",
+   "isAudienceSpecified": true,
+   "isAudienceMember": false,
+   "segment": 0,
+   "experimentVariant": "da39a3e",
+   "reassignedExperimentVariant": null,
+   "parameters": {},
+   "primaryUnit": "userid",
+   "holdoutGroupExperimentName": null
+  },
+  "Party.EntryPoint": {
+   "experimentName": null,
+   "isAudienceSpecified": false,
+   "isAudienceMember": null,
+   "segment": 0,
+   "experimentVariant": "da39a3e",
+   "reassignedExperimentVariant": null,
+   "parameters": {
+    "generatedExperimentVariantDistributionVariable": 1,
+    "ChatabilityVariant": "TREATMENT"
+   },
+   "primaryUnit": "userid",
+   "holdoutGroupExperimentName": null
+  },
+  "Engine.Voice.JitterBufferSizeDecrease": {
+   "experimentName": null,
+   "isAudienceSpecified": false,
+   "isAudienceMember": null,
+   "segment": -1,
+   "experimentVariant": "da39a3e",
+   "reassignedExperimentVariant": null,
+   "parameters": {},
+   "primaryUnit": null,
+   "holdoutGroupExperimentName": null
+  },
+  "Party.Push": {
+   "experimentName": null,
+   "isAudienceSpecified": false,
+   "isAudienceMember": null,
+   "segment": -1,
+   "experimentVariant": "da39a3e",
+   "reassignedExperimentVariant": null,
+   "parameters": {},
+   "primaryUnit": null,
+   "holdoutGroupExperimentName": null
+  },
+  "Party.Schedule": {
+   "experimentName": null,
+   "isAudienceSpecified": false,
+   "isAudienceMember": null,
+   "segment": 0,
+   "experimentVariant": "da39a3e",
+   "reassignedExperimentVariant": null,
+   "parameters": {},
+   "primaryUnit": "userid",
+   "holdoutGroupExperimentName": null
+  },
+  "Party.Toast": {
+   "experimentName": null,
+   "isAudienceSpecified": false,
+   "isAudienceMember": null,
+   "segment": -1,
+   "experimentVariant": "da39a3e",
+   "reassignedExperimentVariant": null,
+   "parameters": {},
+   "primaryUnit": null,
+   "holdoutGroupExperimentName": null
+  },
+  "Engine.Video.Moments": {
+   "experimentName": null,
+   "isAudienceSpecified": false,
+   "isAudienceMember": null,
+   "segment": -1,
+   "experimentVariant": "da39a3e",
+   "reassignedExperimentVariant": null,
+   "parameters": {},
+   "primaryUnit": null,
+   "holdoutGroupExperimentName": null
+  },
+  "Voice.UserAgency": {
+   "experimentName": null,
+   "isAudienceSpecified": false,
+   "isAudienceMember": null,
+   "segment": 0,
+   "experimentVariant": "da39a3e",
+   "reassignedExperimentVariant": null,
+   "parameters": {},
+   "primaryUnit": "userid",
+   "holdoutGroupExperimentName": null
+  },
+  "Economy.DeveloperMonetization.UnifiedGameItemRanking": {
+   "experimentName": null,
+   "isAudienceSpecified": false,
+   "isAudienceMember": null,
+   "segment": 0,
+   "experimentVariant": "da39a3e",
+   "reassignedExperimentVariant": null,
+   "parameters": {},
+   "primaryUnit": "userid",
+   "holdoutGroupExperimentName": null
+  },
+  "Notification.Toast": {
+   "experimentName": null,
+   "isAudienceSpecified": false,
+   "isAudienceMember": null,
+   "segment": 0,
+   "experimentVariant": "da39a3e",
+   "reassignedExperimentVariant": null,
+   "parameters": {
+    "generatedExperimentVariantDistributionVariable": 4,
+    "EnableNotificationViaSENDR": true,
+    "UseDismissCTA": true,
+    "frrToastPositionVariant": "defaultTopRight",
+    "SwapToastButtons": true
+   },
+   "primaryUnit": "userid",
+   "holdoutGroupExperimentName": null
+  },
+  "InExperience.Localization": {
+   "experimentName": null,
+   "isAudienceSpecified": false,
+   "isAudienceMember": null,
+   "segment": 0,
+   "experimentVariant": "da39a3e",
+   "reassignedExperimentVariant": null,
+   "parameters": {},
+   "primaryUnit": "userid",
+   "holdoutGroupExperimentName": null
+  },
+  "UserSafety.Reporting": {
+   "experimentName": null,
+   "isAudienceSpecified": false,
+   "isAudienceMember": null,
+   "segment": 0,
+   "experimentVariant": "da39a3e",
+   "reassignedExperimentVariant": null,
+   "parameters": {
+    "EnableChatLineReporting": true
+   },
+   "primaryUnit": "userid",
+   "holdoutGroupExperimentName": null
+  },
+  "Social.Capture": {
+   "experimentName": null,
+   "isAudienceSpecified": false,
+   "isAudienceMember": null,
+   "segment": 0,
+   "experimentVariant": "da39a3e",
+   "reassignedExperimentVariant": null,
+   "parameters": {
+    "generatedExperimentVariantDistributionVariable": 1,
+    "CaptureButtonVariant": "capture_button_variant_a"
+   },
+   "primaryUnit": "userid",
+   "holdoutGroupExperimentName": null
+  },
+  "Voice.Exposure": {
+   "experimentName": null,
+   "isAudienceSpecified": false,
+   "isAudienceMember": null,
+   "segment": 0,
+   "experimentVariant": "da39a3e",
+   "reassignedExperimentVariant": null,
+   "parameters": {
+    "variants": [
+     [
+      false,
+      true
+     ],
+     [
+      false,
+      false
+     ]
+    ],
+    "variant": [
+     false,
+     true
+    ],
+    "BillboardRefactorEnabled": false,
+    "MicActivityFixEnabled": true
+   },
+   "primaryUnit": "userid",
+   "holdoutGroupExperimentName": null
+  },
+  "Social.CaptureTaken": {
+   "experimentName": null,
+   "isAudienceSpecified": false,
+   "isAudienceMember": null,
+   "segment": 0,
+   "experimentVariant": "da39a3e",
+   "reassignedExperimentVariant": null,
+   "parameters": {},
+   "primaryUnit": "userid",
+   "holdoutGroupExperimentName": null
+  },
+  "AbuseReports": {
+   "experimentName": null,
+   "isAudienceSpecified": false,
+   "isAudienceMember": null,
+   "segment": 0,
+   "experimentVariant": "da39a3e",
+   "reassignedExperimentVariant": null,
+   "parameters": {},
+   "primaryUnit": "userid",
+   "holdoutGroupExperimentName": null
+  },
+  "Revenue.RobuxUpsell.InGameUI.Larger": {
+   "experimentName": null,
+   "isAudienceSpecified": false,
+   "isAudienceMember": null,
+   "segment": 0,
+   "experimentVariant": "da39a3e",
+   "reassignedExperimentVariant": null,
+   "parameters": {},
+   "primaryUnit": "userid",
+   "holdoutGroupExperimentName": null
+  },
+  "UserSafety.ReportMenu": {
+   "experimentName": null,
+   "isAudienceSpecified": false,
+   "isAudienceMember": null,
+   "segment": 0,
+   "experimentVariant": "da39a3e",
+   "reassignedExperimentVariant": null,
+   "parameters": {
+    "EnableSelectInScene": true,
+    "HighlightModePreciseSelectionVariant": "no_preview"
+   },
+   "primaryUnit": "userid",
+   "holdoutGroupExperimentName": null
+  },
+  "PlayerApp.PhoneVerification.Android": {
+   "experimentName": null,
+   "isAudienceSpecified": false,
+   "isAudienceMember": null,
+   "segment": 0,
+   "experimentVariant": "da39a3e",
+   "reassignedExperimentVariant": null,
+   "parameters": {},
+   "primaryUnit": "userid",
+   "holdoutGroupExperimentName": null
+  },
+  "PlayerApp.PhoneVerification.iOS": {
+   "experimentName": null,
+   "isAudienceSpecified": false,
+   "isAudienceMember": null,
+   "segment": 0,
+   "experimentVariant": "da39a3e",
+   "reassignedExperimentVariant": null,
+   "parameters": {},
+   "primaryUnit": "userid",
+   "holdoutGroupExperimentName": null
+  },
+  "UserBehavior.ReportAnything": {
+   "experimentName": null,
+   "isAudienceSpecified": false,
+   "isAudienceMember": null,
+   "segment": 0,
+   "experimentVariant": "da39a3e",
+   "reassignedExperimentVariant": null,
+   "parameters": {
+    "x": 1,
+    "OptionalScreenshotExperience": true,
+    "OptionalScreenshotAvatar": true
+   },
+   "primaryUnit": "userid",
+   "holdoutGroupExperimentName": null
+  },
+  "Social.ConnectTab": {
+   "experimentName": null,
+   "isAudienceSpecified": false,
+   "isAudienceMember": null,
+   "segment": 0,
+   "experimentVariant": "da39a3e",
+   "reassignedExperimentVariant": null,
+   "parameters": {
+    "replace_search_entry": true,
+    "variant": {
+     "ShowNewChatTab": true,
+     "ShowAddFriendsOnChatTabNilState": true,
+     "ShowAddFriendsOnHomePageUtilityTray": false
+    },
+    "ShowNewChatTab": true,
+    "ShowAddFriendsOnChatTabNilState": true,
+    "ShowAddFriendsOnHomePageUtilityTray": false,
+    "group": 1,
+    "systemMessagesEnabled": true,
+    "systemMessagesPushNotificationsEnabled": false,
+    "ShowPlatformChatTiltMenuEntryPoint": false,
+    "ShowPlatformChatNotifications": true,
+    "ShowPlatformChatNewTitleInUniversalApp": false,
+    "ShowPlatformChatNewIconInUniversalApp": false,
+    "ShowPlatformChatTooltip": false,
+    "ShowPlatformChatChromeUnibarEntryPoint": false,
+    "ShowPlatformChatChromeDropdownEntryPoint": true,
+    "ShowInExperienceChatNewIcon": false,
+    "ShowInExperienceChatTooltip": false,
+    "generatedExperimentVariantDistributionVariable": 1,
+    "enableArgoPartyChanges": true
+   },
+   "primaryUnit": "userid",
+   "holdoutGroupExperimentName": null
+  }
+ }
+}

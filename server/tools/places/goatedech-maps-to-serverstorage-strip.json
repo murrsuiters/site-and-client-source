@@ -1,0 +1,10 @@
+[
+ {
+  "why": "the copy in ReplicatedStorage",
+  "class": "*",
+  "names": [
+   "Maps"
+  ],
+  "under": "^ReplicatedStorage$"
+ }
+]

@@ -1,0 +1,12 @@
+[
+ {
+  "why": "the Themes menu's Night theme turned everything dim into pure black (the ceilings of the Bar) and put a thick bright fog on far hills",
+  "select": "\\[\"Night\"\\] = \\{",
+  "expect": 1,
+  "cuts": [
+   { "pattern": "ClockTime = 0, Brightness = 1, Ambient = Color3\\.fromRGB\\(20,20,30\\)", "with": "ClockTime = 0, Brightness = 1, Ambient = Color3.fromRGB(45,45,62)" },
+   { "pattern": "FutureFog = \\{Density=0\\.4, Color=Color3\\.fromRGB\\(20,20,40\\)\\}", "with": "FutureFog = {Density=0.24, Color=Color3.fromRGB(20,20,40)}" },
+   { "pattern": "ColorCorrection = \\{Brightness=-0\\.1, Contrast=0\\.2, Saturation=-0\\.2\\}", "with": "ColorCorrection = {Brightness=-0.02, Contrast=0.08, Saturation=-0.1}" }
+  ]
+ }
+]

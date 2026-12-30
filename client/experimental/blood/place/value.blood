@@ -1,0 +1,125 @@
+/// Values out of columns, and the attributes saved in AttributesSerialize.
+namespace reggie.place
+
+/// The number an int column's word stands for, as the JavaScript reader gives it.
+pub fn int_value(w: u32) -> f64 {
+    let r = w.to_i32().to_f64()
+    if r >= 0.0 && w & 1 == 1 { -(r + 1.0) / 2.0 } else { r / 2.0 }
+}
+
+pub fn uint_value(w: u32) -> f64 { w.to_i32().to_f64() }
+
+/// A double as the JavaScript reader gives it: zeros are -0, infinities +, subnormals halved.
+pub fn double_value(bits: u64) -> f64 {
+    let exp = (bits >> 52) & 0x7FF
+    let mantissa = bits & 0xF_FFFF_FFFF_FFFF
+    if exp == 0 {
+        if mantissa == 0 { return std.f64.from_bits(0x8000_0000_0000_0000) }
+        let v = std.f64.from_bits(0x8_0000_0000_0000) * (mantissa.to_f64() / 4503599627370496.0)
+        return if bits >> 63 == 1 { -v } else { v }
+    }
+    if exp == 2047 { return std.f64.from_bits(if mantissa == 0 { 0x7FF0_0000_0000_0000 } else { 0x7FF8_0000_0000_0000 }) }
+    std.f64.from_bits(bits)
+}
+
+pub enum Attribute {
+    Text(str),
+    Bool(bool),
+    Number(f64),
+    UDim(f64, f64),
+    UDim2(f64, f64, f64, f64),
+    BrickColor(u32),
+    Color3([f64; 3]),
+    Vector2([f64; 2]),
+    Vector3([f64; 3]),
+    CFrame([f64; 12]),
+    /// The enum's name, the item's value.
+    Enum(str, u32),
+    /// time, value, envelope a keypoint.
+    NumberSequence(Vec<[f64; 3]>),
+    /// time, r, g, b a keypoint.
+    ColorSequence(Vec<[f64; 4]>),
+    NumberRange(f64, f64),
+    Rect([f64; 4]),
+    /// family, weight, italic.
+    Font(str, u32, bool),
+}
+
+fn Cursor.f32(mut c: Cursor) -> f64 fails { Bad } { std.f32.from_bits(c.u32()?).to_f64() }
+fn Cursor.i32(mut c: Cursor) -> f64 fails { Bad } { c.u32()?.to_i32().to_f64() }
+fn Cursor.v3(mut c: Cursor) -> [f64; 3] fails { Bad } { let x = c.f32()?; let y = c.f32()?; let z = c.f32()?; [x, y, z] }
+fn Cursor.v4(mut c: Cursor) -> [f64; 4] fails { Bad } { let x = c.f32()?; let y = c.f32()?; let z = c.f32()?; let w = c.f32()?; [x, y, z, w] }
+
+/// A text that may be cut off by the end.
+fn Cursor.text(mut c: Cursor) -> str fails { Bad } {
+    let n = c.size()?
+    let start = std.num.min(c.at, c.data.len())
+    let end = std.num.min(c.at + n, c.data.len())
+    c.at = c.at + n
+    std.text.from_utf8_lossy(c.data[start..end])
+}
+
+/// The attributes, in order; a name given twice keeps its first place and
+/// last value. Reading stops at a type it doesn't know or a cut-off value.
+pub fn attributes(d: [u8]) -> Vec<(str, Attribute)> {
+    let out: Vec<(str, Attribute)> = []
+    let c = Cursor.new(d, 0)
+    let count = c.u32() ?? return out
+    for _ in 0..count {
+        let name = c.text() ?? return out
+        let ty = c.u8() ?? return out
+        let value = attribute(mut c, ty) ?? return out
+        let at = out.len()
+        for i in 0..out.len() { if out[i].0 == name { at = i } }
+        if at < out.len() { out[at].1 = move value } else { out.push((name, value)) }
+    }
+    out
+}
+
+fn attribute(mut c: Cursor, ty: u8) -> Attribute fails { Bad } {
+    match ty {
+        0x02 => .Text(c.text()?),
+        // (cut off here: true)
+        0x03 => .Bool((c.u8() ?? 1) != 0),
+        0x05 => .Number(c.f32()?),
+        0x06 => { let i = c.skip(8)?; .Number(std.f64.from_bits(le64(c.data, i))) }
+        0x09 => { let s = c.f32()?; .UDim(s, c.i32()?) }
+        0x0A => { let a = c.f32()?; let b = c.i32()?; let e = c.f32()?; .UDim2(a, b, e, c.i32()?) }
+        0x0E => .BrickColor(c.u32()?),
+        0x0F => .Color3(c.v3()?),
+        0x10 => { let x = c.f32()?; .Vector2([x, c.f32()?]) }
+        0x11 => .Vector3(c.v3()?),
+        0x14 => {
+            let p = c.v3()?
+            let id = c.u8()?
+            let m: [f64; 9] = [0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0]
+            if id == 0 { for k in 0..9 { m[k] = c.f32()? } } else { m = rotation(id)? }
+            .CFrame([p[0], p[1], p[2], m[0], m[1], m[2], m[3], m[4], m[5], m[6], m[7], m[8]])
+        }
+        0x15 => { let name = c.text()?; .Enum(name, c.u32()?) }
+        0x17 => {
+            let n = c.u32()?
+            let keys: Vec<[f64; 3]> = []
+            for _ in 0..n { let k = c.v3()?; keys.push([k[1], k[2], k[0]]) }
+            .NumberSequence(keys)
+        }
+        0x19 => {
+            let n = c.u32()?
+            let keys: Vec<[f64; 4]> = []
+            for _ in 0..n { let _ = c.f32()?; keys.push(c.v4()?) }
+            .ColorSequence(keys)
+        }
+        0x1B => { let a = c.f32()?; .NumberRange(finite(a), finite(c.f32()?)) }
+        0x1C => .Rect(c.v4()?),
+        0x21 => {
+            let weight = c.u16()?
+            let style = c.u8()?
+            let family = c.text()?
+            let _ = c.text()?
+            .Font(family, weight, style == 1)
+        }
+        _ => fail Bad { why: "attribute type" },
+    }
+}
+
+fn finite(x: f64) -> f64 { if x > 1.0e300 { 1.0e308 } else if x < -1.0e300 { -1.0e308 } else { x } }
