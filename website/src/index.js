@@ -33,7 +33,9 @@ import * as privateServers from "./private.js";
 // The site's address. www and the old workers.dev address
 // send pages there; the old address still answers the host's PC and APIs,
 // so a PC with an older site.json keeps working.
-const CANONICAL = "reggies-client.com";
+// (website/site.json's url, filled in by website/tools/build.mjs).
+/* global __SITE_HOST__ */
+const CANONICAL = __SITE_HOST__;
 
 // Set by website/tools/build.mjs (esbuild define):
 // { "/path": { size, type, etag, parts: [[piecePath, size], ...] } } and the engine's version.
@@ -51,7 +53,7 @@ export default {
     };
     try {
       if (url.hostname === `www.${CANONICAL}`) return Response.redirect(`https://${CANONICAL}${url.pathname}${url.search}`, 301);
-      if (url.hostname.endsWith(".workers.dev") && c.method === "GET" && (c.path === "/" || c.path === "/home" || /^\/play\/\d+\/?$/.test(c.path)) &&
+      if (url.hostname !== CANONICAL && url.hostname.endsWith(".workers.dev") && c.method === "GET" && (c.path === "/" || c.path === "/home" || /^\/play\/\d+\/?$/.test(c.path)) &&
           (request.headers.get("Accept") ?? "").includes("text/html")) return Response.redirect(`https://${CANONICAL}${url.pathname}${url.search}`, 302);
       const big = BIG_FILES[c.path];
       if (big && (c.method === "GET" || c.method === "HEAD")) return serveBig(c, big);

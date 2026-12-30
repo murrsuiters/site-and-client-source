@@ -81,6 +81,7 @@ SITE="$SITE" node --input-type=module -e '
   await update.stage(root, site, key, console.log);
   update.apply(root, console.log);
 '
+npm install --omit=dev --no-audit --no-fund --loglevel=error
 node client/engine/mirror.mjs
 
 say "6/7 Game saves"

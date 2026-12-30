@@ -267,8 +267,8 @@ async function tap(req, url, details = {}) {
   RING.push(entry);
   logTotal++;
   if (RING.length > RING_MAX) RING.shift();
-  // Players' requests on the public site stay in memory (/api/log on this PC).
-  if (!viaPublicSite(req)) appendFile(LOG_FILE, JSON.stringify(entry) + "\n").catch(() => {});
+  // Requests from the internet stay in memory (/api/log on this PC).
+  if (!fromOutside(req)) appendFile(LOG_FILE, JSON.stringify(entry) + "\n").catch(() => {});
   console.log(`[tap] ${entry.method} ${entry.path}`);
   return entry;
 }
@@ -528,6 +528,13 @@ const HOST_KEY = (() => {
   if (!PUBLIC_ORIGIN) return null;
   try { return readFileSync(process.env.HOST_KEY_FILE || join(ROOT, "cloudflare-host-key.txt"), "utf8").trim() || null; } catch { return null; }
 })();
+// OWN_SITE=https://play.example.com (USE-ON-YOUR-WEBSITE.md): this server's own address on the internet, behind a reverse proxy or a tunnel
+// that passes the Host header on. Pages and joins are then accepted from that address too, as a public one: no host tools, no log.
+const OWN_SITE = (() => {
+  if (!process.env.OWN_SITE) return null;
+  try { return new URL(process.env.OWN_SITE).origin; } catch { throw new Error(`OWN_SITE must be an address such as https://play.example.com, not "${process.env.OWN_SITE}"`); }
+})();
+const OWN_HOST = OWN_SITE && new URL(OWN_SITE).host;
 const PROXY_TOKEN = HOST_KEY ? createHash("sha256").update(`proxy:${HOST_KEY}`).digest("hex") : null;
 // The host's log on the site (POST /__host/log, website/src/hostlog.js; read with tools/host-log.mjs or the admin panel's Host log):
 // every line this process prints, its own and the game servers' that pass through it, sent every 5 s. Runs of 40 or more letters and
@@ -737,14 +744,19 @@ function viaPublicSite(req) {
   if (!PROXY_TOKEN || typeof token !== "string" || token.length !== PROXY_TOKEN.length) return false;
   return timingSafeEqual(Buffer.from(token), Buffer.from(PROXY_TOKEN));
 }
+/** True for a request to this server's own public address (OWN_SITE). */
+const viaOwnSite = (req) => Boolean(OWN_HOST) && String(req.headers.host ?? "").toLowerCase() === OWN_HOST;
+/** True for a request from the internet, through either site. */
+const fromOutside = (req) => viaPublicSite(req) || viaOwnSite(req);
 const throughCloudflare = (req) => Boolean(req.headers["cf-ray"] || req.headers["cf-connecting-ip"]);
 /** The origin the player's browser is on: the public site, or this server. */
-const siteOrigin = (req) => (viaPublicSite(req) ? PUBLIC_ORIGIN : `http://${req.headers.host}`);
+const siteOrigin = (req) => (viaPublicSite(req) ? PUBLIC_ORIGIN : viaOwnSite(req) ? OWN_SITE : `http://${req.headers.host}`);
 // Host tools only: not answered for players on the public site.
 const HOST_ONLY = /^\/(api\/(log\/clear|join|prepare|game|servers|preview)|places(\/.*)?|preview(\.js)?|preview-lib\/.*)$/;
 
 function localBrowserOrigin(req) {
   if (viaPublicSite(req)) return req.headers.origin === PUBLIC_ORIGIN ? PUBLIC_ORIGIN : null;
+  if (viaOwnSite(req)) return req.headers.origin === OWN_SITE ? OWN_SITE : null;
   const port = req.socket.localPort;
   const origin = req.headers.origin;
   if (origin === `http://localhost:${port}` || origin === `http://127.0.0.1:${port}`) {
@@ -820,6 +832,7 @@ function urlOf(req) {
 function foreignRequest(req) {
   if (viaPublicSite(req)) return false;
   const host = String(req.headers.host ?? "");
+  if (viaOwnSite(req)) return Boolean(req.headers.origin && req.headers.origin !== OWN_SITE && req.method !== "GET" && req.method !== "HEAD");
   if (!LAN && !/^(localhost|127\.0\.0\.1|\[::1\])(:\d+)?$/i.test(host)) return true;
   const origin = req.headers.origin;
   if (origin && origin !== `http://${host}` && req.method !== "GET" && req.method !== "HEAD") return true;
@@ -837,8 +850,8 @@ const server = createServer(async (req, res) => {
     // The public site: only its Worker may come in through Cloudflare, and
     // host tools stay on this PC.
     if (PUBLIC_ORIGIN && throughCloudflare(req) && !viaPublicSite(req)) return send(res, 403, "Open this server through its site.");
-    if (viaPublicSite(req) && HOST_ONLY.test(path)) return sendJson(res, 403, { error: "Only on the host's PC." });
-    if (viaPublicSite(req) && path === "/api/log") return sendJson(res, 200, { total: 0, entries: [] });
+    if (fromOutside(req) && HOST_ONLY.test(path)) return sendJson(res, 403, { error: "Only on the host's PC." });
+    if (fromOutside(req) && path === "/api/log") return sendJson(res, 200, { total: 0, entries: [] });
     // The site's friends changed: tell players in game (RemoteFriendRequestSignal, FriendStatusChanged).
     if (viaPublicSite(req) && path === "/__game/friend-event" && req.method === "POST") {
       const entry = await tap(req, url);
@@ -922,7 +935,7 @@ const server = createServer(async (req, res) => {
     if (/^\/lite\/\d+\/?$/.test(path)) return (await serveFile(req, res, join(PUBLIC, "lite", "index.html"), { isolated: false })) || send(res, 404, "missing page");
     if (path === "/lite/app.js") return (await serveFile(req, res, join(PUBLIC, "lite", "app.js"))) || send(res, 404, "run node client/experimental/build.mjs");
     if (/^\/lite\/(m|sky|fx)\/[\w-]+\.webp$/.test(path)) return (await serveFile(req, res, join(PUBLIC, path.slice(1)))) || send(res, 404, "missing file");
-    if (/^\/lite\/(luau\.wasm|prelude\.luauc|api\.json|vorbis\.js|badge\.ttf)$/.test(path)) return (await serveFile(req, res, join(PUBLIC, path.slice(1)))) || send(res, 404, "missing file");
+    if (/^\/lite\/(luau\.wasm|prelude\.luauc|api\.json|vorbis\.js|physics\.js|physics\.wasm|badge\.ttf)$/.test(path)) return (await serveFile(req, res, join(PUBLIC, path.slice(1)))) || send(res, 404, "missing file");
     // The portal is the home page. Without the engine's isolation headers
     // (as website/src/index.js portalPage): leaving a game for it then
     // opens a new browser process and the game's one (its 1+ GB) closes.
@@ -1085,7 +1098,7 @@ const server = createServer(async (req, res) => {
     // Host Online asks the server to close cleanly (this PC only).
     if (path === "/api/shutdown" && req.method === "POST") {
       const local = ["127.0.0.1", "::1", "::ffff:127.0.0.1"].includes(req.socket.remoteAddress);
-      if (!local || throughCloudflare(req)) return send(res, 403, "This PC only.");
+      if (!local || throughCloudflare(req) || fromOutside(req) || req.headers["x-forwarded-for"]) return send(res, 403, "This PC only.");
       sendJson(res, 200, { ok: true });
       void shutdownAll().then(() => process.exit(0));
       return;
@@ -1705,6 +1718,7 @@ server.listen(PORT, HOST, async () => {
   }
   console.log(`local client  http://localhost:${PORT}`);
   if (PUBLIC_ORIGIN) console.log(`public site   ${PUBLIC_ORIGIN}${PROXY_TOKEN ? "" : "  (no cloudflare-host-key.txt: the site can't reach this server)"}`);
+  if (OWN_SITE) console.log(`own site      ${OWN_SITE}`);
   if (LAN) for (const address of await lanAddresses()) console.log(`LAN join      http://${address}:${PORT}/join   (friends: Join Friend.bat ${address})`);
   console.log(`engine        ${manifest ? manifest.upload : "NOT MIRRORED — run: npm run mirror"}`);
   console.log(`places        ${PLACES}`);

@@ -32,6 +32,11 @@ server/tools/winbuild/
 server/tools/places/place-editing/backups/
 server/native/target/
 
+# Your own site's settings (HOST-IT-YOURSELF.md), and the file its secrets are uploaded from.
+website/wrangler.json
+secrets.json
+tunnel.json
+
 # Made by website/tools/build.mjs.
 website/dist/
 website/tools/lyrics/.raw/

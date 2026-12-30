@@ -21,7 +21,7 @@ const SITE = (process.env.PUBLIC_ORIGIN || site.url).replace(/\/+$/, "");
 const key = readFileSync(process.env.HOST_KEY_FILE || join(ROOT, "server", "cloudflare-host-key.txt"), "utf8").trim();
 
 // What the PC runs: the tracked files, without what only the build machine uses (the Rust sources: the .exe and the Linux binary
-// are tracked) and the test recordings. server/vendor/ and node_modules/ are in (a new server installs everything from a release); a
+// are tracked) and the test recordings. server/vendor/ is in; the npm packages are not (Setup.bat and the server install get them with npm); a
 // file over MAX_FILE (WebClient.wasm) is left out: mirror.mjs joins it from client/engine/webclient-wasm-parts/.
 const SKIP = /^server\/(native|logs|places|tools\/winbuild)\/|^client\/(docs|windows|launcher|tools)\/|^website\/dist\//;
 // git ls-files -s: "<mode> <object> <stage>\t<path>"; 100755 = a program.

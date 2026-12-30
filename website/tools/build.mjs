@@ -153,7 +153,7 @@ const bundle = await esbuild.build({
   bundle: true, format: "esm", platform: "neutral", target: "es2022", write: false,
   mainFields: ["module", "main"], conditions: ["workerd", "worker", "import", "default"],
   external: ["node:*"], plugins: [shimPlugin],
-  define: { "import.meta.url": '"file:///site/gameserver/module.mjs"', __BIG_FILES__: JSON.stringify(big), __ENGINE_VERSION__: JSON.stringify(engine) },
+  define: { "import.meta.url": '"file:///site/gameserver/module.mjs"', __BIG_FILES__: JSON.stringify(big), __ENGINE_VERSION__: JSON.stringify(engine), __SITE_HOST__: JSON.stringify(new URL(JSON.parse(read(join(ROOT, "website", "site.json"))).url).hostname) },
   loader: { ".json": "json" }, logLevel: "warning"
 });
 const worker = bundle.outputFiles[0].text;

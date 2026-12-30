@@ -512,14 +512,6 @@ export async function handle(c) {
     return json(200, { id, saved: Boolean(avatar.saved), repaired, bodyColors: avatar.bodyColors, assets: avatar.assets,
       worn: spec.assets.map((a) => ({ id: a.id, name: a.name, assetTypeId: a.assetTypeId, adjusted: Boolean(a.meta), meta: a.meta ?? null })), adjust: avatar.adjust, dropped: avatar.assets.filter((x) => !spec.assets.some((a) => a.id === x)), scene: drawn });
   }
-  // Catalog items imported again: what they need and the site lacks is
-  // fetched (e.g. a bundle part's textures, fetched since 2026-12-06).
-  // POST /__host/import { ids: [assetId, ...] }.
-  if (path === "/__host/import" && method === "POST") {
-    const ids = ((await bodyJson(c.request)).ids ?? []).map(Number).filter((id) => Number.isSafeInteger(id) && id > 0).slice(0, 50);
-    const { stored, failed } = await importAssets(env, ids);
-    return json(200, { stored: [...stored.keys()], failed: Object.fromEntries(failed) });
-  }
   // Which of the PC's own games the Games page leaves out (add-place.mjs --site --only; the panel's Hide / List).
   if (path === "/__host/hidden" && method === "POST") {
     const ids = [...new Set(((await bodyJson(c.request)).placeIds ?? []).map(Number).filter((n) => Number.isSafeInteger(n) && n > 0))].slice(0, 200);
@@ -586,6 +578,14 @@ export async function handle(c) {
   }
   if (path === "/__host/import" && method === "POST") {
     const data = await bodyJson(c.request, 32 * 1024 * 1024);
+    // Catalog items imported again: what they need and the site lacks is
+    // fetched (e.g. a bundle part's textures, fetched since 2026-12-06).
+    // POST /__host/import { ids: [assetId, ...] }.
+    if (Array.isArray(data.ids)) {
+      const ids = data.ids.map(Number).filter((id) => Number.isSafeInteger(id) && id > 0).slice(0, 50);
+      const { stored, failed } = await importAssets(env, ids);
+      return json(200, { stored: [...stored.keys()], failed: Object.fromEntries(failed) });
+    }
     // Accounts keep their ids and password hashes; the site keeps what it already has.
     let rows = 0;
     for (const u of Object.values(data.accounts?.users ?? {})) {

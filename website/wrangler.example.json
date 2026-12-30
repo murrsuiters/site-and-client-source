@@ -1,0 +1,12 @@
+{
+  "name": "my-client",
+  "main": "dist/cloudflare/local/worker/index.js",
+  "no_bundle": true,
+  "compatibility_date": "2026-11-01",
+  "compatibility_flags": ["nodejs_compat"],
+  "assets": { "directory": "dist/cloudflare/local/assets", "binding": "ASSETS", "html_handling": "none", "not_found_handling": "none" },
+  "routes": [{ "pattern": "play.example.com", "custom_domain": true }],
+  "d1_databases": [{ "binding": "DB", "database_name": "my-client", "database_id": "PUT-YOUR-D1-ID-HERE" }],
+  "r2_buckets": [{ "binding": "FILES", "bucket_name": "my-client-files" }],
+  "kv_namespaces": [{ "binding": "HOST", "id": "PUT-YOUR-KV-ID-HERE" }]
+}
