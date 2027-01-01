@@ -37,6 +37,14 @@ export function cookieOf(request, name) {
   return null;
 }
 
+/** The request body as text, at most `limit` bytes. */
+export async function bodyText(request, limit) {
+  if (Number(request.headers.get("Content-Length")) > limit) throw Object.assign(new Error("too large"), { status: 413 });
+  const raw = await request.text().catch(() => "");
+  if (raw.length > limit) throw Object.assign(new Error("too large"), { status: 413 });
+  return raw;
+}
+
 /** The request body as JSON ({} when empty or not JSON), at most `limit` bytes. */
 export async function bodyJson(request, limit = 64 * 1024) {
   // Refused by its declared size before any of it is read.

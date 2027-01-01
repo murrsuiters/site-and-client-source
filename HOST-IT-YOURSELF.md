@@ -310,6 +310,13 @@ Players sign in and set their age in Settings before they can join. That include
   ```
 
   Delete the file and restart Host Online. It says "using the named tunnel".
+- **A password for the whole site**, while you test. Nobody sees anything until they type it:
+
+  ```bash
+  npx wrangler@latest secret put SITE_PASSWORD -c website/wrangler.json
+  ```
+
+  To open the site, run the same with `secret delete`.
 - **Names and links.** The Discord invite is in `website/app/app.client.html`, `website/public/portal/soon.html` and
   `website/public/portal/delete-my-data.html`. That last page tells people who to ask to delete their data, so it must name you. Logos are
   in `website/public/branding/`.

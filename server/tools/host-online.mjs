@@ -103,7 +103,7 @@ const { listGames } = await import("../gameserver/portal.mjs");
 // hidden there), else the first ones installed here.
 const mine = listGames().map((g) => g.placeId).filter((id) => id !== 9000100);
 let onSite = [];
-try { onSite = ((await (await fetch(`${SITE}/api/games`)).json()).games ?? []).map((g) => Number(g.placeId)).filter((id) => mine.includes(id)); } catch {}
+try { onSite = ((await (await fetch(`${SITE}/api/games`, { headers: { "X-Reggie-Key": key } })).json()).games ?? []).map((g) => Number(g.placeId)).filter((id) => mine.includes(id)); } catch {}
 // Games uploaded to the site but hidden from the public list (in playtesting: admins and playtesters only) are prepared too: OHIO's own setup
 // takes about 40 s after its server starts, which the first player would otherwise sit through on "LOADING FRAMEWORK" (2026-12-16).
 try {

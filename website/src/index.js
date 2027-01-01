@@ -13,6 +13,7 @@ import { ensureSchema, getState } from "./db.js";
 import { ISOLATION, cookieOf, isolated, json } from "./http.js";
 import { accountFor, liteOn } from "./accounts.js";
 import * as host from "./host.js";
+import { gate, staticFile } from "./gate.js";
 import * as portal from "./portal.js";
 import * as friends from "./friends.js";
 import * as roblox from "./roblox.js";
@@ -55,10 +56,15 @@ export default {
       if (url.hostname === `www.${CANONICAL}`) return Response.redirect(`https://${CANONICAL}${url.pathname}${url.search}`, 301);
       if (url.hostname !== CANONICAL && url.hostname.endsWith(".workers.dev") && c.method === "GET" && (c.path === "/" || c.path === "/home" || /^\/play\/\d+\/?$/.test(c.path)) &&
           (request.headers.get("Accept") ?? "").includes("text/html")) return Response.redirect(`https://${CANONICAL}${url.pathname}${url.search}`, 302);
+      // One password for the whole site, while it has one (gate.js).
+      const closed = await gate(c, host.fromHostPC);
+      if (closed) return closed;
       const big = BIG_FILES[c.path];
       if (big && (c.method === "GET" || c.method === "HEAD")) return serveBig(c, big);
       const page = pages(c);
       if (page) return await page;
+      const file = await staticFile(c);
+      if (file) return file;
       await ensureSchema(env);
       // The experimental client (client/experimental/): the default client, for any signed-in account (joining checks bans, coming soon, etc. as for the other). (No engine, no shared memory, so no isolation headers either.)
       if (/^\/lite\/\d+\/?$/.test(c.path)) {
